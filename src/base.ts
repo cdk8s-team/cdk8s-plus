@@ -85,7 +85,7 @@ export abstract class Resource extends Construct implements IResource, IApiResou
     return this.apiObject.kind;
   }
 
-  public get resourceName(): string | undefined {
+  public get resourceName(): string {
     return this.name;
   }
 
