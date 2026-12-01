@@ -25,6 +25,8 @@ jobs:
         with:
           node-version: lts/*
           package-manager-cache: false
+      - name: Setup yarn
+        run: command -v yarn >/dev/null 2>&1 || npm install -g yarn@1.22.22
       - name: Install dependencies
         run: yarn install --check-files
       - name: build
@@ -87,6 +89,9 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           path: .repo
+      - name: Setup yarn
+        id: setup_yarn
+        run: command -v yarn >/dev/null 2>&1 || npm install -g yarn@1.22.22
       - name: Install Dependencies
         id: install_dependencies
         run: cd .repo && yarn install --check-files --frozen-lockfile
@@ -134,6 +139,9 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           path: .repo
+      - name: Setup yarn
+        id: setup_yarn
+        run: command -v yarn >/dev/null 2>&1 || npm install -g yarn@1.22.22
       - name: Install Dependencies
         id: install_dependencies
         run: cd .repo && yarn install --check-files --frozen-lockfile
@@ -180,6 +188,9 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           path: .repo
+      - name: Setup yarn
+        id: setup_yarn
+        run: command -v yarn >/dev/null 2>&1 || npm install -g yarn@1.22.22
       - name: Install Dependencies
         id: install_dependencies
         run: cd .repo && yarn install --check-files --frozen-lockfile
@@ -227,6 +238,9 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           path: .repo
+      - name: Setup yarn
+        id: setup_yarn
+        run: command -v yarn >/dev/null 2>&1 || npm install -g yarn@1.22.22
       - name: Install Dependencies
         id: install_dependencies
         run: cd .repo && yarn install --check-files --frozen-lockfile
@@ -274,6 +288,9 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           path: .repo
+      - name: Setup yarn
+        id: setup_yarn
+        run: command -v yarn >/dev/null 2>&1 || npm install -g yarn@1.22.22
       - name: Install Dependencies
         id: install_dependencies
         run: cd .repo && yarn install --check-files --frozen-lockfile
