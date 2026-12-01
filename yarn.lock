@@ -263,10 +263,10 @@
   resolved "https://registry.yarnpkg.com/@bcoe/v8-coverage/-/v8-coverage-0.2.3.tgz#75a2e8b51cb758a7553d6804a5932d7aace75c39"
   integrity sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==
 
-"@cdk8s/projen-common@^0.1.57":
-  version "0.1.57"
-  resolved "https://registry.yarnpkg.com/@cdk8s/projen-common/-/projen-common-0.1.57.tgz#4571218d89c5bd8dd7c49faebed745fc65c673ad"
-  integrity sha512-tWXTUGsHDckI9TJqLj8PythBr+zs82kjEx2VsnlfLUXnRAH71/0pL1vG0rY+Maz7iBhsPm3CLXL7u1m+cBwzwA==
+"@cdk8s/projen-common@^0.1.60":
+  version "0.1.60"
+  resolved "https://registry.yarnpkg.com/@cdk8s/projen-common/-/projen-common-0.1.60.tgz#ae01b52d24fd7d75166faffd2be6cde03c1a5c04"
+  integrity sha512-4bXM7Q5wLImCZaHCHk7/+KuG5ihi3XejjNl52+X54vozbicN1gCkuGreQdfpq5azNnlgxLQA1yEmzEaayt4blw==
   dependencies:
     codemaker "^1.143.0"
     deepmerge "^4.3.1"
@@ -4289,10 +4289,10 @@ pretty-format@^27.0.0, pretty-format@^27.5.1:
     ansi-styles "^5.0.0"
     react-is "^17.0.1"
 
-projen@^0.105.14:
-  version "0.105.14"
-  resolved "https://registry.yarnpkg.com/projen/-/projen-0.105.14.tgz#b360daaa8b79a7eda2783c7fbf5417f68360a4eb"
-  integrity sha512-mig3nAjFkc8yeX5QYW8Br61e6Lwu8g3nodauPztG6NkNfxGE3SE87yT4a9IapHHVstRvWrEtArsXHukHjRsudQ==
+projen@^0.105.17:
+  version "0.105.17"
+  resolved "https://registry.yarnpkg.com/projen/-/projen-0.105.17.tgz#6be7a6a8a498ac418f4a0df20f60fb3b772ace59"
+  integrity sha512-TASDUpDsqaP56MSrie1wxtjUHTuADrNw8JgF7JZEmD8ixh5ixI83yQLkt5HJRSHnzS3lUoIrjYjRDQCV+3aR3g==
   dependencies:
     "@iarna/toml" "^2.2.5"
     case "^1.6.3"
