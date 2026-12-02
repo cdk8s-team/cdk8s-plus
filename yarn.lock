@@ -4289,10 +4289,10 @@ pretty-format@^27.0.0, pretty-format@^27.5.1:
     ansi-styles "^5.0.0"
     react-is "^17.0.1"
 
-projen@^0.105.17:
-  version "0.105.17"
-  resolved "https://registry.yarnpkg.com/projen/-/projen-0.105.17.tgz#6be7a6a8a498ac418f4a0df20f60fb3b772ace59"
-  integrity sha512-TASDUpDsqaP56MSrie1wxtjUHTuADrNw8JgF7JZEmD8ixh5ixI83yQLkt5HJRSHnzS3lUoIrjYjRDQCV+3aR3g==
+projen@^0.105.19:
+  version "0.105.19"
+  resolved "https://registry.yarnpkg.com/projen/-/projen-0.105.19.tgz#fa9eb35956f9deb0910f512e9c5ed7625586ed8d"
+  integrity sha512-AOGl3i//kOrKLhqm15veHuAPLjO8QWMHY/PURqF64dFeXF1ZhDWaImTmiOfxVFgq6MLZmo111VJe+HHALSOkTA==
   dependencies:
     "@iarna/toml" "^2.2.5"
     case "^1.6.3"
