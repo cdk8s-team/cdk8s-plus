@@ -3587,9 +3587,9 @@ jsii-diff@^1.143.0:
     yargs "^17.7.3"
 
 jsii-docgen@^10.5.0:
-  version "10.13.6"
-  resolved "https://registry.yarnpkg.com/jsii-docgen/-/jsii-docgen-10.13.6.tgz#4f52ea81f81570aafea3c83f0ede0c149bf55c38"
-  integrity sha512-0Qe7mnbkD7wp4kxzqMeWZ/a5pzuf73YMgctmB3EobQH5J1HlQLc4G/SQGDiQBfVpDVZDfHMTRvwC0Ty1YpElIw==
+  version "10.13.7"
+  resolved "https://registry.yarnpkg.com/jsii-docgen/-/jsii-docgen-10.13.7.tgz#a42fda01a9e2e117736fe85b2f9f384b140b2774"
+  integrity sha512-w+j20eJoi8d8AQ1Bv75bh+6imUFgoXbTJ1S3zenIkr6Del1glpMSmb8eMWCwRtholuMq+3AgK8eM+K8a+uyqSQ==
   dependencies:
     "@jsii/spec" "^1.143.0"
     case "^1.6.3"
