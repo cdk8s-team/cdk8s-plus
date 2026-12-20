@@ -271,7 +271,7 @@
     codemaker "^1.144.0"
     deepmerge "^4.3.1"
 
-"@conventional-changelog/git-client@3.2.0", "@conventional-changelog/git-client@^3.1.2", "@conventional-changelog/git-client@^3.2.0":
+"@conventional-changelog/git-client@3.2.0":
   version "3.2.0"
   resolved "https://registry.yarnpkg.com/@conventional-changelog/git-client/-/git-client-3.2.0.tgz#69e783d11d172c8940c531f750e7d9644decfb72"
   integrity sha512-sD/E0vzpkoDz/dqM1Hhv0ihC4KBw6RXjefeO8SG1XrX+wGkMxe1pKeedkKDPCtr2JjuhbuS9aJNgOvnT8hbeBw==
@@ -280,10 +280,24 @@
     "@simple-libs/stream-utils" "^2.0.0"
     verkit "^0.5.0"
 
-"@conventional-changelog/template@1.4.1", "@conventional-changelog/template@^1.4.0":
+"@conventional-changelog/git-client@^3.1.2", "@conventional-changelog/git-client@^3.2.0":
+  version "3.2.1"
+  resolved "https://registry.yarnpkg.com/@conventional-changelog/git-client/-/git-client-3.2.1.tgz#c7e8b14662f7a3c019720e0f48bb80fd9a94d1c7"
+  integrity sha512-g1CPcBO0NroS+gKeVqdFsLBwc4CJ2R8h9ZF8QgJi1Ou4UA3WDrSe6X/lc++YAlg+plU8NYSWPqXFambHZGvIVw==
+  dependencies:
+    "@simple-libs/child-process-utils" "^2.0.0"
+    "@simple-libs/stream-utils" "^2.0.1"
+    verkit "^0.5.0"
+
+"@conventional-changelog/template@1.4.1":
   version "1.4.1"
   resolved "https://registry.yarnpkg.com/@conventional-changelog/template/-/template-1.4.1.tgz#cfb4cc394ef7adc60d221fe9547fcad2466b866f"
   integrity sha512-mHyyEL0eIEqJ6+aF24+AdZRo4bu4W5GdUiCiCx5X7kfDY51ye8GQJ264uOINObrRSKxtSRCOWPpl9hbOy4UzxQ==
+
+"@conventional-changelog/template@^1.4.0":
+  version "1.4.2"
+  resolved "https://registry.yarnpkg.com/@conventional-changelog/template/-/template-1.4.2.tgz#81013b9c6c79c7ff9ef377fb2358f4417ecfe7b9"
+  integrity sha512-yi7WlxTPq/SzXDCAKAo5IaaacwUh7qiWyosGKbnBrSUIs3gh/ygQ4kV1AQ7OoVDQBF9qmwGxpfvyEosws9abKQ==
 
 "@cspotcode/source-map-support@^0.8.0":
   version "0.8.1"
@@ -766,10 +780,10 @@
     "@simple-libs/hosted-git-info" "^2.0.0"
     semver "^7.8.5"
 
-"@simple-libs/stream-utils@^2.0.0":
-  version "2.0.0"
-  resolved "https://registry.yarnpkg.com/@simple-libs/stream-utils/-/stream-utils-2.0.0.tgz#758d2a0876b4d672dac1eae212cdbab452670d3c"
-  integrity sha512-fCTuZK4QBa+39Oz9l4OGfJfz+GpwCp3AqO7Zch3to99xHPgstVsRFpeQ8LNd2o1Gv8raL2mCFwiaHh7bFSp5DQ==
+"@simple-libs/stream-utils@^2.0.0", "@simple-libs/stream-utils@^2.0.1":
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/@simple-libs/stream-utils/-/stream-utils-2.0.1.tgz#edc5b163c7582ef7ff5ec78323e6819bfb593ef3"
+  integrity sha512-9UmAXNphfTtCuaecuE3TSfLxRL2v5Tc2N9DrAtGP0Zr/y6z3m3F/LytrO+8OvuxgV+W0vMrp2y7cOQEHmJAq3g==
 
 "@sinonjs/commons@^1.7.0":
   version "1.8.6"
@@ -1475,14 +1489,14 @@ case@^1.6.3:
   resolved "https://registry.yarnpkg.com/case/-/case-1.6.3.tgz#0a4386e3e9825351ca2e6216c60467ff5f1ea1c9"
   integrity sha512-mzDSXIPaFwVDvZAHqZ9VlbyF4yyXRuX6IvB06WvPYkqJVO24kX1PPhv9bfpKNFZyxYFmmgo03HUiD8iklmJYRQ==
 
-cdk8s-cli@^2.207.97:
-  version "2.207.97"
-  resolved "https://registry.yarnpkg.com/cdk8s-cli/-/cdk8s-cli-2.207.97.tgz#16091d8c9d315b03e3d99214a415b56b960e8568"
-  integrity sha512-t3l3GH2oxtu6HwxcAYhElplzcteepqYEt9Qxq8F9EWF1ZdjweXDXm8dRpERX3Ni71I/zVY0D7lfj0n6ftjb9Kw==
+cdk8s-cli@^2.207.98:
+  version "2.207.98"
+  resolved "https://registry.yarnpkg.com/cdk8s-cli/-/cdk8s-cli-2.207.98.tgz#0ab61cf42e2a8451666ed0c38f510bdd9743f1e3"
+  integrity sha512-b4BO8EHzCxiZG/NZpSmc3nrr7tZ6a6v12pqaG8z6THv8u8qdZhSZRLb7PYP+8C+rIAJSYJheyWioZzAsGK4sMg==
   dependencies:
     "@types/node" "^16"
     ajv "^8.20.0"
-    cdk8s "^2.70.137"
+    cdk8s "^2.70.138"
     cdk8s-plus-33 "^2.5.63"
     codemaker "^1.144.0"
     colors "1.4.0"
@@ -1505,10 +1519,10 @@ cdk8s-plus-33@^2.5.63:
   dependencies:
     minimatch "^9.0.9"
 
-cdk8s@2.70.137, cdk8s@^2.70.137:
-  version "2.70.137"
-  resolved "https://registry.yarnpkg.com/cdk8s/-/cdk8s-2.70.137.tgz#243d4c11c7536c27da3c5419bdfc618aaee57ad1"
-  integrity sha512-YyQRkvUXeUCBGFzuZekdIBZ56InC7i8K/3TZNZMO/cIGvBlqZXGnkEgD+Tg0I73EibbkDpFQQPaQhR08c/IaIA==
+cdk8s@2.70.138, cdk8s@^2.70.138:
+  version "2.70.138"
+  resolved "https://registry.yarnpkg.com/cdk8s/-/cdk8s-2.70.138.tgz#25674f7c32033fb2b2e0ee0536f0745f718c9d85"
+  integrity sha512-CSNsn0omrZLtsFsy9SslebvsMBHBFRazAE27b8JroPW4/nLsqffJgx/5uZ19fDWUDZeNANSxnSZyCnG7lWyaAw==
   dependencies:
     fast-json-patch "^3.2.0"
     follow-redirects "^1.16.3"
@@ -1732,11 +1746,11 @@ conventional-commits-filter@^6.0.1:
   integrity sha512-cs+LadpH7Kpw0M3k8wurk+sOVVDAENA0iK4OBOrkL94j5lEVYRJ4j3zd2bhY9qgzyrPqthdcYT3axzRN7AliMg==
 
 conventional-commits-parser@^7.1.2, conventional-commits-parser@^7.1.4:
-  version "7.1.5"
-  resolved "https://registry.yarnpkg.com/conventional-commits-parser/-/conventional-commits-parser-7.1.5.tgz#f1f58aefbacba8392324cd903410704a86675420"
-  integrity sha512-k+KGBaz5+kLad1LGWR2QbmOnFAX66AmKYfsmm4fXUjpVSFI6c6WgL9Vr8P71OXZyXpWPXS0yxKvrSPGNDCFchw==
+  version "7.1.6"
+  resolved "https://registry.yarnpkg.com/conventional-commits-parser/-/conventional-commits-parser-7.1.6.tgz#9268cba4a939a81f6d5a54d6bb69a448a7c0a5f3"
+  integrity sha512-24xPCpLfsfrvxODfeEQAWy075a3+3hmi2ROWTk8yTS9vM61gI2xhjDJzWAf/gfMG1dp+s9YipCbKAewD+QjBVA==
   dependencies:
-    "@simple-libs/stream-utils" "^2.0.0"
+    "@simple-libs/stream-utils" "^2.0.1"
     argue-cli "^3.1.0"
 
 conventional-recommended-bump@12.1.1:
