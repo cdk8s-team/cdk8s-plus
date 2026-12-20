@@ -695,7 +695,7 @@
   resolved "https://registry.yarnpkg.com/@jsii/spec/-/spec-1.144.0.tgz#53f4538a9f6186426d98527c00e09036961e57f8"
   integrity sha512-kNl95jMNMgj5zuOGTpmYuN7NRqpTihLZjoavlWjdkksp0mVCaqm1CdL2jIGVYJg8riyY4auekBMotNiZToUE6g==
 
-"@jsii/spec@1.500.0", "@jsii/spec@^1.143.0":
+"@jsii/spec@1.500.0", "@jsii/spec@^1.143.0", "@jsii/spec@^1.500.0":
   version "1.500.0"
   resolved "https://registry.yarnpkg.com/@jsii/spec/-/spec-1.500.0.tgz#11d78cd39009077ed3b6f6e29b8f3b5ccb4a7b20"
   integrity sha512-S1Gzplu4lPQiBIPo3xrye7F4HT6Bus47B4U3vJ5kQL98jcszkdUXQnRe+woV5AEBEe7EqqH56xow1+seIoy+wg==
@@ -3618,15 +3618,15 @@ jsii-diff@^1.500.0:
     yargs "^17.7.3"
 
 jsii-docgen@^10.5.0:
-  version "10.13.9"
-  resolved "https://registry.yarnpkg.com/jsii-docgen/-/jsii-docgen-10.13.9.tgz#34596fa41f4571db24dd872b3fcaf2542be99aac"
-  integrity sha512-G8sSi5Szy1ca2T+a/eDbqLPiWk9rI5g+cobUfotNG8TqCaSzqbLAbp0thtYQp8nMnU4eFyeT20KzVyEkmt8F6A==
+  version "10.14.0"
+  resolved "https://registry.yarnpkg.com/jsii-docgen/-/jsii-docgen-10.14.0.tgz#8c387a999a6a8268fd2dae162cce1eda1e0fc80c"
+  integrity sha512-np9EV7z1Q62gm0QYk7UU2Zb2/gUlg1pER4n90a0f9crf2T7L3Q7igc2K7xa1Gwz9pmrzukgmLHpALRR34ymjuA==
   dependencies:
-    "@jsii/spec" "^1.143.0"
+    "@jsii/spec" "^1.500.0"
     case "^1.6.3"
     fast-glob "^3.3.3"
     fs-extra "^10.1.0"
-    jsii-reflect "^1.143.0"
+    jsii-reflect "^1.500.0"
     json-stream-stringify "^3.1.7"
     semver "^7.8.6"
     yargs "^16.2.2"
@@ -3649,7 +3649,7 @@ jsii-pacmak@^1.113.0, jsii-pacmak@^1.144.0:
     xmlbuilder "^15.1.1"
     yargs "^17.7.3"
 
-jsii-reflect@^1.143.0, jsii-reflect@^1.144.0, jsii-reflect@^1.500.0:
+jsii-reflect@^1.144.0, jsii-reflect@^1.500.0:
   version "1.500.0"
   resolved "https://registry.yarnpkg.com/jsii-reflect/-/jsii-reflect-1.500.0.tgz#7f71bece9ea9b18254c9618d659777a405d5a8f8"
   integrity sha512-TXXOmfHwn8VPwObvLTOgmnGZgR6+SDAxZ8nmam08gCKq8CxDpmIb5kKbcfANuJWYOGalWHHSylJeWFyFO3zrsw==
