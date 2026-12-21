@@ -661,14 +661,6 @@
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
 
-"@jsii/check-node@1.143.0":
-  version "1.143.0"
-  resolved "https://registry.yarnpkg.com/@jsii/check-node/-/check-node-1.143.0.tgz#f12963b3de96883f207915d36fad38d347a9289b"
-  integrity sha512-4BawLEyDtjSteM7PRamldWBpLv6yJ1hW6JTBSFMN1Z2fcE2UbN19r+UQ6IvpIRlYapiI1ILYUGhIK39YvqE04Q==
-  dependencies:
-    chalk "^4.1.2"
-    semver "^7.8.6"
-
 "@jsii/check-node@1.144.0":
   version "1.144.0"
   resolved "https://registry.yarnpkg.com/@jsii/check-node/-/check-node-1.144.0.tgz#cf93d6a7fd0d358d4eaefebe16f8870d1d6b2870"
@@ -677,7 +669,7 @@
     chalk "^4.1.2"
     semver "^7.8.6"
 
-"@jsii/check-node@1.500.0", "@jsii/check-node@^1.143.0", "@jsii/check-node@^1.500.0":
+"@jsii/check-node@1.500.0", "@jsii/check-node@^1.500.0":
   version "1.500.0"
   resolved "https://registry.yarnpkg.com/@jsii/check-node/-/check-node-1.500.0.tgz#37822c51e05f32dfe987829db89c5a77ce168c86"
   integrity sha512-eyNwOuiwZuiocTud8/z54bG5Abj51Tt5KJURW2Y9BJBjGc48+kxiNd+JaVK2A/9biuLNdoKW3j0quL+sm/ktqg==
@@ -685,17 +677,12 @@
     chalk "^4.1.2"
     semver "^7.8.6"
 
-"@jsii/spec@1.143.0":
-  version "1.143.0"
-  resolved "https://registry.yarnpkg.com/@jsii/spec/-/spec-1.143.0.tgz#1309e0cbb423529c3340db0ba072e7e67b7d398a"
-  integrity sha512-37FQ1/6yzFBYVMSFkeDajUNjf/9OVgyi1zRh6aMGFjKfgiagVDoI83Pn2h5i3WgJzDXx556+BFevYtfYoS1dqg==
-
 "@jsii/spec@1.144.0":
   version "1.144.0"
   resolved "https://registry.yarnpkg.com/@jsii/spec/-/spec-1.144.0.tgz#53f4538a9f6186426d98527c00e09036961e57f8"
   integrity sha512-kNl95jMNMgj5zuOGTpmYuN7NRqpTihLZjoavlWjdkksp0mVCaqm1CdL2jIGVYJg8riyY4auekBMotNiZToUE6g==
 
-"@jsii/spec@1.500.0", "@jsii/spec@^1.143.0", "@jsii/spec@^1.500.0":
+"@jsii/spec@1.500.0", "@jsii/spec@^1.500.0":
   version "1.500.0"
   resolved "https://registry.yarnpkg.com/@jsii/spec/-/spec-1.500.0.tgz#11d78cd39009077ed3b6f6e29b8f3b5ccb4a7b20"
   integrity sha512-S1Gzplu4lPQiBIPo3xrye7F4HT6Bus47B4U3vJ5kQL98jcszkdUXQnRe+woV5AEBEe7EqqH56xow1+seIoy+wg==
@@ -3661,32 +3648,13 @@ jsii-reflect@^1.144.0, jsii-reflect@^1.500.0:
     oo-ascii-tree "^1.500.0"
     yargs "^17.7.3"
 
-jsii-rosetta@^5.9.3, jsii-rosetta@^5.9.81:
+jsii-rosetta@^5.9.3, jsii-rosetta@^5.9.81, jsii-rosetta@~5.9.0:
   version "5.9.81"
   resolved "https://registry.yarnpkg.com/jsii-rosetta/-/jsii-rosetta-5.9.81.tgz#3b186ba98d54d25c62203e00f6775a9747e039a2"
   integrity sha512-z9Ajb3XnVbo89jPTG19jEXXUsO4Il9mGat9TZFd8lCJ4mb76GsgW34wzO5/97/Yz5E5MsxvNlJwTDMrU7uWJ9Q==
   dependencies:
     "@jsii/check-node" "^1.500.0"
     "@jsii/spec" "^1.500.0"
-    "@xmldom/xmldom" "^0.9.12"
-    chalk "^4"
-    commonmark "^0.31.2"
-    fast-glob "^3.3.3"
-    jsii "~5.9.1"
-    semver "^7.8.6"
-    semver-intersect "^1.5.0"
-    stream-json "^3.9.0"
-    typescript "~5.9"
-    workerpool "^6.5.1"
-    yargs "^17.7.3"
-
-jsii-rosetta@~5.9.0:
-  version "5.9.80"
-  resolved "https://registry.yarnpkg.com/jsii-rosetta/-/jsii-rosetta-5.9.80.tgz#700687f3f3e9a2bdf933653f9fb64146744f6d6c"
-  integrity sha512-qr9+IlByShca2zZQJp8yWNgd9hybInWr2y07E/NjhactJSnly3rwtdtRo1QCiG1y9U5/GQWy4t+iGUVtS8fxKA==
-  dependencies:
-    "@jsii/check-node" "^1.143.0"
-    "@jsii/spec" "^1.143.0"
     "@xmldom/xmldom" "^0.9.12"
     chalk "^4"
     commonmark "^0.31.2"
@@ -3711,25 +3679,7 @@ jsii-srcmak@0.1.1319:
     ncp "^2.0.0"
     yargs "^17.7.2"
 
-jsii@~5.9.0:
-  version "5.9.66"
-  resolved "https://registry.yarnpkg.com/jsii/-/jsii-5.9.66.tgz#14bdec931f63175f4483dd82eff29345ecb5a52a"
-  integrity sha512-YVPmQLsqvkg5ES3OmtaPaOne2V6Xa/xWvIs3v9rPDLB6WH1y5E9j7mNJSvbfn1TLoAbZzQOZ2ud84mdAaKZqJA==
-  dependencies:
-    "@jsii/check-node" "1.143.0"
-    "@jsii/spec" "1.143.0"
-    case "^1.6.3"
-    chalk "^4"
-    fast-deep-equal "^3.1.3"
-    log4js "^6.9.1"
-    semver "^7.8.6"
-    semver-intersect "^1.5.0"
-    sort-json "^2.0.1"
-    spdx-license-list "^6.12.0"
-    typescript "~5.9"
-    yargs "^17.7.3"
-
-jsii@~5.9.1, jsii@~5.9.3:
+jsii@~5.9.0, jsii@~5.9.1, jsii@~5.9.3:
   version "5.9.67"
   resolved "https://registry.yarnpkg.com/jsii/-/jsii-5.9.67.tgz#c157dad37d1bc79048dd9b476908011c2e168bb6"
   integrity sha512-HNv0mCdqytONVO/Hga6upyBHriZDAWdhT6Gt54Yq5Fx7PfFGiWpb4huAEaIpnUiGIaEV4HCot5k0WImxgM1B7Q==
