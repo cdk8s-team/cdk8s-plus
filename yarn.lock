@@ -3636,24 +3636,6 @@ jsii-pacmak@^1.113.0, jsii-pacmak@^1.145.0:
     xmlbuilder "^15.1.1"
     yargs "^17.7.3"
 
-jsii-pacmak@^1.144.0:
-  version "1.144.0"
-  resolved "https://registry.yarnpkg.com/jsii-pacmak/-/jsii-pacmak-1.144.0.tgz#5561b6ff25002a0c35b180263dd44011baeb1f55"
-  integrity sha512-w5wigkNwS0+Oa1FANEoCXNh7nsuqEulczwPRxSNL8WpjRFPGYJ87aKo4VrtSafydyR4rkc3KAu0lhnK4Ur2pcA==
-  dependencies:
-    "@jsii/check-node" "1.144.0"
-    "@jsii/spec" "1.144.0"
-    clone "^2.1.2"
-    codemaker "^1.144.0"
-    commonmark "^0.31.2"
-    escape-string-regexp "^4.0.0"
-    fs-extra "^10.1.0"
-    jsii-reflect "^1.144.0"
-    semver "^7.8.6"
-    spdx-license-list "^6.12.0"
-    xmlbuilder "^15.1.1"
-    yargs "^17.7.3"
-
 jsii-reflect@^1.144.0, jsii-reflect@^1.500.0:
   version "1.500.0"
   resolved "https://registry.yarnpkg.com/jsii-reflect/-/jsii-reflect-1.500.0.tgz#7f71bece9ea9b18254c9618d659777a405d5a8f8"
