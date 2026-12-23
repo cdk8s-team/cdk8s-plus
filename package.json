@@ -1,6 +1,6 @@
 {
-  "name": "cdk8s-plus-37",
-  "description": "cdk8s+ is a software development framework that provides high level abstractions for authoring Kubernetes applications. cdk8s-plus-37 synthesizes Kubernetes manifests for Kubernetes 1.37.0",
+  "name": "cdk8s-plus-38",
+  "description": "cdk8s+ is a software development framework that provides high level abstractions for authoring Kubernetes applications. cdk8s-plus-38 synthesizes Kubernetes manifests for Kubernetes 1.38.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/cdk8s-team/cdk8s-plus.git"
@@ -30,7 +30,7 @@
     "post-compile": "projen post-compile",
     "post-upgrade": "projen post-upgrade",
     "pre-compile": "projen pre-compile",
-    "release:k8s-37/main": "projen release:k8s-37/main",
+    "release:k8s-38/main": "projen release:k8s-38/main",
     "rotate": "projen rotate",
     "test": "projen test",
     "test:watch": "projen test:watch",
@@ -151,19 +151,19 @@
     "outdir": "dist",
     "targets": {
       "java": {
-        "package": "org.cdk8s.plus37",
+        "package": "org.cdk8s.plus38",
         "maven": {
           "groupId": "org.cdk8s",
-          "artifactId": "cdk8s-plus-37"
+          "artifactId": "cdk8s-plus-38"
         }
       },
       "python": {
-        "distName": "cdk8s-plus-37",
-        "module": "cdk8s_plus_37"
+        "distName": "cdk8s-plus-38",
+        "module": "cdk8s_plus_38"
       },
       "dotnet": {
-        "namespace": "Org.Cdk8s.Plus37",
-        "packageId": "Org.Cdk8s.Plus37"
+        "namespace": "Org.Cdk8s.Plus38",
+        "packageId": "Org.Cdk8s.Plus38"
       },
       "go": {
         "moduleName": "github.com/cdk8s-team/cdk8s-plus-go"
