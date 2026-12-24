@@ -669,14 +669,6 @@
     chalk "^4.1.2"
     semver "^7.8.6"
 
-"@jsii/check-node@1.500.0":
-  version "1.500.0"
-  resolved "https://registry.yarnpkg.com/@jsii/check-node/-/check-node-1.500.0.tgz#37822c51e05f32dfe987829db89c5a77ce168c86"
-  integrity sha512-eyNwOuiwZuiocTud8/z54bG5Abj51Tt5KJURW2Y9BJBjGc48+kxiNd+JaVK2A/9biuLNdoKW3j0quL+sm/ktqg==
-  dependencies:
-    chalk "^4.1.2"
-    semver "^7.8.6"
-
 "@jsii/check-node@1.501.0", "@jsii/check-node@^1.144.0", "@jsii/check-node@^1.500.0":
   version "1.501.0"
   resolved "https://registry.yarnpkg.com/@jsii/check-node/-/check-node-1.501.0.tgz#51c960b873bb877ab95c14a338e61166ba2df2c2"
@@ -689,11 +681,6 @@
   version "1.144.0"
   resolved "https://registry.yarnpkg.com/@jsii/spec/-/spec-1.144.0.tgz#53f4538a9f6186426d98527c00e09036961e57f8"
   integrity sha512-kNl95jMNMgj5zuOGTpmYuN7NRqpTihLZjoavlWjdkksp0mVCaqm1CdL2jIGVYJg8riyY4auekBMotNiZToUE6g==
-
-"@jsii/spec@1.500.0":
-  version "1.500.0"
-  resolved "https://registry.yarnpkg.com/@jsii/spec/-/spec-1.500.0.tgz#11d78cd39009077ed3b6f6e29b8f3b5ccb4a7b20"
-  integrity sha512-S1Gzplu4lPQiBIPo3xrye7F4HT6Bus47B4U3vJ5kQL98jcszkdUXQnRe+woV5AEBEe7EqqH56xow1+seIoy+wg==
 
 "@jsii/spec@1.501.0", "@jsii/spec@^1.144.0", "@jsii/spec@^1.500.0":
   version "1.501.0"
@@ -1489,14 +1476,14 @@ case@^1.6.3:
   resolved "https://registry.yarnpkg.com/case/-/case-1.6.3.tgz#0a4386e3e9825351ca2e6216c60467ff5f1ea1c9"
   integrity sha512-mzDSXIPaFwVDvZAHqZ9VlbyF4yyXRuX6IvB06WvPYkqJVO24kX1PPhv9bfpKNFZyxYFmmgo03HUiD8iklmJYRQ==
 
-cdk8s-cli@^2.207.101:
-  version "2.207.101"
-  resolved "https://registry.yarnpkg.com/cdk8s-cli/-/cdk8s-cli-2.207.101.tgz#fb344638a1a6e57ef17340a29f98a9b8ed8a4b7e"
-  integrity sha512-AqEETnteuOz8VmNeeeyXiEb+FbjUSrfTEEg26gH9rsmJcEZ63uN10FEYuyVwGotPQ5b8TTWDs56ZkSwZejQ6oQ==
+cdk8s-cli@^2.207.102:
+  version "2.207.102"
+  resolved "https://registry.yarnpkg.com/cdk8s-cli/-/cdk8s-cli-2.207.102.tgz#b791775494d37d00c9f67b6269ed298c859965be"
+  integrity sha512-WFWLSJVyN9XKwrx4zioC/8OH9wHVFJzz8G5jG4U7AZ0k2l67bfTSylc+2ANTivWJxSyG59zCkvMWrM1uwHULkw==
   dependencies:
     "@types/node" "^16"
     ajv "^8.20.0"
-    cdk8s "^2.70.141"
+    cdk8s "^2.70.142"
     cdk8s-plus-33 "^2.5.63"
     codemaker "^1.145.0"
     colors "1.4.0"
@@ -1519,10 +1506,10 @@ cdk8s-plus-33@^2.5.63:
   dependencies:
     minimatch "^9.0.9"
 
-cdk8s@2.70.141, cdk8s@^2.70.141:
-  version "2.70.141"
-  resolved "https://registry.yarnpkg.com/cdk8s/-/cdk8s-2.70.141.tgz#5afdb808dddb9ffe098325832660c5b08ddde8d5"
-  integrity sha512-GNP04tbJ8evmP/20itL3nGJd2OfLMABdEM3KTqT53yAamE/cHXYXmyxfBUFf8CeqhKGHfOHYE3ylFxTDFrAMRA==
+cdk8s@2.70.142, cdk8s@^2.70.142:
+  version "2.70.142"
+  resolved "https://registry.yarnpkg.com/cdk8s/-/cdk8s-2.70.142.tgz#c2e81575d0e530e726da1b210c334521b6b3614f"
+  integrity sha512-VWE7UMfkKH1rNiS6rDBp7pvWP+709zeOKFQdcOdAlfWxu0ZC+Qn+H0WEjZmi/vtImO2E8442nGUGSR2rpIJA3A==
   dependencies:
     fast-json-patch "^3.2.0"
     follow-redirects "^1.16.3"
@@ -2394,25 +2381,25 @@ fast-uri@^3.0.1:
   resolved "https://registry.yarnpkg.com/fast-uri/-/fast-uri-3.1.9.tgz#f1deba822b1d6ac79da2f860e872a63470cff203"
   integrity sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==
 
-fast-xml-builder@^1.3.2:
-  version "1.3.2"
-  resolved "https://registry.yarnpkg.com/fast-xml-builder/-/fast-xml-builder-1.3.2.tgz#08837335066983b7659f342ce1559869c068192e"
-  integrity sha512-OX91VSlShLPDgRZV7tk/YQ4l8tT75QziF5Ixg8g4PFbCVPjuTWwN+yQfAxLJ0dufJpprdOd6HlM74Jhd39TcBQ==
+fast-xml-builder@^1.3.4:
+  version "1.3.4"
+  resolved "https://registry.yarnpkg.com/fast-xml-builder/-/fast-xml-builder-1.3.4.tgz#4b10b75291015ac82667c710e78380ea1affc495"
+  integrity sha512-BKUAe8H4sxOXpBILAojILqaAyQnqHvBRajhRAO+in9Qojq/4Moq4X3r8e29XcU+0rbyohDkflx7K4QZHtB9gpg==
   dependencies:
     path-expression-matcher "^1.6.2"
     xml-naming "^0.3.0"
 
 fast-xml-parser@^5.12.1:
-  version "5.12.1"
-  resolved "https://registry.yarnpkg.com/fast-xml-parser/-/fast-xml-parser-5.12.1.tgz#a0f3ebed7a1107db9456c0dd0ed233cbc00ae709"
-  integrity sha512-wR8dO/fx+z8C5exuem1e7BKOWvjsuzvjS/tvA/Xu3Z1zQqJGcXrPzXbcAiaMgp2KjreEROcTkmnnisrcmJ2hYQ==
+  version "5.12.2"
+  resolved "https://registry.yarnpkg.com/fast-xml-parser/-/fast-xml-parser-5.12.2.tgz#530b0e1aed48cbfcac47856fd744b9bf3eb63adc"
+  integrity sha512-41m7UgssYJpDLS/25I6IS+4ESRp3Qc4MJUKhTKM/nRw9mBvSvu+/VkwAFW7rSrpMNF9ZrEZC3zcZMf7wsgd65Q==
   dependencies:
     "@nodable/entities" "^3.1.0"
-    fast-xml-builder "^1.3.2"
-    is-unsafe "^2.0.3"
+    fast-xml-builder "^1.3.4"
+    is-unsafe "^2.0.4"
     path-expression-matcher "^1.6.2"
     strnum "^2.5.1"
-    xml-naming "^0.3.0"
+    xml-naming "^0.3.1"
 
 fastq@^1.6.0:
   version "1.20.5"
@@ -3055,10 +3042,10 @@ is-unicode-supported@^2.0.0:
   resolved "https://registry.yarnpkg.com/is-unicode-supported/-/is-unicode-supported-2.1.0.tgz#09f0ab0de6d3744d48d265ebb98f65d11f2a9b3a"
   integrity sha512-mE00Gnza5EEB3Ds0HfMyllZzbBrmLOX3vfWoj9A9PEnTfratQ/BcaJOuMhnkhjXvb2+FkY3VuHqtAGpTPmglFQ==
 
-is-unsafe@^2.0.3:
-  version "2.0.3"
-  resolved "https://registry.yarnpkg.com/is-unsafe/-/is-unsafe-2.0.3.tgz#c8bc72c9d354dc9483dab9c26ff69bf5ec68d7b0"
-  integrity sha512-ZBllczCCO267vgdFb6Tq3pv+LhHaCiGMdr+ZsuL+OopruAg7S+3ZDs1vD0RPC0uSrkjzbraxaGjtX1YBxjPeFQ==
+is-unsafe@^2.0.4:
+  version "2.0.4"
+  resolved "https://registry.yarnpkg.com/is-unsafe/-/is-unsafe-2.0.4.tgz#19bd2daa13037db0692e7a922161c31930d88aaf"
+  integrity sha512-H9vAIRrT2wGRwuNu3aj9L7RbsMfNT5tFa0UdnXs+hEedXa6Ai8WiXlqdeRsp6KMrH111S+NwyBlYEwDpSgXhlQ==
 
 is-weakmap@^2.0.2:
   version "2.0.2"
@@ -3605,15 +3592,15 @@ jsesc@^3.0.2:
   resolved "https://registry.yarnpkg.com/jsesc/-/jsesc-3.1.0.tgz#74d335a234f67ed19907fdadfac7ccf9d409825d"
   integrity sha512-/sM3dO2FOzXjKQhJuo0Q173wf2KOo8t4I8vHy6lF9poUp7bKT0/NHE8fPX23PwfhnykfqnC2xRxOnVw5XuGIaA==
 
-jsii-diff@^1.500.0:
-  version "1.500.0"
-  resolved "https://registry.yarnpkg.com/jsii-diff/-/jsii-diff-1.500.0.tgz#f58f39a78ee07931d0445266e10785d2aefc53da"
-  integrity sha512-TMsUJOusUlM2E2CqEYTA1TKRLWZqIx3MP8bLTFTLpQKcYINtDgP4tujBwXfta1Z1j8wAaoa1jKC2TlwI//bdHQ==
+jsii-diff@^1.501.0:
+  version "1.501.0"
+  resolved "https://registry.yarnpkg.com/jsii-diff/-/jsii-diff-1.501.0.tgz#907e14f492eec397ca2ce2facce030f2940a7619"
+  integrity sha512-ZB/Lz9tLQeb/lwprCRjKu2699jzz0C9/6qfO00zSskX96Suit0UnOUR+d1uJ3vvS9RgPYH2Ig9WRjFv5lx86ZQ==
   dependencies:
-    "@jsii/check-node" "1.500.0"
-    "@jsii/spec" "1.500.0"
+    "@jsii/check-node" "1.501.0"
+    "@jsii/spec" "1.501.0"
     fs-extra "^10.1.0"
-    jsii-reflect "^1.500.0"
+    jsii-reflect "^1.501.0"
     log4js "^6.9.1"
     yargs "^17.7.3"
 
@@ -3649,7 +3636,7 @@ jsii-pacmak@^1.113.0, jsii-pacmak@^1.145.0:
     xmlbuilder "^15.1.1"
     yargs "^17.7.3"
 
-jsii-reflect@^1.144.0, jsii-reflect@^1.500.0:
+jsii-reflect@^1.144.0, jsii-reflect@^1.500.0, jsii-reflect@^1.501.0:
   version "1.501.0"
   resolved "https://registry.yarnpkg.com/jsii-reflect/-/jsii-reflect-1.501.0.tgz#3d4029dffaa0918348f6d51189be88cf05c0e4d4"
   integrity sha512-l0ZW/PRKqiLfIvGvkIUj2MCF3Z2yBH8iTN8KihuZ3yY5JD3dyrWyPzNdt9n85tigavJLibFHZjLw7WVb/kTbIw==
@@ -5137,9 +5124,9 @@ universalify@^2.0.0:
   integrity sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw==
 
 update-browserslist-db@^1.4.0:
-  version "1.4.0"
-  resolved "https://registry.yarnpkg.com/update-browserslist-db/-/update-browserslist-db-1.4.0.tgz#2b03b1089585b595fd2c38a9c021c0e40a441633"
-  integrity sha512-WPJuOnjI9FWDct4fB+ej4Mz8opLaw5CDcZ2t44tFZ0vIQVYWzBhWR3mkixuUj/A7+vY4V9+ApOZ2YYLwdgq46w==
+  version "1.4.1"
+  resolved "https://registry.yarnpkg.com/update-browserslist-db/-/update-browserslist-db-1.4.1.tgz#fb0e77f353490b26c1b7ed7166bf3a8caffc27eb"
+  integrity sha512-6wmRjs6dnDMdO/Lez70VsBVHFnnKnhH2klppmVds65i3Pf4U93jaxLp789FgG0lJcAdED7bvxPSK5HFDvbMlzQ==
   dependencies:
     escalade "^3.2.0"
     picocolors "^1.1.1"
@@ -5367,7 +5354,7 @@ xml-name-validator@^3.0.0:
   resolved "https://registry.yarnpkg.com/xml-name-validator/-/xml-name-validator-3.0.0.tgz#6ae73e06de4d8c6e47f9fb181f78d648ad457c6a"
   integrity sha512-A5CUptxDsvxKJEU3yO6DuWBSJz/qizqzJKOMIfUJHETbBw/sFaDxgd6fxm1ewUaM0jZ444Fc5vC5ROYurg/4Pw==
 
-xml-naming@^0.3.0:
+xml-naming@^0.3.0, xml-naming@^0.3.1:
   version "0.3.1"
   resolved "https://registry.yarnpkg.com/xml-naming/-/xml-naming-0.3.1.tgz#e6efc5a78844b95bad49132bd5d8a7d1e639e51a"
   integrity sha512-EJ9yNAfjrIz2z7chbVlj4CD3HkPxXNPD6U6LzhKEfIFlRmEHtl7CN6C0qdPGL4hplTuj2wePPgIZN8aklE/2Og==
