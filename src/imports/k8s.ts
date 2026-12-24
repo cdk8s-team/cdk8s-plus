@@ -2527,7 +2527,7 @@ export class KubeJob extends ApiObject {
    *
    * @param props initialization props
    */
-  public static manifest(props: KubeJobProps = {}): any {
+  public static manifest(props: KubeJobProps): any {
     return {
       ...KubeJob.GVK,
       ...toJson_KubeJobProps(props),
@@ -2540,7 +2540,7 @@ export class KubeJob extends ApiObject {
    * @param id a scope-local name for the object
    * @param props initialization props
    */
-  public constructor(scope: Construct, id: string, props: KubeJobProps = {}) {
+  public constructor(scope: Construct, id: string, props: KubeJobProps) {
     super(scope, id, {
       ...KubeJob.GVK,
       ...props,
@@ -3497,7 +3497,7 @@ export class KubeLeaseCandidateListV1Beta1 extends ApiObject {
 }
 
 /**
- * Binding ties one object to another; for example, a pod is bound to a node by a scheduler.
+ * Binding assigns a pod to a node.
  *
  * @schema io.k8s.api.core.v1.Binding
  */
@@ -3551,7 +3551,7 @@ export class KubeBinding extends ApiObject {
 }
 
 /**
- * ComponentStatus (and ComponentStatusList) holds the cluster validation info. Deprecated: This API is deprecated in v1.19+
+ * ComponentStatus (and ComponentStatusList) holds the cluster validation info.
  *
  * @schema io.k8s.api.core.v1.ComponentStatus
  */
@@ -3605,7 +3605,7 @@ export class KubeComponentStatus extends ApiObject {
 }
 
 /**
- * Status of all the conditions for the component as a list of ComponentStatus objects. Deprecated: This API is deprecated in v1.19+
+ * Status of all the conditions for the component as a list of ComponentStatus objects.
  *
  * @schema io.k8s.api.core.v1.ComponentStatusList
  */
@@ -3782,8 +3782,6 @@ export class KubeConfigMapList extends ApiObject {
 	]
 
 Endpoints is a legacy API and does not contain information about all Service features. Use discoveryv1.EndpointSlice for complete information about Service endpoints.
-
-Deprecated: This API is deprecated in v1.33+. Use discoveryv1.EndpointSlice.
  *
  * @schema io.k8s.api.core.v1.Endpoints
  */
@@ -3837,7 +3835,7 @@ export class KubeEndpoints extends ApiObject {
 }
 
 /**
- * EndpointsList is a list of endpoints. Deprecated: This API is deprecated in v1.33+.
+ * EndpointsList is a list of endpoints.
  *
  * @schema io.k8s.api.core.v1.EndpointsList
  */
@@ -6035,7 +6033,7 @@ export class KubeIngressClass extends ApiObject {
    *
    * @param props initialization props
    */
-  public static manifest(props: KubeIngressClassProps = {}): any {
+  public static manifest(props: KubeIngressClassProps): any {
     return {
       ...KubeIngressClass.GVK,
       ...toJson_KubeIngressClassProps(props),
@@ -6048,7 +6046,7 @@ export class KubeIngressClass extends ApiObject {
    * @param id a scope-local name for the object
    * @param props initialization props
    */
-  public constructor(scope: Construct, id: string, props: KubeIngressClassProps = {}) {
+  public constructor(scope: Construct, id: string, props: KubeIngressClassProps) {
     super(scope, id, {
       ...KubeIngressClass.GVK,
       ...props,
@@ -7751,7 +7749,7 @@ export class KubeDeviceTaintRuleListV1Alpha3 extends ApiObject {
 }
 
 /**
- * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+ * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
  *
  * @schema io.k8s.api.resource.v1alpha3.ResourcePoolStatusRequest
  */
@@ -7860,456 +7858,6 @@ export class KubeResourcePoolStatusRequestListV1Alpha3 extends ApiObject {
 
 /**
  * DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
-
-This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- *
- * @schema io.k8s.api.resource.v1beta1.DeviceClass
- */
-export class KubeDeviceClassV1Beta1 extends ApiObject {
-  /**
-   * Returns the apiVersion and kind for "io.k8s.api.resource.v1beta1.DeviceClass"
-   */
-  public static readonly GVK: GroupVersionKind = {
-    apiVersion: 'resource.k8s.io/v1beta1',
-    kind: 'DeviceClass',
-  };
-
-  /**
-   * Renders a Kubernetes manifest for "io.k8s.api.resource.v1beta1.DeviceClass".
-   *
-   * This can be used to inline resource manifests inside other objects (e.g. as templates).
-   *
-   * @param props initialization props
-   */
-  public static manifest(props: KubeDeviceClassV1Beta1Props = {}): any {
-    return {
-      ...KubeDeviceClassV1Beta1.GVK,
-      ...toJson_KubeDeviceClassV1Beta1Props(props),
-    };
-  }
-
-  /**
-   * Defines a "io.k8s.api.resource.v1beta1.DeviceClass" API object
-   * @param scope the scope in which to define this object
-   * @param id a scope-local name for the object
-   * @param props initialization props
-   */
-  public constructor(scope: Construct, id: string, props: KubeDeviceClassV1Beta1Props = {}) {
-    super(scope, id, {
-      ...KubeDeviceClassV1Beta1.GVK,
-      ...props,
-    });
-  }
-
-  /**
-   * Renders the object to Kubernetes JSON.
-   */
-  public override toJson(): any {
-    const resolved = super.toJson();
-
-    return {
-      ...KubeDeviceClassV1Beta1.GVK,
-      ...toJson_KubeDeviceClassV1Beta1Props(resolved),
-    };
-  }
-}
-
-/**
- * DeviceClassList is a collection of classes.
- *
- * @schema io.k8s.api.resource.v1beta1.DeviceClassList
- */
-export class KubeDeviceClassListV1Beta1 extends ApiObject {
-  /**
-   * Returns the apiVersion and kind for "io.k8s.api.resource.v1beta1.DeviceClassList"
-   */
-  public static readonly GVK: GroupVersionKind = {
-    apiVersion: 'resource.k8s.io/v1beta1',
-    kind: 'DeviceClassList',
-  };
-
-  /**
-   * Renders a Kubernetes manifest for "io.k8s.api.resource.v1beta1.DeviceClassList".
-   *
-   * This can be used to inline resource manifests inside other objects (e.g. as templates).
-   *
-   * @param props initialization props
-   */
-  public static manifest(props: KubeDeviceClassListV1Beta1Props): any {
-    return {
-      ...KubeDeviceClassListV1Beta1.GVK,
-      ...toJson_KubeDeviceClassListV1Beta1Props(props),
-    };
-  }
-
-  /**
-   * Defines a "io.k8s.api.resource.v1beta1.DeviceClassList" API object
-   * @param scope the scope in which to define this object
-   * @param id a scope-local name for the object
-   * @param props initialization props
-   */
-  public constructor(scope: Construct, id: string, props: KubeDeviceClassListV1Beta1Props) {
-    super(scope, id, {
-      ...KubeDeviceClassListV1Beta1.GVK,
-      ...props,
-    });
-  }
-
-  /**
-   * Renders the object to Kubernetes JSON.
-   */
-  public override toJson(): any {
-    const resolved = super.toJson();
-
-    return {
-      ...KubeDeviceClassListV1Beta1.GVK,
-      ...toJson_KubeDeviceClassListV1Beta1Props(resolved),
-    };
-  }
-}
-
-/**
- * ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
-
-This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- *
- * @schema io.k8s.api.resource.v1beta1.ResourceClaim
- */
-export class KubeResourceClaimV1Beta1 extends ApiObject {
-  /**
-   * Returns the apiVersion and kind for "io.k8s.api.resource.v1beta1.ResourceClaim"
-   */
-  public static readonly GVK: GroupVersionKind = {
-    apiVersion: 'resource.k8s.io/v1beta1',
-    kind: 'ResourceClaim',
-  };
-
-  /**
-   * Renders a Kubernetes manifest for "io.k8s.api.resource.v1beta1.ResourceClaim".
-   *
-   * This can be used to inline resource manifests inside other objects (e.g. as templates).
-   *
-   * @param props initialization props
-   */
-  public static manifest(props: KubeResourceClaimV1Beta1Props = {}): any {
-    return {
-      ...KubeResourceClaimV1Beta1.GVK,
-      ...toJson_KubeResourceClaimV1Beta1Props(props),
-    };
-  }
-
-  /**
-   * Defines a "io.k8s.api.resource.v1beta1.ResourceClaim" API object
-   * @param scope the scope in which to define this object
-   * @param id a scope-local name for the object
-   * @param props initialization props
-   */
-  public constructor(scope: Construct, id: string, props: KubeResourceClaimV1Beta1Props = {}) {
-    super(scope, id, {
-      ...KubeResourceClaimV1Beta1.GVK,
-      ...props,
-    });
-  }
-
-  /**
-   * Renders the object to Kubernetes JSON.
-   */
-  public override toJson(): any {
-    const resolved = super.toJson();
-
-    return {
-      ...KubeResourceClaimV1Beta1.GVK,
-      ...toJson_KubeResourceClaimV1Beta1Props(resolved),
-    };
-  }
-}
-
-/**
- * ResourceClaimList is a collection of claims.
- *
- * @schema io.k8s.api.resource.v1beta1.ResourceClaimList
- */
-export class KubeResourceClaimListV1Beta1 extends ApiObject {
-  /**
-   * Returns the apiVersion and kind for "io.k8s.api.resource.v1beta1.ResourceClaimList"
-   */
-  public static readonly GVK: GroupVersionKind = {
-    apiVersion: 'resource.k8s.io/v1beta1',
-    kind: 'ResourceClaimList',
-  };
-
-  /**
-   * Renders a Kubernetes manifest for "io.k8s.api.resource.v1beta1.ResourceClaimList".
-   *
-   * This can be used to inline resource manifests inside other objects (e.g. as templates).
-   *
-   * @param props initialization props
-   */
-  public static manifest(props: KubeResourceClaimListV1Beta1Props): any {
-    return {
-      ...KubeResourceClaimListV1Beta1.GVK,
-      ...toJson_KubeResourceClaimListV1Beta1Props(props),
-    };
-  }
-
-  /**
-   * Defines a "io.k8s.api.resource.v1beta1.ResourceClaimList" API object
-   * @param scope the scope in which to define this object
-   * @param id a scope-local name for the object
-   * @param props initialization props
-   */
-  public constructor(scope: Construct, id: string, props: KubeResourceClaimListV1Beta1Props) {
-    super(scope, id, {
-      ...KubeResourceClaimListV1Beta1.GVK,
-      ...props,
-    });
-  }
-
-  /**
-   * Renders the object to Kubernetes JSON.
-   */
-  public override toJson(): any {
-    const resolved = super.toJson();
-
-    return {
-      ...KubeResourceClaimListV1Beta1.GVK,
-      ...toJson_KubeResourceClaimListV1Beta1Props(resolved),
-    };
-  }
-}
-
-/**
- * ResourceClaimTemplate is used to produce ResourceClaim objects.
-
-This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- *
- * @schema io.k8s.api.resource.v1beta1.ResourceClaimTemplate
- */
-export class KubeResourceClaimTemplateV1Beta1 extends ApiObject {
-  /**
-   * Returns the apiVersion and kind for "io.k8s.api.resource.v1beta1.ResourceClaimTemplate"
-   */
-  public static readonly GVK: GroupVersionKind = {
-    apiVersion: 'resource.k8s.io/v1beta1',
-    kind: 'ResourceClaimTemplate',
-  };
-
-  /**
-   * Renders a Kubernetes manifest for "io.k8s.api.resource.v1beta1.ResourceClaimTemplate".
-   *
-   * This can be used to inline resource manifests inside other objects (e.g. as templates).
-   *
-   * @param props initialization props
-   */
-  public static manifest(props: KubeResourceClaimTemplateV1Beta1Props = {}): any {
-    return {
-      ...KubeResourceClaimTemplateV1Beta1.GVK,
-      ...toJson_KubeResourceClaimTemplateV1Beta1Props(props),
-    };
-  }
-
-  /**
-   * Defines a "io.k8s.api.resource.v1beta1.ResourceClaimTemplate" API object
-   * @param scope the scope in which to define this object
-   * @param id a scope-local name for the object
-   * @param props initialization props
-   */
-  public constructor(scope: Construct, id: string, props: KubeResourceClaimTemplateV1Beta1Props = {}) {
-    super(scope, id, {
-      ...KubeResourceClaimTemplateV1Beta1.GVK,
-      ...props,
-    });
-  }
-
-  /**
-   * Renders the object to Kubernetes JSON.
-   */
-  public override toJson(): any {
-    const resolved = super.toJson();
-
-    return {
-      ...KubeResourceClaimTemplateV1Beta1.GVK,
-      ...toJson_KubeResourceClaimTemplateV1Beta1Props(resolved),
-    };
-  }
-}
-
-/**
- * ResourceClaimTemplateList is a collection of claim templates.
- *
- * @schema io.k8s.api.resource.v1beta1.ResourceClaimTemplateList
- */
-export class KubeResourceClaimTemplateListV1Beta1 extends ApiObject {
-  /**
-   * Returns the apiVersion and kind for "io.k8s.api.resource.v1beta1.ResourceClaimTemplateList"
-   */
-  public static readonly GVK: GroupVersionKind = {
-    apiVersion: 'resource.k8s.io/v1beta1',
-    kind: 'ResourceClaimTemplateList',
-  };
-
-  /**
-   * Renders a Kubernetes manifest for "io.k8s.api.resource.v1beta1.ResourceClaimTemplateList".
-   *
-   * This can be used to inline resource manifests inside other objects (e.g. as templates).
-   *
-   * @param props initialization props
-   */
-  public static manifest(props: KubeResourceClaimTemplateListV1Beta1Props): any {
-    return {
-      ...KubeResourceClaimTemplateListV1Beta1.GVK,
-      ...toJson_KubeResourceClaimTemplateListV1Beta1Props(props),
-    };
-  }
-
-  /**
-   * Defines a "io.k8s.api.resource.v1beta1.ResourceClaimTemplateList" API object
-   * @param scope the scope in which to define this object
-   * @param id a scope-local name for the object
-   * @param props initialization props
-   */
-  public constructor(scope: Construct, id: string, props: KubeResourceClaimTemplateListV1Beta1Props) {
-    super(scope, id, {
-      ...KubeResourceClaimTemplateListV1Beta1.GVK,
-      ...props,
-    });
-  }
-
-  /**
-   * Renders the object to Kubernetes JSON.
-   */
-  public override toJson(): any {
-    const resolved = super.toJson();
-
-    return {
-      ...KubeResourceClaimTemplateListV1Beta1.GVK,
-      ...toJson_KubeResourceClaimTemplateListV1Beta1Props(resolved),
-    };
-  }
-}
-
-/**
- * ResourceSlice represents one or more resources in a pool of similar resources, managed by a common driver. A pool may span more than one ResourceSlice, and exactly how many ResourceSlices comprise a pool is determined by the driver.
-
-At the moment, the only supported resources are devices with attributes and capacities. Each device in a given pool, regardless of how many ResourceSlices, must have a unique name. The ResourceSlice in which a device gets published may change over time. The unique identifier for a device is the tuple <driver name>, <pool name>, <device name>.
-
-Whenever a driver needs to update a pool, it increments the pool.Spec.Pool.Generation number and updates all ResourceSlices with that new number and new resource definitions. A consumer must only use ResourceSlices with the highest generation number and ignore all others.
-
-When allocating all resources in a pool matching certain criteria or when looking for the best solution among several different alternatives, a consumer should check the number of ResourceSlices in a pool (included in each ResourceSlice) to determine whether its view of a pool is complete and if not, should wait until the driver has completed updating the pool.
-
-For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
-
-This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- *
- * @schema io.k8s.api.resource.v1beta1.ResourceSlice
- */
-export class KubeResourceSliceV1Beta1 extends ApiObject {
-  /**
-   * Returns the apiVersion and kind for "io.k8s.api.resource.v1beta1.ResourceSlice"
-   */
-  public static readonly GVK: GroupVersionKind = {
-    apiVersion: 'resource.k8s.io/v1beta1',
-    kind: 'ResourceSlice',
-  };
-
-  /**
-   * Renders a Kubernetes manifest for "io.k8s.api.resource.v1beta1.ResourceSlice".
-   *
-   * This can be used to inline resource manifests inside other objects (e.g. as templates).
-   *
-   * @param props initialization props
-   */
-  public static manifest(props: KubeResourceSliceV1Beta1Props): any {
-    return {
-      ...KubeResourceSliceV1Beta1.GVK,
-      ...toJson_KubeResourceSliceV1Beta1Props(props),
-    };
-  }
-
-  /**
-   * Defines a "io.k8s.api.resource.v1beta1.ResourceSlice" API object
-   * @param scope the scope in which to define this object
-   * @param id a scope-local name for the object
-   * @param props initialization props
-   */
-  public constructor(scope: Construct, id: string, props: KubeResourceSliceV1Beta1Props) {
-    super(scope, id, {
-      ...KubeResourceSliceV1Beta1.GVK,
-      ...props,
-    });
-  }
-
-  /**
-   * Renders the object to Kubernetes JSON.
-   */
-  public override toJson(): any {
-    const resolved = super.toJson();
-
-    return {
-      ...KubeResourceSliceV1Beta1.GVK,
-      ...toJson_KubeResourceSliceV1Beta1Props(resolved),
-    };
-  }
-}
-
-/**
- * ResourceSliceList is a collection of ResourceSlices.
- *
- * @schema io.k8s.api.resource.v1beta1.ResourceSliceList
- */
-export class KubeResourceSliceListV1Beta1 extends ApiObject {
-  /**
-   * Returns the apiVersion and kind for "io.k8s.api.resource.v1beta1.ResourceSliceList"
-   */
-  public static readonly GVK: GroupVersionKind = {
-    apiVersion: 'resource.k8s.io/v1beta1',
-    kind: 'ResourceSliceList',
-  };
-
-  /**
-   * Renders a Kubernetes manifest for "io.k8s.api.resource.v1beta1.ResourceSliceList".
-   *
-   * This can be used to inline resource manifests inside other objects (e.g. as templates).
-   *
-   * @param props initialization props
-   */
-  public static manifest(props: KubeResourceSliceListV1Beta1Props): any {
-    return {
-      ...KubeResourceSliceListV1Beta1.GVK,
-      ...toJson_KubeResourceSliceListV1Beta1Props(props),
-    };
-  }
-
-  /**
-   * Defines a "io.k8s.api.resource.v1beta1.ResourceSliceList" API object
-   * @param scope the scope in which to define this object
-   * @param id a scope-local name for the object
-   * @param props initialization props
-   */
-  public constructor(scope: Construct, id: string, props: KubeResourceSliceListV1Beta1Props) {
-    super(scope, id, {
-      ...KubeResourceSliceListV1Beta1.GVK,
-      ...props,
-    });
-  }
-
-  /**
-   * Renders the object to Kubernetes JSON.
-   */
-  public override toJson(): any {
-    const resolved = super.toJson();
-
-    return {
-      ...KubeResourceSliceListV1Beta1.GVK,
-      ...toJson_KubeResourceSliceListV1Beta1Props(resolved),
-    };
-  }
-}
-
-/**
- * DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
-
-This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
  *
  * @schema io.k8s.api.resource.v1beta2.DeviceClass
  */
@@ -8526,8 +8074,6 @@ export class KubeDeviceTaintRuleListV1Beta2 extends ApiObject {
 
 /**
  * ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
-
-This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
  *
  * @schema io.k8s.api.resource.v1beta2.ResourceClaim
  */
@@ -8636,8 +8182,6 @@ export class KubeResourceClaimListV1Beta2 extends ApiObject {
 
 /**
  * ResourceClaimTemplate is used to produce ResourceClaim objects.
-
-This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
  *
  * @schema io.k8s.api.resource.v1beta2.ResourceClaimTemplate
  */
@@ -8754,8 +8298,6 @@ Whenever a driver needs to update a pool, it increments the pool.Spec.Pool.Gener
 When allocating all resources in a pool matching certain criteria or when looking for the best solution among several different alternatives, a consumer should check the number of ResourceSlices in a pool (included in each ResourceSlice) to determine whether its view of a pool is complete and if not, should wait until the driver has completed updating the pool.
 
 For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
-
-This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
  *
  * @schema io.k8s.api.resource.v1beta2.ResourceSlice
  */
@@ -9295,6 +8837,114 @@ export class KubeWorkloadListV1Alpha3 extends ApiObject {
 }
 
 /**
+ * CompositePodGroup represents a runtime instance of pod groups grouped together. CompositePodGroups are created by workload controllers (LWS, JobSet, etc...) from Workload.compositePodGroupTemplates. CompositePodGroup API enablement is toggled by the CompositePodGroup feature gate.
+ *
+ * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroup
+ */
+export class KubeCompositePodGroupV1Beta1 extends ApiObject {
+  /**
+   * Returns the apiVersion and kind for "io.k8s.api.scheduling.v1beta1.CompositePodGroup"
+   */
+  public static readonly GVK: GroupVersionKind = {
+    apiVersion: 'scheduling.k8s.io/v1beta1',
+    kind: 'CompositePodGroup',
+  };
+
+  /**
+   * Renders a Kubernetes manifest for "io.k8s.api.scheduling.v1beta1.CompositePodGroup".
+   *
+   * This can be used to inline resource manifests inside other objects (e.g. as templates).
+   *
+   * @param props initialization props
+   */
+  public static manifest(props: KubeCompositePodGroupV1Beta1Props): any {
+    return {
+      ...KubeCompositePodGroupV1Beta1.GVK,
+      ...toJson_KubeCompositePodGroupV1Beta1Props(props),
+    };
+  }
+
+  /**
+   * Defines a "io.k8s.api.scheduling.v1beta1.CompositePodGroup" API object
+   * @param scope the scope in which to define this object
+   * @param id a scope-local name for the object
+   * @param props initialization props
+   */
+  public constructor(scope: Construct, id: string, props: KubeCompositePodGroupV1Beta1Props) {
+    super(scope, id, {
+      ...KubeCompositePodGroupV1Beta1.GVK,
+      ...props,
+    });
+  }
+
+  /**
+   * Renders the object to Kubernetes JSON.
+   */
+  public override toJson(): any {
+    const resolved = super.toJson();
+
+    return {
+      ...KubeCompositePodGroupV1Beta1.GVK,
+      ...toJson_KubeCompositePodGroupV1Beta1Props(resolved),
+    };
+  }
+}
+
+/**
+ * CompositePodGroupList contains a list of CompositePodGroup resources.
+ *
+ * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupList
+ */
+export class KubeCompositePodGroupListV1Beta1 extends ApiObject {
+  /**
+   * Returns the apiVersion and kind for "io.k8s.api.scheduling.v1beta1.CompositePodGroupList"
+   */
+  public static readonly GVK: GroupVersionKind = {
+    apiVersion: 'scheduling.k8s.io/v1beta1',
+    kind: 'CompositePodGroupList',
+  };
+
+  /**
+   * Renders a Kubernetes manifest for "io.k8s.api.scheduling.v1beta1.CompositePodGroupList".
+   *
+   * This can be used to inline resource manifests inside other objects (e.g. as templates).
+   *
+   * @param props initialization props
+   */
+  public static manifest(props: KubeCompositePodGroupListV1Beta1Props): any {
+    return {
+      ...KubeCompositePodGroupListV1Beta1.GVK,
+      ...toJson_KubeCompositePodGroupListV1Beta1Props(props),
+    };
+  }
+
+  /**
+   * Defines a "io.k8s.api.scheduling.v1beta1.CompositePodGroupList" API object
+   * @param scope the scope in which to define this object
+   * @param id a scope-local name for the object
+   * @param props initialization props
+   */
+  public constructor(scope: Construct, id: string, props: KubeCompositePodGroupListV1Beta1Props) {
+    super(scope, id, {
+      ...KubeCompositePodGroupListV1Beta1.GVK,
+      ...props,
+    });
+  }
+
+  /**
+   * Renders the object to Kubernetes JSON.
+   */
+  public override toJson(): any {
+    const resolved = super.toJson();
+
+    return {
+      ...KubeCompositePodGroupListV1Beta1.GVK,
+      ...toJson_KubeCompositePodGroupListV1Beta1Props(resolved),
+    };
+  }
+}
+
+/**
  * PodGroup represents a runtime instance of pods grouped together. PodGroups are created by workload controllers (Job, LWS, JobSet, etc...) from Workload.podGroupTemplates. PodGroup API enablement is toggled by the GenericWorkload feature gate.
  *
  * @schema io.k8s.api.scheduling.v1beta1.PodGroup
@@ -9531,7 +9181,7 @@ export class KubeCsiDriver extends ApiObject {
    *
    * @param props initialization props
    */
-  public static manifest(props: KubeCsiDriverProps): any {
+  public static manifest(props: KubeCsiDriverProps = {}): any {
     return {
       ...KubeCsiDriver.GVK,
       ...toJson_KubeCsiDriverProps(props),
@@ -9544,7 +9194,7 @@ export class KubeCsiDriver extends ApiObject {
    * @param id a scope-local name for the object
    * @param props initialization props
    */
-  public constructor(scope: Construct, id: string, props: KubeCsiDriverProps) {
+  public constructor(scope: Construct, id: string, props: KubeCsiDriverProps = {}) {
     super(scope, id, {
       ...KubeCsiDriver.GVK,
       ...props,
@@ -9619,7 +9269,7 @@ export class KubeCsiDriverList extends ApiObject {
 }
 
 /**
- * CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
+ * CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. For a driver in spec.driverRegistrations, the kubelet only adds the registration, and external-attacher populates its spec.drivers entry. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
  *
  * @schema io.k8s.api.storage.v1.CSINode
  */
@@ -9639,7 +9289,7 @@ export class KubeCsiNode extends ApiObject {
    *
    * @param props initialization props
    */
-  public static manifest(props: KubeCsiNodeProps): any {
+  public static manifest(props: KubeCsiNodeProps = {}): any {
     return {
       ...KubeCsiNode.GVK,
       ...toJson_KubeCsiNodeProps(props),
@@ -9652,7 +9302,7 @@ export class KubeCsiNode extends ApiObject {
    * @param id a scope-local name for the object
    * @param props initialization props
    */
-  public constructor(scope: Construct, id: string, props: KubeCsiNodeProps) {
+  public constructor(scope: Construct, id: string, props: KubeCsiNodeProps = {}) {
     super(scope, id, {
       ...KubeCsiNode.GVK,
       ...props,
@@ -10191,7 +9841,7 @@ export class KubeStorageVersionMigration extends ApiObject {
    *
    * @param props initialization props
    */
-  public static manifest(props: KubeStorageVersionMigrationProps = {}): any {
+  public static manifest(props: KubeStorageVersionMigrationProps): any {
     return {
       ...KubeStorageVersionMigration.GVK,
       ...toJson_KubeStorageVersionMigrationProps(props),
@@ -10204,7 +9854,7 @@ export class KubeStorageVersionMigration extends ApiObject {
    * @param id a scope-local name for the object
    * @param props initialization props
    */
-  public constructor(scope: Construct, id: string, props: KubeStorageVersionMigrationProps = {}) {
+  public constructor(scope: Construct, id: string, props: KubeStorageVersionMigrationProps) {
     super(scope, id, {
       ...KubeStorageVersionMigration.GVK,
       ...props,
@@ -10299,7 +9949,7 @@ export class KubeStorageVersionMigrationV1Beta1 extends ApiObject {
    *
    * @param props initialization props
    */
-  public static manifest(props: KubeStorageVersionMigrationV1Beta1Props = {}): any {
+  public static manifest(props: KubeStorageVersionMigrationV1Beta1Props): any {
     return {
       ...KubeStorageVersionMigrationV1Beta1.GVK,
       ...toJson_KubeStorageVersionMigrationV1Beta1Props(props),
@@ -10312,7 +9962,7 @@ export class KubeStorageVersionMigrationV1Beta1 extends ApiObject {
    * @param id a scope-local name for the object
    * @param props initialization props
    */
-  public constructor(scope: Construct, id: string, props: KubeStorageVersionMigrationV1Beta1Props = {}) {
+  public constructor(scope: Construct, id: string, props: KubeStorageVersionMigrationV1Beta1Props) {
     super(scope, id, {
       ...KubeStorageVersionMigrationV1Beta1.GVK,
       ...props,
@@ -11471,21 +11121,21 @@ export function toJson_KubeStorageVersionListV1Alpha1Props(obj: KubeStorageVersi
  */
 export interface KubeControllerRevisionProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.apps.v1.ControllerRevision#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Data is the serialized representation of the state.
+   * data is the serialized representation of the state.
    *
    * @schema io.k8s.api.apps.v1.ControllerRevision#data
    */
   readonly data: any;
 
   /**
-   * Revision indicates the revision of the state represented by Data.
+   * revision indicates the revision of the state represented by Data.
    *
    * @schema io.k8s.api.apps.v1.ControllerRevision#revision
    */
@@ -11551,14 +11201,14 @@ export function toJson_KubeControllerRevisionListProps(obj: KubeControllerRevisi
  */
 export interface KubeDaemonSetProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.apps.v1.DaemonSet#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * The desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+   * spec defines the desired behavior of this daemon set. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
    *
    * @schema io.k8s.api.apps.v1.DaemonSet#spec
    */
@@ -11623,14 +11273,14 @@ export function toJson_KubeDaemonSetListProps(obj: KubeDaemonSetListProps | unde
  */
 export interface KubeDeploymentProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.apps.v1.Deployment#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Specification of the desired behavior of the Deployment.
+   * spec defines the desired behavior of the Deployment.
    *
    * @schema io.k8s.api.apps.v1.Deployment#spec
    */
@@ -11659,14 +11309,14 @@ export function toJson_KubeDeploymentProps(obj: KubeDeploymentProps | undefined)
  */
 export interface KubeDeploymentListProps {
   /**
-   * Standard list metadata.
+   * metadata is the standard list metadata.
    *
    * @schema io.k8s.api.apps.v1.DeploymentList#metadata
    */
   readonly metadata?: ListMeta;
 
   /**
-   * Items is the list of Deployments.
+   * items is the list of Deployments.
    *
    * @schema io.k8s.api.apps.v1.DeploymentList#items
    */
@@ -11695,14 +11345,14 @@ export function toJson_KubeDeploymentListProps(obj: KubeDeploymentListProps | un
  */
 export interface KubeReplicaSetProps {
   /**
-   * If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object metadata. If the Labels of a ReplicaSet are empty, they are defaulted to be the same as the Pod(s) that the ReplicaSet manages. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.apps.v1.ReplicaSet#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+   * spec defines the specification of the desired behavior of the ReplicaSet. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
    *
    * @schema io.k8s.api.apps.v1.ReplicaSet#spec
    */
@@ -11771,14 +11421,14 @@ export function toJson_KubeReplicaSetListProps(obj: KubeReplicaSetListProps | un
  */
 export interface KubeStatefulSetProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.apps.v1.StatefulSet#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Spec defines the desired identities of pods in this set.
+   * spec defines the desired identities of pods in this set.
    *
    * @schema io.k8s.api.apps.v1.StatefulSet#spec
    */
@@ -12267,14 +11917,14 @@ export function toJson_KubeHorizontalPodAutoscalerListV2Props(obj: KubeHorizonta
  */
 export interface KubeCronJobProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.batch.v1.CronJob#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+   * spec is the specification of the desired behavior of a cron job, including the schedule. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
    *
    * @schema io.k8s.api.batch.v1.CronJob#spec
    */
@@ -12339,18 +11989,18 @@ export function toJson_KubeCronJobListProps(obj: KubeCronJobListProps | undefine
  */
 export interface KubeJobProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.batch.v1.Job#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+   * spec is the specification of the desired behavior of a job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
    *
    * @schema io.k8s.api.batch.v1.Job#spec
    */
-  readonly spec?: JobSpec;
+  readonly spec: JobSpec;
 }
 
 /**
@@ -12417,6 +12067,8 @@ export function toJson_KubeJobListProps(obj: KubeJobListProps | undefined): Reco
  */
 export interface KubeCertificateSigningRequestProps {
   /**
+   * metadata is the standard object's metadata.
+   *
    * @schema io.k8s.api.certificates.v1.CertificateSigningRequest#metadata
    */
   readonly metadata?: ObjectMeta;
@@ -12995,20 +12647,20 @@ export function toJson_KubeLeaseCandidateListV1Beta1Props(obj: KubeLeaseCandidat
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * Binding ties one object to another; for example, a pod is bound to a node by a scheduler.
+ * Binding assigns a pod to a node.
  *
  * @schema io.k8s.api.core.v1.Binding
  */
 export interface KubeBindingProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.core.v1.Binding#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * The target object that you want to bind to the standard object.
+   * target is the node that you want to bind the pod to.
    *
    * @schema io.k8s.api.core.v1.Binding#target
    */
@@ -13031,7 +12683,7 @@ export function toJson_KubeBindingProps(obj: KubeBindingProps | undefined): Reco
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * ComponentStatus (and ComponentStatusList) holds the cluster validation info. Deprecated: This API is deprecated in v1.19+
+ * ComponentStatus (and ComponentStatusList) holds the cluster validation info.
  *
  * @schema io.k8s.api.core.v1.ComponentStatus
  */
@@ -13067,7 +12719,7 @@ export function toJson_KubeComponentStatusProps(obj: KubeComponentStatusProps | 
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * Status of all the conditions for the component as a list of ComponentStatus objects. Deprecated: This API is deprecated in v1.19+
+ * Status of all the conditions for the component as a list of ComponentStatus objects.
  *
  * @schema io.k8s.api.core.v1.ComponentStatusList
  */
@@ -13109,28 +12761,28 @@ export function toJson_KubeComponentStatusListProps(obj: KubeComponentStatusList
  */
 export interface KubeConfigMapProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.core.v1.ConfigMap#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * BinaryData contains the binary data. Each key must consist of alphanumeric characters, '-', '_' or '.'. BinaryData can contain byte sequences that are not in the UTF-8 range. The keys stored in BinaryData must not overlap with the ones in the Data field, this is enforced during validation process. Using this field will require 1.10+ apiserver and kubelet. Note: BinaryData keys are not currently propagated to container env vars via ConfigMapKeyRef or ConfigMapRef env sources; only Data keys are used.
+   * binaryData contains the binary data. Each key must consist of alphanumeric characters, '-', '_' or '.'. BinaryData can contain byte sequences that are not in the UTF-8 range. The keys stored in BinaryData must not overlap with the ones in the Data field, this is enforced during validation process. Using this field will require 1.10+ apiserver and kubelet. Note: BinaryData keys are not currently propagated to container env vars via ConfigMapKeyRef or ConfigMapRef env sources; only Data keys are used.
    *
    * @schema io.k8s.api.core.v1.ConfigMap#binaryData
    */
   readonly binaryData?: { [key: string]: string };
 
   /**
-   * Data contains the configuration data. Each key must consist of alphanumeric characters, '-', '_' or '.'. Values with non-UTF-8 byte sequences must use the BinaryData field. The keys stored in Data must not overlap with the keys in the BinaryData field, this is enforced during validation process.
+   * data contains the configuration data. Each key must consist of alphanumeric characters, '-', '_' or '.'. Values with non-UTF-8 byte sequences must use the BinaryData field. The keys stored in Data must not overlap with the keys in the BinaryData field, this is enforced during validation process.
    *
    * @schema io.k8s.api.core.v1.ConfigMap#data
    */
   readonly data?: { [key: string]: string };
 
   /**
-   * Immutable, if set to true, ensures that data stored in the ConfigMap cannot be updated (only object metadata can be modified). If not set to true, the field can be modified at any time. Defaulted to nil.
+   * immutable if set to true, ensures that data stored in the ConfigMap cannot be updated (only object metadata can be modified). If not set to true, the field can be modified at any time. Defaulted to nil.
    *
    * @schema io.k8s.api.core.v1.ConfigMap#immutable
    */
@@ -13207,8 +12859,6 @@ export function toJson_KubeConfigMapListProps(obj: KubeConfigMapListProps | unde
  *
  * Endpoints is a legacy API and does not contain information about all Service features. Use discoveryv1.EndpointSlice for complete information about Service endpoints.
  *
- * Deprecated: This API is deprecated in v1.33+. Use discoveryv1.EndpointSlice.
- *
  * @schema io.k8s.api.core.v1.Endpoints
  */
 export interface KubeEndpointsProps {
@@ -13243,7 +12893,7 @@ export function toJson_KubeEndpointsProps(obj: KubeEndpointsProps | undefined): 
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * EndpointsList is a list of endpoints. Deprecated: This API is deprecated in v1.33+.
+ * EndpointsList is a list of endpoints.
  *
  * @schema io.k8s.api.core.v1.EndpointsList
  */
@@ -13296,7 +12946,7 @@ export interface KubeEventProps {
    *
    * @schema io.k8s.api.events.v1.Event#action
    */
-  readonly action?: string;
+  readonly action: string;
 
   /**
    * deprecatedCount is the deprecated field assuring backward compatibility with core.v1 Event type.
@@ -13345,7 +12995,7 @@ export interface KubeEventProps {
    *
    * @schema io.k8s.api.events.v1.Event#reason
    */
-  readonly reason?: string;
+  readonly reason: string;
 
   /**
    * regarding contains the object this Event is about. In most cases it's an Object reporting controller implements, e.g. ReplicaSetController implements ReplicaSets and this event is emitted because it acts on some changes in a ReplicaSet object.
@@ -13366,14 +13016,14 @@ export interface KubeEventProps {
    *
    * @schema io.k8s.api.events.v1.Event#reportingController
    */
-  readonly reportingController?: string;
+  readonly reportingController: string;
 
   /**
    * reportingInstance is the ID of the controller instance, e.g. `kubelet-xyzf`. This field cannot be empty for new Events and it can have at most 128 characters.
    *
    * @schema io.k8s.api.events.v1.Event#reportingInstance
    */
-  readonly reportingInstance?: string;
+  readonly reportingInstance: string;
 
   /**
    * series is data about the Event series this event represents or nil if it's a singleton Event.
@@ -13387,7 +13037,7 @@ export interface KubeEventProps {
    *
    * @schema io.k8s.api.events.v1.Event#type
    */
-  readonly type?: string;
+  readonly type: string;
 }
 
 /**
@@ -13461,14 +13111,14 @@ export function toJson_KubeEventListProps(obj: KubeEventListProps | undefined): 
  */
 export interface KubeLimitRangeProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.core.v1.LimitRange#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Spec defines the limits enforced. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+   * spec defines the limits enforced. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
    *
    * @schema io.k8s.api.core.v1.LimitRange#spec
    */
@@ -13533,14 +13183,14 @@ export function toJson_KubeLimitRangeListProps(obj: KubeLimitRangeListProps | un
  */
 export interface KubeNamespaceProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.core.v1.Namespace#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Spec defines the behavior of the Namespace. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+   * spec defines the behavior of the Namespace. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
    *
    * @schema io.k8s.api.core.v1.Namespace#spec
    */
@@ -13605,14 +13255,14 @@ export function toJson_KubeNamespaceListProps(obj: KubeNamespaceListProps | unde
  */
 export interface KubeNodeProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.core.v1.Node#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Spec defines the behavior of a node. https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+   * spec defines the behavior of a node. https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
    *
    * @schema io.k8s.api.core.v1.Node#spec
    */
@@ -13677,7 +13327,7 @@ export function toJson_KubeNodeListProps(obj: KubeNodeListProps | undefined): Re
  */
 export interface KubePersistentVolumeProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.core.v1.PersistentVolume#metadata
    */
@@ -13713,7 +13363,7 @@ export function toJson_KubePersistentVolumeProps(obj: KubePersistentVolumeProps 
  */
 export interface KubePersistentVolumeClaimProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeClaim#metadata
    */
@@ -13821,14 +13471,14 @@ export function toJson_KubePersistentVolumeListProps(obj: KubePersistentVolumeLi
  */
 export interface KubePodProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.core.v1.Pod#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Specification of the desired behavior of the pod. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+   * spec is the specification of the desired behavior of the pod. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
    *
    * @schema io.k8s.api.core.v1.Pod#spec
    */
@@ -13893,14 +13543,14 @@ export function toJson_KubePodListProps(obj: KubePodListProps | undefined): Reco
  */
 export interface KubePodTemplateProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.core.v1.PodTemplate#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Template defines the pods that will be created from this pod template. https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+   * template defines the pods that will be created from this pod template. https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
    *
    * @schema io.k8s.api.core.v1.PodTemplate#template
    */
@@ -13965,14 +13615,14 @@ export function toJson_KubePodTemplateListProps(obj: KubePodTemplateListProps | 
  */
 export interface KubeReplicationControllerProps {
   /**
-   * If the Labels of a ReplicationController are empty, they are defaulted to be the same as the Pod(s) that the replication controller manages. Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata. If the Labels of a ReplicationController are empty, they are defaulted to be the same as the Pod(s) that the replication controller manages. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.core.v1.ReplicationController#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Spec defines the specification of the desired behavior of the replication controller. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+   * spec defines the specification of the desired behavior of the replication controller. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
    *
    * @schema io.k8s.api.core.v1.ReplicationController#spec
    */
@@ -14037,14 +13687,14 @@ export function toJson_KubeReplicationControllerListProps(obj: KubeReplicationCo
  */
 export interface KubeResourceQuotaProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.core.v1.ResourceQuota#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Spec defines the desired quota. https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+   * spec defines the desired quota. https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
    *
    * @schema io.k8s.api.core.v1.ResourceQuota#spec
    */
@@ -14109,21 +13759,21 @@ export function toJson_KubeResourceQuotaListProps(obj: KubeResourceQuotaListProp
  */
 export interface KubeSecretProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.core.v1.Secret#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Data contains the secret data. Each key must consist of alphanumeric characters, '-', '_' or '.'. The serialized form of the secret data is a base64 encoded string, representing the arbitrary (possibly non-string) data value here. Described in https://tools.ietf.org/html/rfc4648#section-4
+   * data contains the secret data. Each key must consist of alphanumeric characters, '-', '_' or '.'. The serialized form of the secret data is a base64 encoded string, representing the arbitrary (possibly non-string) data value here. Described in https://tools.ietf.org/html/rfc4648#section-4
    *
    * @schema io.k8s.api.core.v1.Secret#data
    */
   readonly data?: { [key: string]: string };
 
   /**
-   * Immutable, if set to true, ensures that data stored in the Secret cannot be updated (only object metadata can be modified). If not set to true, the field can be modified at any time. Defaulted to nil.
+   * immutable if set to true, ensures that data stored in the Secret cannot be updated (only object metadata can be modified). If not set to true, the field can be modified at any time. Defaulted to nil.
    *
    * @schema io.k8s.api.core.v1.Secret#immutable
    */
@@ -14137,7 +13787,7 @@ export interface KubeSecretProps {
   readonly stringData?: { [key: string]: string };
 
   /**
-   * Used to facilitate programmatic handling of secret data. More info: https://kubernetes.io/docs/concepts/configuration/secret/#secret-types
+   * type is used to facilitate programmatic handling of secret data. More info: https://kubernetes.io/docs/concepts/configuration/secret/#secret-types
    *
    * @schema io.k8s.api.core.v1.Secret#type
    */
@@ -14205,14 +13855,14 @@ export function toJson_KubeSecretListProps(obj: KubeSecretListProps | undefined)
  */
 export interface KubeServiceProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.core.v1.Service#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Spec defines the behavior of a service. https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+   * spec defines the behavior of a service. https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
    *
    * @schema io.k8s.api.core.v1.Service#spec
    */
@@ -14241,28 +13891,28 @@ export function toJson_KubeServiceProps(obj: KubeServiceProps | undefined): Reco
  */
 export interface KubeServiceAccountProps {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.core.v1.ServiceAccount#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * AutomountServiceAccountToken indicates whether pods running as this service account should have an API token automatically mounted. Can be overridden at the pod level.
+   * automountServiceAccountToken indicates whether pods running as this service account should have an API token automatically mounted. Can be overridden at the pod level.
    *
    * @schema io.k8s.api.core.v1.ServiceAccount#automountServiceAccountToken
    */
   readonly automountServiceAccountToken?: boolean;
 
   /**
-   * ImagePullSecrets is a list of references to secrets in the same namespace to use for pulling any images in pods that reference this ServiceAccount. ImagePullSecrets are distinct from Secrets because Secrets can be mounted in the pod, but ImagePullSecrets are only accessed by the kubelet. More info: https://kubernetes.io/docs/concepts/containers/images/#specifying-imagepullsecrets-on-a-pod
+   * imagePullSecrets is a list of references to secrets in the same namespace to use for pulling any images in pods that reference this ServiceAccount. ImagePullSecrets are distinct from Secrets because Secrets can be mounted in the pod, but ImagePullSecrets are only accessed by the kubelet. More info: https://kubernetes.io/docs/concepts/containers/images/#specifying-imagepullsecrets-on-a-pod
    *
    * @schema io.k8s.api.core.v1.ServiceAccount#imagePullSecrets
    */
   readonly imagePullSecrets?: LocalObjectReference[];
 
   /**
-   * Secrets is a list of the secrets in the same namespace that pods running using this ServiceAccount are allowed to use. Pods are only limited to this list if this service account has a "kubernetes.io/enforce-mountable-secrets" annotation set to "true". The "kubernetes.io/enforce-mountable-secrets" annotation is deprecated since v1.32. Prefer separate namespaces to isolate access to mounted secrets. This field should not be used to find auto-generated service account token secrets for use outside of pods. Instead, tokens can be requested directly using the TokenRequest API, or service account token secrets can be manually created. More info: https://kubernetes.io/docs/concepts/configuration/secret
+   * secrets is a list of the secrets in the same namespace that pods running using this ServiceAccount are allowed to use. Pods are only limited to this list if this service account has a "kubernetes.io/enforce-mountable-secrets" annotation set to "true". The "kubernetes.io/enforce-mountable-secrets" annotation is deprecated since v1.32. Prefer separate namespaces to isolate access to mounted secrets. This field should not be used to find auto-generated service account token secrets for use outside of pods. Instead, tokens can be requested directly using the TokenRequest API, or service account token secrets can be manually created. More info: https://kubernetes.io/docs/concepts/configuration/secret
    *
    * @schema io.k8s.api.core.v1.ServiceAccount#secrets
    */
@@ -14453,14 +14103,14 @@ export function toJson_KubeEndpointSliceListProps(obj: KubeEndpointSliceListProp
  */
 export interface KubeFlowSchemaProps {
   /**
-   * `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.flowcontrol.v1.FlowSchema#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * `spec` is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+   * spec is the specification of the desired behavior of a FlowSchema. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
    *
    * @schema io.k8s.api.flowcontrol.v1.FlowSchema#spec
    */
@@ -14525,14 +14175,14 @@ export function toJson_KubeFlowSchemaListProps(obj: KubeFlowSchemaListProps | un
  */
 export interface KubePriorityLevelConfigurationProps {
   /**
-   * `metadata` is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.flowcontrol.v1.PriorityLevelConfiguration#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * `spec` is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+   * spec is the specification of the desired behavior of a "request-priority". More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
    *
    * @schema io.k8s.api.flowcontrol.v1.PriorityLevelConfiguration#spec
    */
@@ -14882,7 +14532,7 @@ export interface KubeIngressClassProps {
    *
    * @schema io.k8s.api.networking.v1.IngressClass#spec
    */
-  readonly spec?: IngressClassSpec;
+  readonly spec: IngressClassSpec;
 }
 
 /**
@@ -15632,14 +15282,14 @@ export function toJson_KubeRoleListProps(obj: KubeRoleListProps | undefined): Re
  */
 export interface KubeDeviceClassProps {
   /**
-   * Standard object metadata
+   * metadata is the standard object's metadata.
    *
    * @schema io.k8s.api.resource.v1.DeviceClass#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Spec defines what can be allocated and how to configure it.
+   * spec defines what can be allocated and how to configure it.
    *
    * This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
    *
@@ -15708,14 +15358,14 @@ export function toJson_KubeDeviceClassListProps(obj: KubeDeviceClassListProps | 
  */
 export interface KubeDeviceTaintRuleProps {
   /**
-   * Standard object metadata
+   * metadata is the standard object's metadata.
    *
    * @schema io.k8s.api.resource.v1.DeviceTaintRule#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Spec specifies the selector and one taint.
+   * spec specifies the selector and one taint.
    *
    * Changing the spec automatically increments the metadata.generation number.
    *
@@ -15782,14 +15432,14 @@ export function toJson_KubeDeviceTaintRuleListProps(obj: KubeDeviceTaintRuleList
  */
 export interface KubeResourceClaimProps {
   /**
-   * Standard object metadata
+   * metadata is the standard object metadata.
    *
    * @schema io.k8s.api.resource.v1.ResourceClaim#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Spec describes what is being requested and how to configure it. The spec is immutable.
+   * spec describes what is being requested and how to configure it. The spec is immutable.
    *
    * @schema io.k8s.api.resource.v1.ResourceClaim#spec
    */
@@ -15854,14 +15504,14 @@ export function toJson_KubeResourceClaimListProps(obj: KubeResourceClaimListProp
  */
 export interface KubeResourceClaimTemplateProps {
   /**
-   * Standard object metadata
+   * metadata is the standard object's metadata.
    *
    * @schema io.k8s.api.resource.v1.ResourceClaimTemplate#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Describes the ResourceClaim that is to be generated.
+   * spec describes the ResourceClaim that is to be generated.
    *
    * This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
    *
@@ -15936,14 +15586,14 @@ export function toJson_KubeResourceClaimTemplateListProps(obj: KubeResourceClaim
  */
 export interface KubeResourceSliceProps {
   /**
-   * Standard object metadata
+   * metadata is the standard object's metadata.
    *
    * @schema io.k8s.api.resource.v1.ResourceSlice#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Contains the information published by the driver.
+   * spec contains the information published by the driver.
    *
    * Changing the spec automatically increments the metadata.generation number.
    *
@@ -16010,14 +15660,14 @@ export function toJson_KubeResourceSliceListProps(obj: KubeResourceSliceListProp
  */
 export interface KubeDeviceTaintRuleV1Alpha3Props {
   /**
-   * Standard object metadata
+   * metadata is the standard object metadata.
    *
    * @schema io.k8s.api.resource.v1alpha3.DeviceTaintRule#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Spec specifies the selector and one taint.
+   * spec specifies the selector and one taint.
    *
    * Changing the spec automatically increments the metadata.generation number.
    *
@@ -16078,20 +15728,20 @@ export function toJson_KubeDeviceTaintRuleListV1Alpha3Props(obj: KubeDeviceTaint
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status is set, the request is considered complete and will not be reprocessed. Users should delete and recreate requests to get updated information.
+ * ResourcePoolStatusRequest triggers a one-time calculation of resource pool status based on the provided filters. Once status has a Complete or Failed condition, the request will not be reprocessed. Users should delete and recreate requests to get updated information.
  *
  * @schema io.k8s.api.resource.v1alpha3.ResourcePoolStatusRequest
  */
 export interface KubeResourcePoolStatusRequestV1Alpha3Props {
   /**
-   * Standard object metadata
+   * metadata is the standard object metadata.
    *
    * @schema io.k8s.api.resource.v1alpha3.ResourcePoolStatusRequest#metadata
    */
   readonly metadata: ObjectMeta;
 
   /**
-   * Spec defines the filters for which pools to include in the status. The spec is immutable once created.
+   * spec defines the filters for which pools to include in the status. The spec is immutable once created.
    *
    * @schema io.k8s.api.resource.v1alpha3.ResourcePoolStatusRequest#spec
    */
@@ -16152,332 +15802,18 @@ export function toJson_KubeResourcePoolStatusRequestListV1Alpha3Props(obj: KubeR
 /**
  * DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
  *
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- *
- * @schema io.k8s.api.resource.v1beta1.DeviceClass
- */
-export interface KubeDeviceClassV1Beta1Props {
-  /**
-   * Standard object metadata
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceClass#metadata
-   */
-  readonly metadata?: ObjectMeta;
-
-  /**
-   * Spec defines what can be allocated and how to configure it.
-   *
-   * This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
-   *
-   * Changing the spec automatically increments the metadata.generation number.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceClass#spec
-   */
-  readonly spec?: DeviceClassSpecV1Beta1;
-}
-
-/**
- * Converts an object of type 'KubeDeviceClassV1Beta1Props' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_KubeDeviceClassV1Beta1Props(obj: KubeDeviceClassV1Beta1Props | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'metadata': toJson_ObjectMeta(obj.metadata),
-    'spec': toJson_DeviceClassSpecV1Beta1(obj.spec),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * DeviceClassList is a collection of classes.
- *
- * @schema io.k8s.api.resource.v1beta1.DeviceClassList
- */
-export interface KubeDeviceClassListV1Beta1Props {
-  /**
-   * Standard list metadata
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceClassList#metadata
-   */
-  readonly metadata?: ListMeta;
-
-  /**
-   * Items is the list of resource classes.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceClassList#items
-   */
-  readonly items: KubeDeviceClassV1Beta1Props[];
-}
-
-/**
- * Converts an object of type 'KubeDeviceClassListV1Beta1Props' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_KubeDeviceClassListV1Beta1Props(obj: KubeDeviceClassListV1Beta1Props | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'metadata': toJson_ListMeta(obj.metadata),
-    'items': obj.items?.map(y => toJson_KubeDeviceClassV1Beta1Props(y)),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
- *
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- *
- * @schema io.k8s.api.resource.v1beta1.ResourceClaim
- */
-export interface KubeResourceClaimV1Beta1Props {
-  /**
-   * Standard object metadata
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceClaim#metadata
-   */
-  readonly metadata?: ObjectMeta;
-
-  /**
-   * Spec describes what is being requested and how to configure it. The spec is immutable.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceClaim#spec
-   */
-  readonly spec?: ResourceClaimSpecV1Beta1;
-}
-
-/**
- * Converts an object of type 'KubeResourceClaimV1Beta1Props' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_KubeResourceClaimV1Beta1Props(obj: KubeResourceClaimV1Beta1Props | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'metadata': toJson_ObjectMeta(obj.metadata),
-    'spec': toJson_ResourceClaimSpecV1Beta1(obj.spec),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * ResourceClaimList is a collection of claims.
- *
- * @schema io.k8s.api.resource.v1beta1.ResourceClaimList
- */
-export interface KubeResourceClaimListV1Beta1Props {
-  /**
-   * Standard list metadata
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceClaimList#metadata
-   */
-  readonly metadata?: ListMeta;
-
-  /**
-   * Items is the list of resource claims.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceClaimList#items
-   */
-  readonly items: KubeResourceClaimV1Beta1Props[];
-}
-
-/**
- * Converts an object of type 'KubeResourceClaimListV1Beta1Props' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_KubeResourceClaimListV1Beta1Props(obj: KubeResourceClaimListV1Beta1Props | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'metadata': toJson_ListMeta(obj.metadata),
-    'items': obj.items?.map(y => toJson_KubeResourceClaimV1Beta1Props(y)),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * ResourceClaimTemplate is used to produce ResourceClaim objects.
- *
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- *
- * @schema io.k8s.api.resource.v1beta1.ResourceClaimTemplate
- */
-export interface KubeResourceClaimTemplateV1Beta1Props {
-  /**
-   * Standard object metadata
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceClaimTemplate#metadata
-   */
-  readonly metadata?: ObjectMeta;
-
-  /**
-   * Describes the ResourceClaim that is to be generated.
-   *
-   * This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceClaimTemplate#spec
-   */
-  readonly spec?: ResourceClaimTemplateSpecV1Beta1;
-}
-
-/**
- * Converts an object of type 'KubeResourceClaimTemplateV1Beta1Props' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_KubeResourceClaimTemplateV1Beta1Props(obj: KubeResourceClaimTemplateV1Beta1Props | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'metadata': toJson_ObjectMeta(obj.metadata),
-    'spec': toJson_ResourceClaimTemplateSpecV1Beta1(obj.spec),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * ResourceClaimTemplateList is a collection of claim templates.
- *
- * @schema io.k8s.api.resource.v1beta1.ResourceClaimTemplateList
- */
-export interface KubeResourceClaimTemplateListV1Beta1Props {
-  /**
-   * Standard list metadata
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceClaimTemplateList#metadata
-   */
-  readonly metadata?: ListMeta;
-
-  /**
-   * Items is the list of resource claim templates.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceClaimTemplateList#items
-   */
-  readonly items: KubeResourceClaimTemplateV1Beta1Props[];
-}
-
-/**
- * Converts an object of type 'KubeResourceClaimTemplateListV1Beta1Props' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_KubeResourceClaimTemplateListV1Beta1Props(obj: KubeResourceClaimTemplateListV1Beta1Props | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'metadata': toJson_ListMeta(obj.metadata),
-    'items': obj.items?.map(y => toJson_KubeResourceClaimTemplateV1Beta1Props(y)),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * ResourceSlice represents one or more resources in a pool of similar resources, managed by a common driver. A pool may span more than one ResourceSlice, and exactly how many ResourceSlices comprise a pool is determined by the driver.
- *
- * At the moment, the only supported resources are devices with attributes and capacities. Each device in a given pool, regardless of how many ResourceSlices, must have a unique name. The ResourceSlice in which a device gets published may change over time. The unique identifier for a device is the tuple <driver name>, <pool name>, <device name>.
- *
- * Whenever a driver needs to update a pool, it increments the pool.Spec.Pool.Generation number and updates all ResourceSlices with that new number and new resource definitions. A consumer must only use ResourceSlices with the highest generation number and ignore all others.
- *
- * When allocating all resources in a pool matching certain criteria or when looking for the best solution among several different alternatives, a consumer should check the number of ResourceSlices in a pool (included in each ResourceSlice) to determine whether its view of a pool is complete and if not, should wait until the driver has completed updating the pool.
- *
- * For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
- *
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- *
- * @schema io.k8s.api.resource.v1beta1.ResourceSlice
- */
-export interface KubeResourceSliceV1Beta1Props {
-  /**
-   * Standard object metadata
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceSlice#metadata
-   */
-  readonly metadata?: ObjectMeta;
-
-  /**
-   * Contains the information published by the driver.
-   *
-   * Changing the spec automatically increments the metadata.generation number.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceSlice#spec
-   */
-  readonly spec: ResourceSliceSpecV1Beta1;
-}
-
-/**
- * Converts an object of type 'KubeResourceSliceV1Beta1Props' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_KubeResourceSliceV1Beta1Props(obj: KubeResourceSliceV1Beta1Props | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'metadata': toJson_ObjectMeta(obj.metadata),
-    'spec': toJson_ResourceSliceSpecV1Beta1(obj.spec),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * ResourceSliceList is a collection of ResourceSlices.
- *
- * @schema io.k8s.api.resource.v1beta1.ResourceSliceList
- */
-export interface KubeResourceSliceListV1Beta1Props {
-  /**
-   * Standard list metadata
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceSliceList#metadata
-   */
-  readonly metadata?: ListMeta;
-
-  /**
-   * Items is the list of resource ResourceSlices.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceSliceList#items
-   */
-  readonly items: KubeResourceSliceV1Beta1Props[];
-}
-
-/**
- * Converts an object of type 'KubeResourceSliceListV1Beta1Props' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_KubeResourceSliceListV1Beta1Props(obj: KubeResourceSliceListV1Beta1Props | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'metadata': toJson_ListMeta(obj.metadata),
-    'items': obj.items?.map(y => toJson_KubeResourceSliceV1Beta1Props(y)),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * DeviceClass is a vendor- or admin-provided resource that contains device configuration and selectors. It can be referenced in the device requests of a claim to apply these presets. Cluster scoped.
- *
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- *
  * @schema io.k8s.api.resource.v1beta2.DeviceClass
  */
 export interface KubeDeviceClassV1Beta2Props {
   /**
-   * Standard object metadata
+   * metadata is the standard object metadata.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceClass#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Spec defines what can be allocated and how to configure it.
+   * spec defines what can be allocated and how to configure it.
    *
    * This is mutable. Consumers have to be prepared for classes changing at any time, either because they get updated or replaced. Claim allocations are done once based on whatever was set in classes at the time of allocation.
    *
@@ -16546,14 +15882,14 @@ export function toJson_KubeDeviceClassListV1Beta2Props(obj: KubeDeviceClassListV
  */
 export interface KubeDeviceTaintRuleV1Beta2Props {
   /**
-   * Standard object metadata
+   * metadata is the standard object metadata.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceTaintRule#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Spec specifies the selector and one taint.
+   * spec specifies the selector and one taint.
    *
    * Changing the spec automatically increments the metadata.generation number.
    *
@@ -16616,20 +15952,18 @@ export function toJson_KubeDeviceTaintRuleListV1Beta2Props(obj: KubeDeviceTaintR
 /**
  * ResourceClaim describes a request for access to resources in the cluster, for use by workloads. For example, if a workload needs an accelerator device with specific properties, this is how that request is expressed. The status stanza tracks whether this claim has been satisfied and what specific resources have been allocated.
  *
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- *
  * @schema io.k8s.api.resource.v1beta2.ResourceClaim
  */
 export interface KubeResourceClaimV1Beta2Props {
   /**
-   * Standard object metadata
+   * metadata is the standard object metadata.
    *
    * @schema io.k8s.api.resource.v1beta2.ResourceClaim#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Spec describes what is being requested and how to configure it. The spec is immutable.
+   * spec describes what is being requested and how to configure it. The spec is immutable.
    *
    * @schema io.k8s.api.resource.v1beta2.ResourceClaim#spec
    */
@@ -16690,20 +16024,18 @@ export function toJson_KubeResourceClaimListV1Beta2Props(obj: KubeResourceClaimL
 /**
  * ResourceClaimTemplate is used to produce ResourceClaim objects.
  *
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- *
  * @schema io.k8s.api.resource.v1beta2.ResourceClaimTemplate
  */
 export interface KubeResourceClaimTemplateV1Beta2Props {
   /**
-   * Standard object metadata
+   * metadata is the standard object metadata.
    *
    * @schema io.k8s.api.resource.v1beta2.ResourceClaimTemplate#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Describes the ResourceClaim that is to be generated.
+   * spec describes the ResourceClaim that is to be generated.
    *
    * This field is immutable. A ResourceClaim will get created by the control plane for a Pod when needed and then not get updated anymore.
    *
@@ -16774,20 +16106,18 @@ export function toJson_KubeResourceClaimTemplateListV1Beta2Props(obj: KubeResour
  *
  * For resources that are not local to a node, the node name is not set. Instead, the driver may use a node selector to specify where the devices are available.
  *
- * This is an alpha type and requires enabling the DynamicResourceAllocation feature gate.
- *
  * @schema io.k8s.api.resource.v1beta2.ResourceSlice
  */
 export interface KubeResourceSliceV1Beta2Props {
   /**
-   * Standard object metadata
+   * metadata is the standard object metadata.
    *
    * @schema io.k8s.api.resource.v1beta2.ResourceSlice#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Contains the information published by the driver.
+   * spec contains the information published by the driver.
    *
    * Changing the spec automatically increments the metadata.generation number.
    *
@@ -17161,6 +16491,78 @@ export function toJson_KubeWorkloadListV1Alpha3Props(obj: KubeWorkloadListV1Alph
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
+ * CompositePodGroup represents a runtime instance of pod groups grouped together. CompositePodGroups are created by workload controllers (LWS, JobSet, etc...) from Workload.compositePodGroupTemplates. CompositePodGroup API enablement is toggled by the CompositePodGroup feature gate.
+ *
+ * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroup
+ */
+export interface KubeCompositePodGroupV1Beta1Props {
+  /**
+   * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroup#metadata
+   */
+  readonly metadata?: ObjectMeta;
+
+  /**
+   * spec defines the desired state of the CompositePodGroup.
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroup#spec
+   */
+  readonly spec: CompositePodGroupSpecV1Beta1;
+}
+
+/**
+ * Converts an object of type 'KubeCompositePodGroupV1Beta1Props' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_KubeCompositePodGroupV1Beta1Props(obj: KubeCompositePodGroupV1Beta1Props | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'metadata': toJson_ObjectMeta(obj.metadata),
+    'spec': toJson_CompositePodGroupSpecV1Beta1(obj.spec),
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * CompositePodGroupList contains a list of CompositePodGroup resources.
+ *
+ * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupList
+ */
+export interface KubeCompositePodGroupListV1Beta1Props {
+  /**
+   * Standard list metadata.
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupList#metadata
+   */
+  readonly metadata?: ListMeta;
+
+  /**
+   * Items is the list of CompositePodGroups.
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupList#items
+   */
+  readonly items: KubeCompositePodGroupV1Beta1Props[];
+}
+
+/**
+ * Converts an object of type 'KubeCompositePodGroupListV1Beta1Props' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_KubeCompositePodGroupListV1Beta1Props(obj: KubeCompositePodGroupListV1Beta1Props | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'metadata': toJson_ListMeta(obj.metadata),
+    'items': obj.items?.map(y => toJson_KubeCompositePodGroupV1Beta1Props(y)),
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
  * PodGroup represents a runtime instance of pods grouped together. PodGroups are created by workload controllers (Job, LWS, JobSet, etc...) from Workload.podGroupTemplates. PodGroup API enablement is toggled by the GenericWorkload feature gate.
  *
  * @schema io.k8s.api.scheduling.v1beta1.PodGroup
@@ -17322,7 +16724,7 @@ export interface KubeCsiDriverProps {
    *
    * @schema io.k8s.api.storage.v1.CSIDriver#spec
    */
-  readonly spec: CsiDriverSpec;
+  readonly spec?: CsiDriverSpec;
 }
 
 /**
@@ -17377,7 +16779,7 @@ export function toJson_KubeCsiDriverListProps(obj: KubeCsiDriverListProps | unde
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
+ * CSINode holds information about all CSI drivers installed on a node. CSI drivers do not need to create the CSINode object directly. As long as they use the node-driver-registrar sidecar container, the kubelet will automatically populate the CSINode object for the CSI driver as part of kubelet plugin registration. For a driver in spec.driverRegistrations, the kubelet only adds the registration, and external-attacher populates its spec.drivers entry. CSINode has the same name as a node. If the object is missing, it means either there are no CSI Drivers available on the node, or the Kubelet version is low enough that it doesn't create this object. CSINode has an OwnerReference that points to the corresponding node object.
  *
  * @schema io.k8s.api.storage.v1.CSINode
  */
@@ -17394,7 +16796,7 @@ export interface KubeCsiNodeProps {
    *
    * @schema io.k8s.api.storage.v1.CSINode#spec
    */
-  readonly spec: CsiNodeSpec;
+  readonly spec?: CsiNodeSpec;
 }
 
 /**
@@ -17784,7 +17186,7 @@ export interface KubeVolumeAttributesClassProps {
    *
    * @schema io.k8s.api.storage.v1.VolumeAttributesClass#parameters
    */
-  readonly parameters?: { [key: string]: string };
+  readonly parameters: { [key: string]: string };
 }
 
 /**
@@ -17846,18 +17248,18 @@ export function toJson_KubeVolumeAttributesClassListProps(obj: KubeVolumeAttribu
  */
 export interface KubeStorageVersionMigrationProps {
   /**
-   * Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.storagemigration.v1.StorageVersionMigration#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Specification of the migration.
+   * spec is the specification of the migration.
    *
    * @schema io.k8s.api.storagemigration.v1.StorageVersionMigration#spec
    */
-  readonly spec?: StorageVersionMigrationSpec;
+  readonly spec: StorageVersionMigrationSpec;
 }
 
 /**
@@ -17918,18 +17320,18 @@ export function toJson_KubeStorageVersionMigrationListProps(obj: KubeStorageVers
  */
 export interface KubeStorageVersionMigrationV1Beta1Props {
   /**
-   * Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.storagemigration.v1beta1.StorageVersionMigration#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Specification of the migration.
+   * spec is the specification of the migration.
    *
    * @schema io.k8s.api.storagemigration.v1beta1.StorageVersionMigration#spec
    */
-  readonly spec?: StorageVersionMigrationSpecV1Beta1;
+  readonly spec: StorageVersionMigrationSpecV1Beta1;
 }
 
 /**
@@ -18520,7 +17922,7 @@ export interface ListMeta {
   /**
    * shardInfo is set when the list is a filtered subset of the full collection, as selected by a shard selector on the request. It echoes back the selector so clients can verify which shard they received and merge sharded responses. Clients should not cache sharded list responses as a full representation of the collection.
    *
-   * This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
+   * This is a beta field and is enabled by default via the ShardedListAndWatch feature gate.
    *
    * @schema io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta#shardInfo
    */
@@ -19329,7 +18731,7 @@ export function toJson_MutatingAdmissionPolicyBindingSpecV1Beta1(obj: MutatingAd
  */
 export interface DaemonSetSpec {
   /**
-   * The minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
+   * minReadySeconds is the minimum number of seconds for which a newly created DaemonSet pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
    *
    * @default 0 (pod will be considered available as soon as it is ready).
    * @schema io.k8s.api.apps.v1.DaemonSetSpec#minReadySeconds
@@ -19337,7 +18739,7 @@ export interface DaemonSetSpec {
   readonly minReadySeconds?: number;
 
   /**
-   * The number of old history to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+   * revisionHistoryLimit is the maximum number of old revisions to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
    *
    * @default 10.
    * @schema io.k8s.api.apps.v1.DaemonSetSpec#revisionHistoryLimit
@@ -19345,21 +18747,21 @@ export interface DaemonSetSpec {
   readonly revisionHistoryLimit?: number;
 
   /**
-   * A label query over pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+   * selector is the label query to identify pods that are managed by the daemon set. Must match in order to be controlled. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
    *
    * @schema io.k8s.api.apps.v1.DaemonSetSpec#selector
    */
   readonly selector: LabelSelector;
 
   /**
-   * An object that describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
+   * template describes the pod that will be created. The DaemonSet will create exactly one copy of this pod on every node that matches the template's node selector (or on every node if no node selector is specified). The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
    *
    * @schema io.k8s.api.apps.v1.DaemonSetSpec#template
    */
   readonly template: PodTemplateSpec;
 
   /**
-   * An update strategy to replace existing DaemonSet pods with new pods.
+   * updateStrategy to replace existing DaemonSet pods with new pods.
    *
    * @schema io.k8s.api.apps.v1.DaemonSetSpec#updateStrategy
    */
@@ -19391,22 +18793,22 @@ export function toJson_DaemonSetSpec(obj: DaemonSetSpec | undefined): Record<str
  */
 export interface DeploymentSpec {
   /**
-   * Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+   * minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready).
    *
-   * @default 0 (pod will be considered available as soon as it is ready)
+   * @default 0 (pod will be considered available as soon as it is ready).
    * @schema io.k8s.api.apps.v1.DeploymentSpec#minReadySeconds
    */
   readonly minReadySeconds?: number;
 
   /**
-   * Indicates that the deployment is paused.
+   * paused indicates that the deployment is paused.
    *
    * @schema io.k8s.api.apps.v1.DeploymentSpec#paused
    */
   readonly paused?: boolean;
 
   /**
-   * The maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
+   * progressDeadlineSeconds is the maximum time in seconds for a deployment to make progress before it is considered to be failed. The deployment controller will continue to process failed deployments and a condition with a ProgressDeadlineExceeded reason will be surfaced in the deployment status. Note that progress will not be estimated during the time a deployment is paused. Defaults to 600s.
    *
    * @default 600s.
    * @schema io.k8s.api.apps.v1.DeploymentSpec#progressDeadlineSeconds
@@ -19414,7 +18816,7 @@ export interface DeploymentSpec {
   readonly progressDeadlineSeconds?: number;
 
   /**
-   * Number of desired pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
+   * replicas is the desired number of pods. This is a pointer to distinguish between explicit zero and not specified. Defaults to 1.
    *
    * @default 1.
    * @schema io.k8s.api.apps.v1.DeploymentSpec#replicas
@@ -19422,7 +18824,7 @@ export interface DeploymentSpec {
   readonly replicas?: number;
 
   /**
-   * The number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
+   * revisionHistoryLimit is the maximum number of old ReplicaSets to retain to allow rollback. This is a pointer to distinguish between explicit zero and not specified. Defaults to 10.
    *
    * @default 10.
    * @schema io.k8s.api.apps.v1.DeploymentSpec#revisionHistoryLimit
@@ -19430,21 +18832,30 @@ export interface DeploymentSpec {
   readonly revisionHistoryLimit?: number;
 
   /**
-   * Label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
+   * scheduling defines the Workload-aware Scheduling configuration for this Deployment. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When spec.scheduling is omitted, no Workload or PodGroup is created and the Deployment uses standard pod-by-pod scheduling. This field is gated by the WorkloadWithDeployment feature gate. Once set, this field is immutable except for schedulingPolicy.gang.minCount.
+   *
+   * - The scheduling field can only be set when the Deployment is created. - A gang schedulingPolicy requires strategy.type Recreate. - When schedulingPolicy.gang.minCount is set, replicas must be 0 or at least minCount. - template.spec.schedulingGroup must be unset.
+   *
+   * @schema io.k8s.api.apps.v1.DeploymentSpec#scheduling
+   */
+  readonly scheduling?: DeploymentSchedulingConfiguration;
+
+  /**
+   * selector is a label selector for pods. Existing ReplicaSets whose pods are selected by this will be the ones affected by this deployment. It must match the pod template's labels.
    *
    * @schema io.k8s.api.apps.v1.DeploymentSpec#selector
    */
   readonly selector: LabelSelector;
 
   /**
-   * The deployment strategy to use to replace existing pods with new ones.
+   * strategy to use to replace existing Deployment pods with new ones.
    *
    * @schema io.k8s.api.apps.v1.DeploymentSpec#strategy
    */
   readonly strategy?: DeploymentStrategy;
 
   /**
-   * Template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
+   * template describes the pods that will be created. The only allowed template.spec.restartPolicy value is "Always".
    *
    * @schema io.k8s.api.apps.v1.DeploymentSpec#template
    */
@@ -19463,6 +18874,7 @@ export function toJson_DeploymentSpec(obj: DeploymentSpec | undefined): Record<s
     'progressDeadlineSeconds': obj.progressDeadlineSeconds,
     'replicas': obj.replicas,
     'revisionHistoryLimit': obj.revisionHistoryLimit,
+    'scheduling': toJson_DeploymentSchedulingConfiguration(obj.scheduling),
     'selector': toJson_LabelSelector(obj.selector),
     'strategy': toJson_DeploymentStrategy(obj.strategy),
     'template': toJson_PodTemplateSpec(obj.template),
@@ -19479,7 +18891,7 @@ export function toJson_DeploymentSpec(obj: DeploymentSpec | undefined): Record<s
  */
 export interface ReplicaSetSpec {
   /**
-   * Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+   * minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
    *
    * @default 0 (pod will be considered available as soon as it is ready)
    * @schema io.k8s.api.apps.v1.ReplicaSetSpec#minReadySeconds
@@ -19487,7 +18899,7 @@ export interface ReplicaSetSpec {
   readonly minReadySeconds?: number;
 
   /**
-   * Replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
+   * replicas is the number of desired pods. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
    *
    * @default 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
    * @schema io.k8s.api.apps.v1.ReplicaSetSpec#replicas
@@ -19495,14 +18907,14 @@ export interface ReplicaSetSpec {
   readonly replicas?: number;
 
   /**
-   * Selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+   * selector is a label query over pods that should match the replica count. Label keys and values that must match in order to be controlled by this replica set. It must match the pod template's labels. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
    *
    * @schema io.k8s.api.apps.v1.ReplicaSetSpec#selector
    */
   readonly selector: LabelSelector;
 
   /**
-   * Template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
+   * template is the object that describes the pod that will be created if insufficient replicas are detected. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/#pod-template
    *
    * @schema io.k8s.api.apps.v1.ReplicaSetSpec#template
    */
@@ -19533,7 +18945,7 @@ export function toJson_ReplicaSetSpec(obj: ReplicaSetSpec | undefined): Record<s
  */
 export interface StatefulSetSpec {
   /**
-   * Minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+   * minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
    *
    * @default 0 (pod will be considered available as soon as it is ready)
    * @schema io.k8s.api.apps.v1.StatefulSetSpec#minReadySeconds
@@ -19730,6 +19142,13 @@ export function toJson_TokenReviewSpec(obj: TokenReviewSpec | undefined): Record
  */
 export interface SubjectAccessReviewSpec {
   /**
+   * authorizationOptions contains options for specifying the client's authorization abilities. If unset, only unconditional authorization is supported, for backwards-compatibility. Requires the ConditionalAuthorization feature to be enabled.
+   *
+   * @schema io.k8s.api.authorization.v1.SubjectAccessReviewSpec#authorizationOptions
+   */
+  readonly authorizationOptions?: AuthorizationOptions;
+
+  /**
    * extra corresponds to the user.Info.GetExtra() method from the authenticator.  Since that is input to the authorizer it needs a reflection here.
    *
    * @schema io.k8s.api.authorization.v1.SubjectAccessReviewSpec#extra
@@ -19779,6 +19198,7 @@ export interface SubjectAccessReviewSpec {
 export function toJson_SubjectAccessReviewSpec(obj: SubjectAccessReviewSpec | undefined): Record<string, any> | undefined {
   if (obj === undefined) { return undefined; }
   const result = {
+    'authorizationOptions': toJson_AuthorizationOptions(obj.authorizationOptions),
     'extra': ((obj.extra) === undefined) ? undefined : (Object.entries(obj.extra).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1]?.map(y => y) }), {})),
     'groups': obj.groups?.map(y => y),
     'nonResourceAttributes': toJson_NonResourceAttributes(obj.nonResourceAttributes),
@@ -19797,6 +19217,13 @@ export function toJson_SubjectAccessReviewSpec(obj: SubjectAccessReviewSpec | un
  * @schema io.k8s.api.authorization.v1.SelfSubjectAccessReviewSpec
  */
 export interface SelfSubjectAccessReviewSpec {
+  /**
+   * authorizationOptions contains options for specifying the client's authorization abilities. If unset, only unconditional authorization is supported, for backwards-compatibility. Requires the ConditionalAuthorization feature to be enabled.
+   *
+   * @schema io.k8s.api.authorization.v1.SelfSubjectAccessReviewSpec#authorizationOptions
+   */
+  readonly authorizationOptions?: AuthorizationOptions;
+
   /**
    * nonResourceAttributes describes information for a non-resource access request
    *
@@ -19819,6 +19246,7 @@ export interface SelfSubjectAccessReviewSpec {
 export function toJson_SelfSubjectAccessReviewSpec(obj: SelfSubjectAccessReviewSpec | undefined): Record<string, any> | undefined {
   if (obj === undefined) { return undefined; }
   const result = {
+    'authorizationOptions': toJson_AuthorizationOptions(obj.authorizationOptions),
     'nonResourceAttributes': toJson_NonResourceAttributes(obj.nonResourceAttributes),
     'resourceAttributes': toJson_ResourceAttributes(obj.resourceAttributes),
   };
@@ -19838,7 +19266,7 @@ export interface SelfSubjectRulesReviewSpec {
    *
    * @schema io.k8s.api.authorization.v1.SelfSubjectRulesReviewSpec#namespace
    */
-  readonly namespace?: string;
+  readonly namespace: string;
 }
 
 /**
@@ -20002,7 +19430,7 @@ export function toJson_HorizontalPodAutoscalerSpecV2(obj: HorizontalPodAutoscale
  */
 export interface CronJobSpec {
   /**
-   * Specifies how to treat concurrent executions of a Job. Valid values are:
+   * concurrencyPolicy specifies how to treat concurrent executions of a Job. Valid values are:
    *
    * - "Allow" (default): allows CronJobs to run concurrently; - "Forbid": forbids concurrent runs, skipping next run if previous run hasn't finished yet; - "Replace": cancels currently running job and replaces it with a new one
    *
@@ -20011,7 +19439,7 @@ export interface CronJobSpec {
   readonly concurrencyPolicy?: string;
 
   /**
-   * The number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
+   * failedJobsHistoryLimit is the number of failed finished jobs to retain. Value must be non-negative integer. Defaults to 1.
    *
    * @default 1.
    * @schema io.k8s.api.batch.v1.CronJobSpec#failedJobsHistoryLimit
@@ -20019,28 +19447,28 @@ export interface CronJobSpec {
   readonly failedJobsHistoryLimit?: number;
 
   /**
-   * Specifies the job that will be created when executing a CronJob.
+   * jobTemplate specifies the job that will be created when executing a CronJob.
    *
    * @schema io.k8s.api.batch.v1.CronJobSpec#jobTemplate
    */
   readonly jobTemplate: JobTemplateSpec;
 
   /**
-   * The schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
+   * schedule is the schedule in Cron format, see https://en.wikipedia.org/wiki/Cron.
    *
    * @schema io.k8s.api.batch.v1.CronJobSpec#schedule
    */
   readonly schedule: string;
 
   /**
-   * Optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
+   * startingDeadlineSeconds is the optional deadline in seconds for starting the job if it misses scheduled time for any reason.  Missed jobs executions will be counted as failed ones.
    *
    * @schema io.k8s.api.batch.v1.CronJobSpec#startingDeadlineSeconds
    */
   readonly startingDeadlineSeconds?: number;
 
   /**
-   * The number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
+   * successfulJobsHistoryLimit is the number of successful finished jobs to retain. Value must be non-negative integer. Defaults to 3.
    *
    * @default 3.
    * @schema io.k8s.api.batch.v1.CronJobSpec#successfulJobsHistoryLimit
@@ -20048,7 +19476,7 @@ export interface CronJobSpec {
   readonly successfulJobsHistoryLimit?: number;
 
   /**
-   * This flag tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
+   * suspend is a flag that tells the controller to suspend subsequent executions, it does not apply to already started executions.  Defaults to false.
    *
    * @default false.
    * @schema io.k8s.api.batch.v1.CronJobSpec#suspend
@@ -20056,7 +19484,7 @@ export interface CronJobSpec {
   readonly suspend?: boolean;
 
   /**
-   * The time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
+   * timeZone is the time zone name for the given schedule, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. If not specified, this will default to the time zone of the kube-controller-manager process. The set of valid time zone names and the time zone offset is loaded from the system-wide time zone database by the API server during CronJob validation and the controller manager during execution. If no system-wide time zone database can be found a bundled version of the database is used instead. If the time zone name becomes invalid during the lifetime of a CronJob or due to a change in host configuration, the controller will stop creating new new Jobs and will create a system event with the reason UnknownTimeZone. More information can be found in https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/#time-zones
    *
    * @schema io.k8s.api.batch.v1.CronJobSpec#timeZone
    */
@@ -20091,14 +19519,14 @@ export function toJson_CronJobSpec(obj: CronJobSpec | undefined): Record<string,
  */
 export interface JobSpec {
   /**
-   * Specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
+   * activeDeadlineSeconds specifies the duration in seconds relative to the startTime that the job may be continuously active before the system tries to terminate it; value must be positive integer. If a Job is suspended (at creation or through an update), this timer will effectively be stopped and reset when the Job is resumed again.
    *
    * @schema io.k8s.api.batch.v1.JobSpec#activeDeadlineSeconds
    */
   readonly activeDeadlineSeconds?: number;
 
   /**
-   * Specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
+   * backoffLimit specifies the number of retries before marking this job failed. Defaults to 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
    *
    * @default 6, unless backoffLimitPerIndex (only Indexed Job) is specified. When backoffLimitPerIndex is specified, backoffLimit defaults to 2147483647.
    * @schema io.k8s.api.batch.v1.JobSpec#backoffLimit
@@ -20106,7 +19534,7 @@ export interface JobSpec {
   readonly backoffLimit?: number;
 
   /**
-   * Specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
+   * backoffLimitPerIndex specifies the limit for the number of retries within an index before marking this index as failed. When enabled the number of failures per index is kept in the pod's batch.kubernetes.io/job-index-failure-count annotation. It can only be set when Job's completionMode=Indexed, and the Pod's restart policy is Never. The field is immutable.
    *
    * @schema io.k8s.api.batch.v1.JobSpec#backoffLimitPerIndex
    */
@@ -20126,14 +19554,14 @@ export interface JobSpec {
   readonly completionMode?: string;
 
   /**
-   * Specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+   * completions specifies the desired number of successfully finished pods the job should be run with.  Setting to null means that the success of any pod signals the success of all pods, and allows parallelism to have any positive value.  Setting to 1 means that parallelism is limited to 1 and the success of that pod signals the success of the job. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
    *
    * @schema io.k8s.api.batch.v1.JobSpec#completions
    */
   readonly completions?: number;
 
   /**
-   * ManagedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
+   * managedBy field indicates the controller that manages a Job. The k8s Job controller reconciles jobs which don't have this field at all or the field value is the reserved string `kubernetes.io/job-controller`, but skips reconciling Jobs with a custom value for this field. The value must be a valid domain-prefixed path (e.g. acme.io/foo) - all characters before the first "/" must be a valid subdomain as defined by RFC 1123. All characters trailing the first "/" must be valid HTTP Path characters as defined by RFC 3986. The value cannot exceed 63 characters. This field is immutable.
    *
    * @schema io.k8s.api.batch.v1.JobSpec#managedBy
    */
@@ -20147,21 +19575,21 @@ export interface JobSpec {
   readonly manualSelector?: boolean;
 
   /**
-   * Specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
+   * maxFailedIndexes specifies the maximal number of failed indexes before marking the Job as failed, when backoffLimitPerIndex is set. Once the number of failed indexes exceeds this number the entire Job is marked as Failed and its execution is terminated. When left as null the job continues execution of all of its indexes and is marked with the `Complete` Job condition. It can only be specified when backoffLimitPerIndex is set. It can be null or up to completions. It is required and must be less than or equal to 10^4 when is completions greater than 10^5.
    *
    * @schema io.k8s.api.batch.v1.JobSpec#maxFailedIndexes
    */
   readonly maxFailedIndexes?: number;
 
   /**
-   * Specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+   * parallelism specifies the maximum desired number of pods the job should run at any given time. The actual number of pods running in steady state will be less than this number when ((.spec.completions - .status.successful) < .spec.parallelism), i.e. when the work left to do is less than max parallelism. More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
    *
    * @schema io.k8s.api.batch.v1.JobSpec#parallelism
    */
   readonly parallelism?: number;
 
   /**
-   * Specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
+   * podFailurePolicy specifies the policy of handling failed pods. In particular, it allows to specify the set of actions and conditions which need to be satisfied to take the associated action. If empty, the default behaviour applies - the counter of failed pods, represented by the jobs's .status.failed field, is incremented and it is checked against the backoffLimit. This field cannot be used in combination with restartPolicy=OnFailure.
    *
    * @schema io.k8s.api.batch.v1.JobSpec#podFailurePolicy
    */
@@ -20180,14 +19608,16 @@ export interface JobSpec {
   readonly podReplacementPolicy?: string;
 
   /**
-   * scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is alpha-level and requires the WorkloadWithJob feature gate. This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
+   * scheduling defines the Workload-aware Scheduling configuration for this Job. When set, it specifies the scheduling policy (basic or gang), topology constraints, disruption mode, and shared resource claims. When omitted, the Job defaults to the basic scheduling policy, which behaves as standard pod-by-pod scheduling. This field is gated by the WorkloadWithJob feature gate.
+   *
+   * This field is immutable, including whether it is set at all, only policy.gang.minCount may be changed after creation.
    *
    * @schema io.k8s.api.batch.v1.JobSpec#scheduling
    */
   readonly scheduling?: JobSchedulingConfiguration;
 
   /**
-   * A label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+   * selector is a label query over pods that should match the pod count. Normally, the system sets this field for you. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
    *
    * @schema io.k8s.api.batch.v1.JobSpec#selector
    */
@@ -20209,7 +19639,7 @@ export interface JobSpec {
   readonly suspend?: boolean;
 
   /**
-   * Describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
+   * template describes the pod that will be created when executing a job. The only allowed template.spec.restartPolicy values are "Never" or "OnFailure". More info: https://kubernetes.io/docs/concepts/workloads/controllers/jobs-run-to-completion/
    *
    * @schema io.k8s.api.batch.v1.JobSpec#template
    */
@@ -20335,9 +19765,9 @@ export interface CertificateSigningRequestSpec {
   /**
    * usages specifies a set of key usages requested in the issued certificate.
    *
-   * Requests for TLS client certificates typically request: "digital signature", "key encipherment", "client auth".
+   * Requests for TLS client certificates typically request: "digital signature", "client auth".
    *
-   * Requests for TLS serving certificates typically request: "key encipherment", "digital signature", "server auth".
+   * Requests for TLS serving certificates typically request: "digital signature", "server auth".
    *
    * Valid values are:
    * "signing", "digital signature", "content commitment",
@@ -20348,9 +19778,11 @@ export interface CertificateSigningRequestSpec {
    * "ipsec end system", "ipsec tunnel", "ipsec user",
    * "timestamping", "ocsp signing", "microsoft sgc", "netscape sgc"
    *
+   * When request contains a x509 certificate signing request signed with an ML-DSA key, usages must contain at least one of "digital signature", "content commitment", "cert sign", or "crl sign" and must not contain "key encipherment", "key agreement", "data encipherment", "encipher only", or "decipher only".
+   *
    * @schema io.k8s.api.certificates.v1.CertificateSigningRequestSpec#usages
    */
-  readonly usages?: string[];
+  readonly usages: string[];
 
   /**
    * username contains the name of the user that created the CertificateSigningRequest. Populated by the API server on creation and immutable.
@@ -20498,11 +19930,11 @@ export interface PodCertificateRequestSpec {
   readonly signerName: string;
 
   /**
-   * A PKCS#10 certificate signing request (DER-serialized) generated by Kubelet using the subject private key.
+   * stubPKCS10Request is a PKCS#10 certificate signing request (DER-serialized) generated by Kubelet using the subject private key.
    *
    * Most signer implementations will ignore the contents of the CSR except to extract the subject public key. The API server automatically verifies the CSR signature during admission, so the signer does not need to repeat the verification.  CSRs generated by kubelet are completely empty.
    *
-   * The subject public key must be one of RSA3072, RSA4096, ECDSAP256, ECDSAP384, ECDSAP521, or ED25519. Note that this list may be expanded in the future.
+   * The subject public key must be one of RSA3072, RSA4096, ECDSAP256, ECDSAP384, ECDSAP521, ED25519, MLDSA44, MLDSA65, or MLDSA87. Note that this list may be expanded in the future.
    *
    * Signer implementations do not need to support all key types supported by kube-apiserver and kubelet.  If a signer does not support the key type used for a given PodCertificateRequest, it must deny the request by setting a status.conditions entry with a type of "Denied" and a reason of "UnsupportedKeyType". It may also suggest a key type that it does support in the message field.
    *
@@ -20625,7 +20057,7 @@ export interface PodCertificateRequestSpecV1Beta1 {
   readonly nodeUid: string;
 
   /**
-   * The PKIX-serialized public key the signer will issue the certificate to.
+   * pkixPublicKey is the PKIX-serialized public key the signer will issue the certificate to.
    *
    * The key must be one of RSA3072, RSA4096, ECDSAP256, ECDSAP384, ECDSAP521, or ED25519. Note that this list may be expanded in the future.
    *
@@ -20652,7 +20084,7 @@ export interface PodCertificateRequestSpecV1Beta1 {
   readonly podUid: string;
 
   /**
-   * A proof that the requesting kubelet holds the private key corresponding to pkixPublicKey.
+   * proofOfPossession is a proof that the requesting kubelet holds the private key corresponding to pkixPublicKey.
    *
    * It is contructed by signing the ASCII bytes of the pod's UID using `pkixPublicKey`.
    *
@@ -20694,7 +20126,7 @@ export interface PodCertificateRequestSpecV1Beta1 {
   readonly signerName: string;
 
   /**
-   * A PKCS#10 certificate signing request (DER-serialized) generated by Kubelet using the subject private key.
+   * stubPKCS10Request is a PKCS#10 certificate signing request (DER-serialized) generated by Kubelet using the subject private key.
    *
    * Most signer implementations will ignore the contents of the CSR except to extract the subject public key. The API server automatically verifies the CSR signature during admission, so the signer does not need to repeat the verification.  CSRs generated by kubelet are completely empty.
    *
@@ -20704,7 +20136,7 @@ export interface PodCertificateRequestSpecV1Beta1 {
    *
    * @schema io.k8s.api.certificates.v1beta1.PodCertificateRequestSpec#stubPKCS10Request
    */
-  readonly stubPkcs10Request: string;
+  readonly stubPkcs10Request?: string;
 
   /**
    * unverifiedUserAnnotations allow pod authors to pass additional information to the signer implementation.  Kubernetes does not restrict or validate this metadata in any way.
@@ -20962,49 +20394,49 @@ export function toJson_LeaseCandidateSpecV1Beta1(obj: LeaseCandidateSpecV1Beta1 
  */
 export interface ObjectReference {
   /**
-   * API version of the referent.
+   * apiVersion is API version of the referent.
    *
    * @schema io.k8s.api.core.v1.ObjectReference#apiVersion
    */
   readonly apiVersion?: string;
 
   /**
-   * If referring to a piece of an object instead of an entire object, this string should contain a valid JSON/Go field access statement, such as desiredState.manifest.containers[2]. For example, if the object reference is to a container within a pod, this would take on a value like: "spec.containers{name}" (where "name" refers to the name of the container that triggered the event) or if no container name is specified "spec.containers[2]" (container with index 2 in this pod). This syntax is chosen only to have some well-defined way of referencing a part of an object.
+   * fieldPath if referring to a piece of an object instead of an entire object, this string should contain a valid JSON/Go field access statement, such as desiredState.manifest.containers[2]. For example, if the object reference is to a container within a pod, this would take on a value like: "spec.containers{name}" (where "name" refers to the name of the container that triggered the event) or if no container name is specified "spec.containers[2]" (container with index 2 in this pod). This syntax is chosen only to have some well-defined way of referencing a part of an object.
    *
    * @schema io.k8s.api.core.v1.ObjectReference#fieldPath
    */
   readonly fieldPath?: string;
 
   /**
-   * Kind of the referent. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+   * kind of the referent. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
    *
    * @schema io.k8s.api.core.v1.ObjectReference#kind
    */
   readonly kind?: string;
 
   /**
-   * Name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+   * name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
    *
    * @schema io.k8s.api.core.v1.ObjectReference#name
    */
   readonly name?: string;
 
   /**
-   * Namespace of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+   * namespace of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
    *
    * @schema io.k8s.api.core.v1.ObjectReference#namespace
    */
   readonly namespace?: string;
 
   /**
-   * Specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency
+   * resourceVersion is the specific resourceVersion to which this reference is made, if any. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency
    *
    * @schema io.k8s.api.core.v1.ObjectReference#resourceVersion
    */
   readonly resourceVersion?: string;
 
   /**
-   * UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids
+   * uid of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#uids
    *
    * @schema io.k8s.api.core.v1.ObjectReference#uid
    */
@@ -21038,28 +20470,28 @@ export function toJson_ObjectReference(obj: ObjectReference | undefined): Record
  */
 export interface ComponentCondition {
   /**
-   * Condition error code for a component. For example, a health check error code.
+   * error is the condition error code for a component. For example, a health check error code.
    *
    * @schema io.k8s.api.core.v1.ComponentCondition#error
    */
   readonly error?: string;
 
   /**
-   * Message about the condition for a component. For example, information about a health check.
+   * message about the condition for a component. For example, information about a health check.
    *
    * @schema io.k8s.api.core.v1.ComponentCondition#message
    */
   readonly message?: string;
 
   /**
-   * Status of the condition for a component. Valid values for "Healthy": "True", "False", or "Unknown".
+   * status of the condition for a component. Valid values for "Healthy": "True", "False", or "Unknown".
    *
    * @schema io.k8s.api.core.v1.ComponentCondition#status
    */
   readonly status: string;
 
   /**
-   * Type of condition for a component. Valid value: "Healthy"
+   * type of condition for a component. Valid value: "Healthy"
    *
    * @schema io.k8s.api.core.v1.ComponentCondition#type
    */
@@ -21095,8 +20527,6 @@ export function toJson_ComponentCondition(obj: ComponentCondition | undefined): 
  *
  * a: [ 10.10.1.1:8675, 10.10.2.2:8675 ],
  * b: [ 10.10.1.1:309, 10.10.2.2:309 ]
- *
- * Deprecated: This API is deprecated in v1.33+.
  *
  * @schema io.k8s.api.core.v1.EndpointSubset
  */
@@ -21146,14 +20576,14 @@ export function toJson_EndpointSubset(obj: EndpointSubset | undefined): Record<s
  */
 export interface EventSource {
   /**
-   * Component from which the event is generated.
+   * component from which the event is generated.
    *
    * @schema io.k8s.api.core.v1.EventSource#component
    */
   readonly component?: string;
 
   /**
-   * Node name on which the event is generated.
+   * host name on which the event is generated.
    *
    * @schema io.k8s.api.core.v1.EventSource#host
    */
@@ -21218,7 +20648,7 @@ export function toJson_EventSeries(obj: EventSeries | undefined): Record<string,
  */
 export interface LimitRangeSpec {
   /**
-   * Limits is the list of LimitRangeItem objects that are enforced.
+   * limits is the list of LimitRangeItem objects that are enforced.
    *
    * @schema io.k8s.api.core.v1.LimitRangeSpec#limits
    */
@@ -21246,7 +20676,7 @@ export function toJson_LimitRangeSpec(obj: LimitRangeSpec | undefined): Record<s
  */
 export interface NamespaceSpec {
   /**
-   * Finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
+   * finalizers is an opaque list of values that must be empty to permanently remove object from storage. More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
    *
    * @schema io.k8s.api.core.v1.NamespaceSpec#finalizers
    */
@@ -21274,21 +20704,21 @@ export function toJson_NamespaceSpec(obj: NamespaceSpec | undefined): Record<str
  */
 export interface NodeSpec {
   /**
-   * Deprecated: Previously used to specify the source of the node's configuration for the DynamicKubeletConfig feature. This feature is removed.
+   * configSource previously used to specify the source of the node's configuration for the DynamicKubeletConfig feature. Deprecated. This feature is removed.
    *
    * @schema io.k8s.api.core.v1.NodeSpec#configSource
    */
   readonly configSource?: NodeConfigSource;
 
   /**
-   * Deprecated. Not all kubelets will set this field. Remove field after 1.13. see: https://issues.k8s.io/61966
+   * externalID is deprecated. Not all kubelets will set this field. Remove field after 1.13. see: https://issues.k8s.io/61966
    *
    * @schema io.k8s.api.core.v1.NodeSpec#externalID
    */
   readonly externalId?: string;
 
   /**
-   * PodCIDR represents the pod IP range assigned to the node.
+   * podCIDR represents the pod IP range assigned to the node.
    *
    * @schema io.k8s.api.core.v1.NodeSpec#podCIDR
    */
@@ -21302,28 +20732,28 @@ export interface NodeSpec {
   readonly podCidRs?: string[];
 
   /**
-   * PodPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is an alpha field and requires enabling the InPlacePodVerticalScalingSchedulerPreemption feature gate.
+   * podPreemptionPolicy controls the node-level preemption behaviors for pods on this node. This is a beta field and requires the InPlacePodVerticalScalingSchedulerPreemption feature gate to be enabled (enabled by default).
    *
    * @schema io.k8s.api.core.v1.NodeSpec#podPreemptionPolicy
    */
   readonly podPreemptionPolicy?: NodePodPreemptionPolicy;
 
   /**
-   * ID of the node assigned by the cloud provider in the format: <ProviderName>://<ProviderSpecificNodeID>
+   * providerID is the ID of the node assigned by the cloud provider in the format: <ProviderName>://<ProviderSpecificNodeID>
    *
    * @schema io.k8s.api.core.v1.NodeSpec#providerID
    */
   readonly providerId?: string;
 
   /**
-   * If specified, the node's taints.
+   * taints if specified, is the node's taints.
    *
    * @schema io.k8s.api.core.v1.NodeSpec#taints
    */
   readonly taints?: Taint[];
 
   /**
-   * Unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration
+   * unschedulable controls node schedulability of new pods. By default, node is schedulable. More info: https://kubernetes.io/docs/concepts/nodes/node/#manual-node-administration
    *
    * @schema io.k8s.api.core.v1.NodeSpec#unschedulable
    */
@@ -21365,21 +20795,27 @@ export interface PersistentVolumeSpec {
   readonly accessModes?: string[];
 
   /**
-   * awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet's host machine and then exposed to the pod. Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
+   * awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet's host machine and then exposed to the pod.
+   *
+   * Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeSpec#awsElasticBlockStore
    */
   readonly awsElasticBlockStore?: AwsElasticBlockStoreVolumeSource;
 
   /**
-   * azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod. Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type are redirected to the disk.csi.azure.com CSI driver.
+   * azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.
+   *
+   * Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type are redirected to the disk.csi.azure.com CSI driver.
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeSpec#azureDisk
    */
   readonly azureDisk?: AzureDiskVolumeSource;
 
   /**
-   * azureFile represents an Azure File Service mount on the host and bind mount to the pod. Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type are redirected to the file.csi.azure.com CSI driver.
+   * azureFile represents an Azure File Service mount on the host and bind mount to the pod.
+   *
+   * Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type are redirected to the file.csi.azure.com CSI driver.
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeSpec#azureFile
    */
@@ -21393,14 +20829,18 @@ export interface PersistentVolumeSpec {
   readonly capacity?: { [key: string]: Quantity };
 
   /**
-   * cephFS represents a Ceph FS mount on the host that shares a pod's lifetime. Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
+   * cephfs represents a Ceph FS mount on the host that shares a pod's lifetime.
+   *
+   * Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeSpec#cephfs
    */
   readonly cephfs?: CephFsPersistentVolumeSource;
 
   /**
-   * cinder represents a cinder volume attached and mounted on kubelets host machine. Deprecated: Cinder is deprecated. All operations for the in-tree cinder type are redirected to the cinder.csi.openstack.org CSI driver. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
+   * cinder represents a cinder volume attached and mounted on kubelets host machine.
+   *
+   * Deprecated: Cinder is deprecated. All operations for the in-tree cinder type are redirected to the cinder.csi.openstack.org CSI driver. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeSpec#cinder
    */
@@ -21428,28 +20868,36 @@ export interface PersistentVolumeSpec {
   readonly fc?: FcVolumeSource;
 
   /**
-   * flexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin. Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.
+   * flexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin.
+   *
+   * Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeSpec#flexVolume
    */
   readonly flexVolume?: FlexPersistentVolumeSource;
 
   /**
-   * flocker represents a Flocker volume attached to a kubelet's host machine and exposed to the pod for its usage. This depends on the Flocker control service being running. Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
+   * flocker represents a Flocker volume attached to a kubelet's host machine and exposed to the pod for its usage. This depends on the Flocker control service being running.
+   *
+   * Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeSpec#flocker
    */
   readonly flocker?: FlockerVolumeSource;
 
   /**
-   * gcePersistentDisk represents a GCE Disk resource that is attached to a kubelet's host machine and then exposed to the pod. Provisioned by an admin. Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
+   * gcePersistentDisk represents a GCE Disk resource that is attached to a kubelet's host machine and then exposed to the pod. Provisioned by an admin.
+   *
+   * Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeSpec#gcePersistentDisk
    */
   readonly gcePersistentDisk?: GcePersistentDiskVolumeSource;
 
   /**
-   * glusterfs represents a Glusterfs volume that is attached to a host and exposed to the pod. Provisioned by an admin. Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported. More info: https://examples.k8s.io/volumes/glusterfs/README.md
+   * glusterfs represents a Glusterfs volume that is attached to a host and exposed to the pod. Provisioned by an admin.
+   *
+   * Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported. More info: https://examples.k8s.io/volumes/glusterfs/README.md
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeSpec#glusterfs
    */
@@ -21505,35 +20953,45 @@ export interface PersistentVolumeSpec {
   readonly persistentVolumeReclaimPolicy?: string;
 
   /**
-   * photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine. Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.
+   * photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine.
+   *
+   * Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeSpec#photonPersistentDisk
    */
   readonly photonPersistentDisk?: PhotonPersistentDiskVolumeSource;
 
   /**
-   * portworxVolume represents a portworx volume attached and mounted on kubelets host machine. Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver.
+   * portworxVolume represents a portworx volume attached and mounted on kubelets host machine.
+   *
+   * Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver.
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeSpec#portworxVolume
    */
   readonly portworxVolume?: PortworxVolumeSource;
 
   /**
-   * quobyte represents a Quobyte mount on the host that shares a pod's lifetime. Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
+   * quobyte represents a Quobyte mount on the host that shares a pod's lifetime.
+   *
+   * Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeSpec#quobyte
    */
   readonly quobyte?: QuobyteVolumeSource;
 
   /**
-   * rbd represents a Rados Block Device mount on the host that shares a pod's lifetime. Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported. More info: https://examples.k8s.io/volumes/rbd/README.md
+   * rbd represents a Rados Block Device mount on the host that shares a pod's lifetime.
+   *
+   * Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported. More info: https://examples.k8s.io/volumes/rbd/README.md
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeSpec#rbd
    */
   readonly rbd?: RbdPersistentVolumeSource;
 
   /**
-   * scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes. Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.
+   * scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes.
+   *
+   * Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeSpec#scaleIO
    */
@@ -21547,14 +21005,16 @@ export interface PersistentVolumeSpec {
   readonly storageClassName?: string;
 
   /**
-   * storageOS represents a StorageOS volume that is attached to the kubelet's host machine and mounted into the pod. Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported. More info: https://examples.k8s.io/volumes/storageos/README.md
+   * storageos represents a StorageOS volume that is attached to the kubelet's host machine and mounted into the pod.
+   *
+   * Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported. More info: https://examples.k8s.io/volumes/storageos/README.md
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeSpec#storageos
    */
   readonly storageos?: StorageOsPersistentVolumeSource;
 
   /**
-   * Name of VolumeAttributesClass to which this persistent volume belongs. Empty value is not allowed. When this field is not set, it indicates that this volume does not belong to any VolumeAttributesClass. This field is mutable and can be changed by the CSI driver after a volume has been updated successfully to a new class. For an unbound PersistentVolume, the volumeAttributesClassName will be matched with unbound PersistentVolumeClaims during the binding process.
+   * volumeAttributesClassName is the name of VolumeAttributesClass to which this persistent volume belongs. Empty value is not allowed. When this field is not set, it indicates that this volume does not belong to any VolumeAttributesClass. This field is mutable and can be changed by the CSI driver after a volume has been updated successfully to a new class. For an unbound PersistentVolume, the volumeAttributesClassName will be matched with unbound PersistentVolumeClaims during the binding process.
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeSpec#volumeAttributesClassName
    */
@@ -21568,7 +21028,9 @@ export interface PersistentVolumeSpec {
   readonly volumeMode?: string;
 
   /**
-   * vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine. Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type are redirected to the csi.vsphere.vmware.com CSI driver.
+   * vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine.
+   *
+   * Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type are redirected to the csi.vsphere.vmware.com CSI driver.
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeSpec#vsphereVolume
    */
@@ -21725,42 +21187,42 @@ export function toJson_PersistentVolumeClaimSpec(obj: PersistentVolumeClaimSpec 
  */
 export interface PodSpec {
   /**
-   * Optional duration in seconds the pod may be active on the node relative to StartTime before the system will actively try to mark it failed and kill associated containers. Value must be a positive integer.
+   * activeDeadlineSeconds is the optional duration in seconds the pod may be active on the node relative to StartTime before the system will actively try to mark it failed and kill associated containers. Value must be a positive integer.
    *
    * @schema io.k8s.api.core.v1.PodSpec#activeDeadlineSeconds
    */
   readonly activeDeadlineSeconds?: number;
 
   /**
-   * If specified, the pod's scheduling constraints
+   * affinity specifies the pod's scheduling constraints
    *
    * @schema io.k8s.api.core.v1.PodSpec#affinity
    */
   readonly affinity?: Affinity;
 
   /**
-   * AutomountServiceAccountToken indicates whether a service account token should be automatically mounted.
+   * automountServiceAccountToken indicates whether a service account token should be automatically mounted.
    *
    * @schema io.k8s.api.core.v1.PodSpec#automountServiceAccountToken
    */
   readonly automountServiceAccountToken?: boolean;
 
   /**
-   * List of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.
+   * containers is the list of containers belonging to the pod. Containers cannot currently be added or removed. There must be at least one container in a Pod. Cannot be updated.
    *
    * @schema io.k8s.api.core.v1.PodSpec#containers
    */
   readonly containers: Container[];
 
   /**
-   * Specifies the DNS parameters of a pod. Parameters specified here will be merged to the generated DNS configuration based on DNSPolicy.
+   * dnsConfig specifies the DNS parameters of a pod. Parameters specified here will be merged to the generated DNS configuration based on DNSPolicy.
    *
    * @schema io.k8s.api.core.v1.PodSpec#dnsConfig
    */
   readonly dnsConfig?: PodDnsConfig;
 
   /**
-   * Set DNS policy for the pod. Defaults to "ClusterFirst". Valid values are 'ClusterFirstWithHostNet', 'ClusterFirst', 'Default' or 'None'. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to 'ClusterFirstWithHostNet'.
+   * dnsPolicy sets the DNS policy for the pod. Defaults to "ClusterFirst". Valid values are 'ClusterFirstWithHostNet', 'ClusterFirst', 'Default' or 'None'. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to 'ClusterFirstWithHostNet'.
    *
    * @default ClusterFirst". Valid values are 'ClusterFirstWithHostNet', 'ClusterFirst', 'Default' or 'None'. DNS parameters given in DNSConfig will be merged with the policy selected with DNSPolicy. To have DNS options set along with hostNetwork, you have to specify DNS policy explicitly to 'ClusterFirstWithHostNet'.
    * @schema io.k8s.api.core.v1.PodSpec#dnsPolicy
@@ -21768,7 +21230,7 @@ export interface PodSpec {
   readonly dnsPolicy?: string;
 
   /**
-   * EnableServiceLinks indicates whether information about services should be injected into pod's environment variables, matching the syntax of Docker links. Optional: Defaults to true.
+   * enableServiceLinks indicates whether information about services should be injected into pod's environment variables, matching the syntax of Docker links. Optional: Defaults to true.
    *
    * @default true.
    * @schema io.k8s.api.core.v1.PodSpec#enableServiceLinks
@@ -21776,7 +21238,7 @@ export interface PodSpec {
   readonly enableServiceLinks?: boolean;
 
   /**
-   * List of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod's ephemeralcontainers subresource.
+   * ephemeralContainers is the list of ephemeral containers run in this pod. Ephemeral containers may be run in an existing pod to perform user-initiated actions such as debugging. This list cannot be specified when creating a pod, and it cannot be modified by updating the pod spec. In order to add an ephemeral container to an existing pod, use the pod's ephemeralcontainers subresource.
    *
    * @schema io.k8s.api.core.v1.PodSpec#ephemeralContainers
    */
@@ -21794,14 +21256,14 @@ export interface PodSpec {
   readonly evictionResponders?: EvictionResponder[];
 
   /**
-   * HostAliases is an optional list of hosts and IPs that will be injected into the pod's hosts file if specified.
+   * hostAliases is an optional list of hosts and IPs that will be injected into the pod's hosts file if specified.
    *
    * @schema io.k8s.api.core.v1.PodSpec#hostAliases
    */
   readonly hostAliases?: HostAlias[];
 
   /**
-   * Use the host's ipc namespace. Optional: Default to false.
+   * hostIPC uses the host's ipc namespace. Optional: Default to false.
    *
    * @default false.
    * @schema io.k8s.api.core.v1.PodSpec#hostIPC
@@ -21809,15 +21271,15 @@ export interface PodSpec {
   readonly hostIpc?: boolean;
 
   /**
-   * Host networking requested for this pod. Use the host's network namespace. When using HostNetwork you should specify ports so the scheduler is aware. When `hostNetwork` is true, specified `hostPort` fields in port definitions must match `containerPort`, and unspecified `hostPort` fields in port definitions are defaulted to match `containerPort`. Default to false.
+   * hostNetwork indicates that the pod should use the host's network namespace. When using hostNetwork you should specify ports so the scheduler is aware. When `hostNetwork` is true, specified `hostPort` fields in port definitions must match `containerPort`, and unspecified `hostPort` fields in port definitions are defaulted to match `containerPort`. Default to false. When true, podNetwork may not be set: the pod has no network namespace of its own.
    *
-   * @default false.
+   * @default false. When true, podNetwork may not be set: the pod has no network namespace of its own.
    * @schema io.k8s.api.core.v1.PodSpec#hostNetwork
    */
   readonly hostNetwork?: boolean;
 
   /**
-   * Use the host's pid namespace. Optional: Default to false.
+   * hostPID uses the host's pid namespace. Optional: Default to false.
    *
    * @default false.
    * @schema io.k8s.api.core.v1.PodSpec#hostPID
@@ -21825,7 +21287,7 @@ export interface PodSpec {
   readonly hostPid?: boolean;
 
   /**
-   * Use the host's user namespace. Optional: Default to true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host.
+   * hostUsers specifies whether to use the host's user namespace. Optional: Default to true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host.
    *
    * @default true. If set to true or not present, the pod will be run in the host user namespace, useful for when the pod needs a feature only available to the host user namespace, such as loading a kernel module with CAP_SYS_MODULE. When set to false, a new userns is created for the pod. Setting false is useful for mitigating container breakout vulnerabilities even allowing users to run their containers as root without actually having root privileges on the host.
    * @schema io.k8s.api.core.v1.PodSpec#hostUsers
@@ -21833,14 +21295,14 @@ export interface PodSpec {
   readonly hostUsers?: boolean;
 
   /**
-   * Specifies the hostname of the Pod If not specified, the pod's hostname will be set to a system-defined value.
+   * hostname specifies the hostname of the Pod If not specified, the pod's hostname will be set to a system-defined value.
    *
    * @schema io.k8s.api.core.v1.PodSpec#hostname
    */
   readonly hostname?: string;
 
   /**
-   * HostnameOverride specifies an explicit override for the pod's hostname as perceived by the pod. This field only specifies the pod's hostname and does not affect its DNS records. When this field is set to a non-empty string: - It takes precedence over the values set in `hostname` and `subdomain`. - The Pod's hostname will be set to this value. - `setHostnameAsFQDN` must be nil or set to false. - `hostNetwork` must be set to false.
+   * hostnameOverride specifies an explicit override for the pod's hostname as perceived by the pod. This field only specifies the pod's hostname and does not affect its DNS records. When this field is set to a non-empty string: - It takes precedence over the values set in `hostname` and `subdomain`. - The Pod's hostname will be set to this value. - `setHostnameAsFQDN` must be nil or set to false. - `hostNetwork` must be set to false.
    *
    * This field must be a valid DNS subdomain as defined in RFC 1123 and contain at most 64 characters.
    *
@@ -21849,53 +21311,60 @@ export interface PodSpec {
   readonly hostnameOverride?: string;
 
   /**
-   * ImagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
+   * imagePullSecrets is an optional list of references to secrets in the same namespace to use for pulling any of the images used by this PodSpec. If specified, these secrets will be passed to individual puller implementations for them to use. More info: https://kubernetes.io/docs/concepts/containers/images#specifying-imagepullsecrets-on-a-pod
    *
    * @schema io.k8s.api.core.v1.PodSpec#imagePullSecrets
    */
   readonly imagePullSecrets?: LocalObjectReference[];
 
   /**
-   * List of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+   * initContainers is the list of initialization containers belonging to the pod. Init containers are executed in order prior to containers being started. If any init container fails, the pod is considered to have failed and is handled according to its restartPolicy. The name for an init container or normal container must be unique among all containers. Init containers may not have Lifecycle actions, Readiness probes, Liveness probes, or Startup probes. The resourceRequirements of an init container are taken into account during scheduling by finding the highest request/limit for each resource type, and then using the max of that value or the sum of the normal containers. Limits are applied to init containers in a similar fashion. Init containers cannot currently be added or removed. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
    *
    * @schema io.k8s.api.core.v1.PodSpec#initContainers
    */
   readonly initContainers?: Container[];
 
   /**
-   * NodeName indicates in which node this pod is scheduled. If empty, this pod is a candidate for scheduling by the scheduler defined in schedulerName. Once this field is set, the kubelet for this node becomes responsible for the lifecycle of this pod. This field should not be used to express a desire for the pod to be scheduled on a specific node. https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename
+   * nodeName indicates in which node this pod is scheduled. If empty, this pod is a candidate for scheduling by the scheduler defined in schedulerName. Once this field is set, the kubelet for this node becomes responsible for the lifecycle of this pod. This field should not be used to express a desire for the pod to be scheduled on a specific node. https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodename
    *
    * @schema io.k8s.api.core.v1.PodSpec#nodeName
    */
   readonly nodeName?: string;
 
   /**
-   * NodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node's labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
+   * nodeSelector is a selector which must be true for the pod to fit on a node. Selector which must match a node's labels for the pod to be scheduled on that node. More info: https://kubernetes.io/docs/concepts/configuration/assign-pod-node/
    *
    * @schema io.k8s.api.core.v1.PodSpec#nodeSelector
    */
   readonly nodeSelector?: { [key: string]: string };
 
   /**
-   * Specifies the OS of the containers in the pod. Some pod and container fields are restricted if this is set.
+   * os specifies the OS of the containers in the pod. Some pod and container fields are restricted if this is set.
    *
    * If the OS field is set to linux, the following fields must be unset: -securityContext.windowsOptions
    *
-   * If the OS field is set to windows, following fields must be unset: - spec.hostPID - spec.hostIPC - spec.hostUsers - spec.resources - spec.securityContext.appArmorProfile - spec.securityContext.seLinuxOptions - spec.securityContext.seccompProfile - spec.securityContext.fsGroup - spec.securityContext.fsGroupChangePolicy - spec.securityContext.sysctls - spec.shareProcessNamespace - spec.securityContext.runAsUser - spec.securityContext.runAsGroup - spec.securityContext.supplementalGroups - spec.securityContext.supplementalGroupsPolicy - spec.containers[*].securityContext.appArmorProfile - spec.containers[*].securityContext.seLinuxOptions - spec.containers[*].securityContext.seccompProfile - spec.containers[*].securityContext.capabilities - spec.containers[*].securityContext.readOnlyRootFilesystem - spec.containers[*].securityContext.privileged - spec.containers[*].securityContext.allowPrivilegeEscalation - spec.containers[*].securityContext.procMount - spec.containers[*].securityContext.runAsUser - spec.containers[*].securityContext.runAsGroup
+   * If the OS field is set to windows, following fields must be unset: - spec.hostPID - spec.hostIPC - spec.hostUsers - spec.resources - spec.securityContext.appArmorProfile - spec.securityContext.seLinuxOptions - spec.securityContext.seccompProfile - spec.securityContext.fsGroup - spec.securityContext.fsGroupChangePolicy - spec.securityContext.sysctls - spec.shareProcessNamespace - spec.securityContext.runAsUser - spec.securityContext.runAsGroup - spec.securityContext.supplementalGroups - spec.securityContext.supplementalGroupsPolicy - spec.containers[*].securityContext.appArmorProfile - spec.containers[*].securityContext.seLinuxOptions - spec.containers[*].securityContext.seccompProfile - spec.containers[*].securityContext.capabilities - spec.containers[*].securityContext.readOnlyRootFilesystem - spec.containers[*].securityContext.privileged - spec.containers[*].securityContext.allowPrivilegeEscalation - spec.containers[*].securityContext.procMount - spec.containers[*].securityContext.runAsUser - spec.containers[*].securityContext.runAsGroup - spec.containers[*].securityContext.cgroupOptions
    *
    * @schema io.k8s.api.core.v1.PodSpec#os
    */
   readonly os?: PodOs;
 
   /**
-   * Overhead represents the resource overhead associated with running a pod for a given RuntimeClass. This field will be autopopulated at admission time by the RuntimeClass admission controller. If the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests. The RuntimeClass admission controller will reject Pod create requests which have the overhead already set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md
+   * overhead represents the resource overhead associated with running a pod for a given RuntimeClass. This field will be autopopulated at admission time by the RuntimeClass admission controller. If the RuntimeClass admission controller is enabled, overhead must not be set in Pod create requests. The RuntimeClass admission controller will reject Pod create requests which have the overhead already set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero. More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md
    *
    * @schema io.k8s.api.core.v1.PodSpec#overhead
    */
   readonly overhead?: { [key: string]: Quantity };
 
   /**
-   * PreemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. Defaults to PreemptLowerPriority if unset.
+   * podNetwork selects whether a non-hostNetwork pod is attached to the pod network. "Default" attaches the pod to the pod network. "Isolated" gives the pod an isolated network namespace with only the loopback interface configured, not attached to the pod network. This field must be unset if hostNetwork is true. For non-hostNetwork pods, this behaves as if it was set to "Default" if it is not set. If a pod is "Isolated", hostPort and network-based probes and lifecycle handlers are not allowed. This field is immutable on Pods.
+   *
+   * @schema io.k8s.api.core.v1.PodSpec#podNetwork
+   */
+  readonly podNetwork?: string;
+
+  /**
+   * preemptionPolicy is the Policy for preempting pods with lower priority. One of Never, PreemptLowerPriority. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. Defaults to PreemptLowerPriority if unset.
    *
    * @default PreemptLowerPriority if unset.
    * @schema io.k8s.api.core.v1.PodSpec#preemptionPolicy
@@ -21903,50 +21372,50 @@ export interface PodSpec {
   readonly preemptionPolicy?: string;
 
   /**
-   * The priority value. Various system components use this field to find the priority of the pod. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority.
+   * priority specifies the priority value. Various system components use this field to find the priority of the pod. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority.
    *
    * @schema io.k8s.api.core.v1.PodSpec#priority
    */
   readonly priority?: number;
 
   /**
-   * If specified, indicates the pod's priority. "system-node-critical" and "system-cluster-critical" are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default.
+   * priorityClassName if specified, indicates the pod's priority. "system-node-critical" and "system-cluster-critical" are two special keywords which indicate the highest priorities with the former being the highest priority. Any other name must be defined by creating a PriorityClass object with that name. If not specified, the pod priority will be default or zero if there is no default.
    *
    * @schema io.k8s.api.core.v1.PodSpec#priorityClassName
    */
   readonly priorityClassName?: string;
 
   /**
-   * If specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to "True" More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
+   * readinessGates if specified, all readiness gates will be evaluated for pod readiness. A pod is ready when all its containers are ready AND all conditions specified in the readiness gates have status equal to "True" More info: https://git.k8s.io/enhancements/keps/sig-network/580-pod-readiness-gates
    *
    * @schema io.k8s.api.core.v1.PodSpec#readinessGates
    */
   readonly readinessGates?: PodReadinessGate[];
 
   /**
-   * ResourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name.
-   *
-   * This is a stable field but requires that the DynamicResourceAllocation feature gate is enabled.
-   *
-   * This field is immutable.
+   * resourceClaims defines which ResourceClaims must be allocated and reserved before the Pod is allowed to start. The resources will be made available to those containers which consume them by name. This field is immutable.
    *
    * @schema io.k8s.api.core.v1.PodSpec#resourceClaims
    */
   readonly resourceClaims?: PodResourceClaim[];
 
   /**
-   * Resources is the total amount of CPU and Memory resources required by all containers in the pod. It supports specifying Requests and Limits for "cpu", "memory" and "hugepages-" resource names only. ResourceClaims are not supported.
+   * resources is the total amount of CPU and Memory resources required by all containers in the pod. It supports specifying Requests and Limits for "cpu", "memory" and "hugepages-" resource names only. ResourceClaims are not supported.
    *
    * This field enables fine-grained control over resource allocation for the entire pod, allowing resource sharing among containers in a pod.
    *
-   * This is an alpha field and requires enabling the PodLevelResources feature gate.
+   * If a limit is not specified at the pod level, the pod is limited by the aggregate of its container limits: - For cpu and memory, the aggregate is used only if every init and regular container
+   * specifies a limit; otherwise the pod is not limited for that resource.
+   * - For hugepages, the container limits are summed and unspecified values are treated as 0.
+   *
+   * More details: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
    *
    * @schema io.k8s.api.core.v1.PodSpec#resources
    */
   readonly resources?: ResourceRequirements;
 
   /**
-   * Restart policy for all containers within the pod. One of Always, OnFailure, Never. In some contexts, only a subset of those values may be permitted. Default to Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy
+   * restartPolicy is the restart policy for all containers within the pod. One of Always, OnFailure, Never. In some contexts, only a subset of those values may be permitted. Default to Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy
    *
    * @default Always. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy
    * @schema io.k8s.api.core.v1.PodSpec#restartPolicy
@@ -21954,21 +21423,21 @@ export interface PodSpec {
   readonly restartPolicy?: string;
 
   /**
-   * RuntimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run. If unset or empty, the "legacy" RuntimeClass will be used, which is an implicit class with an empty definition that uses the default runtime handler. More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class
+   * runtimeClassName refers to a RuntimeClass object in the node.k8s.io group, which should be used to run this pod.  If no RuntimeClass resource matches the named class, the pod will not be run. If unset or empty, the "legacy" RuntimeClass will be used, which is an implicit class with an empty definition that uses the default runtime handler. More info: https://git.k8s.io/enhancements/keps/sig-node/585-runtime-class
    *
    * @schema io.k8s.api.core.v1.PodSpec#runtimeClassName
    */
   readonly runtimeClassName?: string;
 
   /**
-   * If specified, the pod will be dispatched by specified scheduler. If not specified, the pod will be dispatched by default scheduler.
+   * schedulerName specifies the scheduler to dispatch the pod. If not specified, the pod will be dispatched by default scheduler.
    *
    * @schema io.k8s.api.core.v1.PodSpec#schedulerName
    */
   readonly schedulerName?: string;
 
   /**
-   * SchedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.
+   * schedulingGates is an opaque list of values that if specified will block scheduling the pod. If schedulingGates is not empty, the pod will stay in the SchedulingGated state and the scheduler will not attempt to schedule the pod.
    *
    * SchedulingGates can only be set at pod creation time, and be removed only afterwards.
    *
@@ -21977,14 +21446,14 @@ export interface PodSpec {
   readonly schedulingGates?: PodSchedulingGate[];
 
   /**
-   * SchedulingGroup provides a reference to the immediate scheduling runtime grouping object that this Pod belongs to. This field is used by the scheduler to identify the group and apply the correct group scheduling policies. The association with a group also impacts other lifecycle aspects of a Pod that are relevant in a wider context of scheduling like preemption, resource attachment, etc. If not specified, the Pod is treated as a single unit in all of these aspects. The group object referenced by this field may not exist at the time the Pod is created. This field is immutable, but a group object with the same name may be recreated with different policies. Doing this during pod scheduling may result in the placement not conforming to the expected policies.
+   * schedulingGroup provides a reference to the immediate scheduling runtime grouping object that this Pod belongs to. This field is used by the scheduler to identify the group and apply the correct group scheduling policies. The association with a group also impacts other lifecycle aspects of a Pod that are relevant in a wider context of scheduling like preemption, resource attachment, etc. If not specified, the Pod is treated as a single unit in all of these aspects. The group object referenced by this field may not exist at the time the Pod is created. This field is immutable. The scheduler cannot distinguish PodGroup runtime instances that reuse the same namespace and name. Controllers should use a new PodGroup name for each runtime instance. Reusing a name for a PodGroup with different policies may result in Pod placement not conforming to the expected policies.
    *
    * @schema io.k8s.api.core.v1.PodSpec#schedulingGroup
    */
   readonly schedulingGroup?: PodSchedulingGroup;
 
   /**
-   * SecurityContext holds pod-level security attributes and common container settings. Optional: Defaults to empty.  See type description for default values of each field.
+   * securityContext holds pod-level security attributes and common container settings. Optional: Defaults to empty.  See type description for default values of each field.
    *
    * @default empty.  See type description for default values of each field.
    * @schema io.k8s.api.core.v1.PodSpec#securityContext
@@ -21992,21 +21461,23 @@ export interface PodSpec {
   readonly securityContext?: PodSecurityContext;
 
   /**
-   * DeprecatedServiceAccount is a deprecated alias for ServiceAccountName. Deprecated: Use serviceAccountName instead.
+   * serviceAccount is a deprecated alias for ServiceAccountName.
+   *
+   * Deprecated: Use serviceAccountName instead.
    *
    * @schema io.k8s.api.core.v1.PodSpec#serviceAccount
    */
   readonly serviceAccount?: string;
 
   /**
-   * ServiceAccountName is the name of the ServiceAccount to use to run this pod. More info: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+   * serviceAccountName is the name of the ServiceAccount to use to run this pod. More info: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
    *
    * @schema io.k8s.api.core.v1.PodSpec#serviceAccountName
    */
   readonly serviceAccountName?: string;
 
   /**
-   * If true the pod's hostname will be configured as the pod's FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
+   * setHostnameAsFQDN if true the pod's hostname will be configured as the pod's FQDN, rather than the leaf name (the default). In Linux containers, this means setting the FQDN in the hostname field of the kernel (the nodename field of struct utsname). In Windows containers, this means setting the registry value of hostname for the registry key HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters to FQDN. If a pod does not have FQDN, this has no effect. Default to false.
    *
    * @default false.
    * @schema io.k8s.api.core.v1.PodSpec#setHostnameAsFQDN
@@ -22014,7 +21485,7 @@ export interface PodSpec {
   readonly setHostnameAsFqdn?: boolean;
 
   /**
-   * Share a single process namespace between all of the containers in a pod. When this is set containers will be able to view and signal processes from other containers in the same pod, and the first process in each container will not be assigned PID 1. HostPID and ShareProcessNamespace cannot both be set. Optional: Default to false.
+   * shareProcessNamespace indicates whether to share a single process namespace between all of the containers in a pod. When this is set containers will be able to view and signal processes from other containers in the same pod, and the first process in each container will not be assigned PID 1. HostPID and ShareProcessNamespace cannot both be set. Optional: Default to false.
    *
    * @default false.
    * @schema io.k8s.api.core.v1.PodSpec#shareProcessNamespace
@@ -22022,14 +21493,14 @@ export interface PodSpec {
   readonly shareProcessNamespace?: boolean;
 
   /**
-   * If specified, the fully qualified Pod hostname will be "<hostname>.<subdomain>.<pod namespace>.svc.<cluster domain>". If not specified, the pod will not have a domainname at all.
+   * subdomain specifies the subdomain of the Pod. If specified, the fully qualified Pod hostname will be "<hostname>.<subdomain>.<pod namespace>.svc.<cluster domain>". If not specified, the pod will not have a domainname at all.
    *
    * @schema io.k8s.api.core.v1.PodSpec#subdomain
    */
   readonly subdomain?: string;
 
   /**
-   * Optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). If this value is nil, the default grace period will be used instead. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. Defaults to 30 seconds.
+   * terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully. May be decreased in delete request. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). If this value is nil, the default grace period will be used instead. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. Defaults to 30 seconds.
    *
    * @default 30 seconds.
    * @schema io.k8s.api.core.v1.PodSpec#terminationGracePeriodSeconds
@@ -22037,21 +21508,21 @@ export interface PodSpec {
   readonly terminationGracePeriodSeconds?: number;
 
   /**
-   * If specified, the pod's tolerations.
+   * tolerations specifies the pod's tolerations.
    *
    * @schema io.k8s.api.core.v1.PodSpec#tolerations
    */
   readonly tolerations?: Toleration[];
 
   /**
-   * TopologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.
+   * topologySpreadConstraints describes how a group of pods ought to spread across topology domains. Scheduler will schedule pods in a way which abides by the constraints. All topologySpreadConstraints are ANDed.
    *
    * @schema io.k8s.api.core.v1.PodSpec#topologySpreadConstraints
    */
   readonly topologySpreadConstraints?: TopologySpreadConstraint[];
 
   /**
-   * List of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes
+   * volumes is the list of volumes that can be mounted by containers belonging to the pod. More info: https://kubernetes.io/docs/concepts/storage/volumes
    *
    * @schema io.k8s.api.core.v1.PodSpec#volumes
    */
@@ -22087,6 +21558,7 @@ export function toJson_PodSpec(obj: PodSpec | undefined): Record<string, any> | 
     'nodeSelector': ((obj.nodeSelector) === undefined) ? undefined : (Object.entries(obj.nodeSelector).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {})),
     'os': toJson_PodOs(obj.os),
     'overhead': ((obj.overhead) === undefined) ? undefined : (Object.entries(obj.overhead).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1]?.value }), {})),
+    'podNetwork': obj.podNetwork,
     'preemptionPolicy': obj.preemptionPolicy,
     'priority': obj.priority,
     'priorityClassName': obj.priorityClassName,
@@ -22121,14 +21593,14 @@ export function toJson_PodSpec(obj: PodSpec | undefined): Record<string, any> | 
  */
 export interface PodTemplateSpec {
   /**
-   * Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.core.v1.PodTemplateSpec#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Specification of the desired behavior of the pod. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+   * spec is the specification of the desired behavior of the pod. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
    *
    * @schema io.k8s.api.core.v1.PodTemplateSpec#spec
    */
@@ -22157,7 +21629,7 @@ export function toJson_PodTemplateSpec(obj: PodTemplateSpec | undefined): Record
  */
 export interface ReplicationControllerSpec {
   /**
-   * Minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
+   * minReadySeconds is the minimum number of seconds for which a newly created pod should be ready without any of its container crashing, for it to be considered available. Defaults to 0 (pod will be considered available as soon as it is ready)
    *
    * @default 0 (pod will be considered available as soon as it is ready)
    * @schema io.k8s.api.core.v1.ReplicationControllerSpec#minReadySeconds
@@ -22165,7 +21637,7 @@ export interface ReplicationControllerSpec {
   readonly minReadySeconds?: number;
 
   /**
-   * Replicas is the number of desired replicas. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#what-is-a-replicationcontroller
+   * replicas is the number of desired replicas. This is a pointer to distinguish between explicit zero and unspecified. Defaults to 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#what-is-a-replicationcontroller
    *
    * @default 1. More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#what-is-a-replicationcontroller
    * @schema io.k8s.api.core.v1.ReplicationControllerSpec#replicas
@@ -22173,14 +21645,14 @@ export interface ReplicationControllerSpec {
   readonly replicas?: number;
 
   /**
-   * Selector is a label query over pods that should match the Replicas count. If Selector is empty, it is defaulted to the labels present on the Pod template. Label keys and values that must match in order to be controlled by this replication controller, if empty defaulted to labels on Pod template. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
+   * selector is a label query over pods that should match the Replicas count. If Selector is empty, it is defaulted to the labels present on the Pod template. Label keys and values that must match in order to be controlled by this replication controller, if empty defaulted to labels on Pod template. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors
    *
    * @schema io.k8s.api.core.v1.ReplicationControllerSpec#selector
    */
   readonly selector?: { [key: string]: string };
 
   /**
-   * Template is the object that describes the pod that will be created if insufficient replicas are detected. This takes precedence over a TemplateRef. The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
+   * template is the object that describes the pod that will be created if insufficient replicas are detected. This takes precedence over a TemplateRef. The only allowed template.spec.restartPolicy value is "Always". More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#pod-template
    *
    * @schema io.k8s.api.core.v1.ReplicationControllerSpec#template
    */
@@ -22225,7 +21697,7 @@ export interface ResourceQuotaSpec {
   readonly scopeSelector?: ScopeSelector;
 
   /**
-   * A collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
+   * scopes is a collection of filters that must match each object tracked by a quota. If not specified, the quota matches all objects.
    *
    * @schema io.k8s.api.core.v1.ResourceQuotaSpec#scopes
    */
@@ -22270,7 +21742,7 @@ export interface ServiceSpec {
   readonly clusterIp?: string;
 
   /**
-   * ClusterIPs is a list of IP addresses assigned to this service, and are usually assigned randomly.  If an address is specified manually, is in-range (as per system configuration), and is not in use, it will be allocated to the service; otherwise creation of the service will fail. This field may not be changed through updates unless the type field is also being changed to ExternalName (which requires this field to be empty) or the type field is being changed from ExternalName (in which case this field may optionally be specified, as describe above).  Valid values are "None", empty string (""), or a valid IP address.  Setting this to "None" makes a "headless service" (no virtual IP), which is useful when direct endpoint connections are preferred and proxying is not required.  Only applies to types ClusterIP, NodePort, and LoadBalancer. If this field is specified when creating a Service of type ExternalName, creation will fail. This field will be wiped when updating a Service to type ExternalName.  If this field is not specified, it will be initialized from the clusterIP field.  If this field is specified, clients must ensure that clusterIPs[0] and clusterIP have the same value.
+   * clusterIPs is a list of IP addresses assigned to this service, and are usually assigned randomly.  If an address is specified manually, is in-range (as per system configuration), and is not in use, it will be allocated to the service; otherwise creation of the service will fail. This field may not be changed through updates unless the type field is also being changed to ExternalName (which requires this field to be empty) or the type field is being changed from ExternalName (in which case this field may optionally be specified, as describe above).  Valid values are "None", empty string (""), or a valid IP address.  Setting this to "None" makes a "headless service" (no virtual IP), which is useful when direct endpoint connections are preferred and proxying is not required.  Only applies to types ClusterIP, NodePort, and LoadBalancer. If this field is specified when creating a Service of type ExternalName, creation will fail. This field will be wiped when updating a Service to type ExternalName.  If this field is not specified, it will be initialized from the clusterIP field.  If this field is specified, clients must ensure that clusterIPs[0] and clusterIP have the same value.
    *
    * This field may hold a maximum of two entries (dual-stack IPs, in either order). These IPs must correspond to the values of the ipFamilies field. Both clusterIPs and ipFamilies are governed by the ipFamilyPolicy field. More info: https://kubernetes.io/docs/concepts/services-networking/service/#virtual-ips-and-service-proxies
    *
@@ -22307,14 +21779,14 @@ export interface ServiceSpec {
   readonly healthCheckNodePort?: number;
 
   /**
-   * InternalTrafficPolicy describes how nodes distribute service traffic they receive on the ClusterIP. If set to "Local", the proxy will assume that pods only want to talk to endpoints of the service on the same node as the pod, dropping the traffic if there are no local endpoints. The default value, "Cluster", uses the standard behavior of routing to all endpoints evenly (possibly modified by topology and other features).
+   * internalTrafficPolicy describes how nodes distribute service traffic they receive on the ClusterIP. If set to "Local", the proxy will assume that pods only want to talk to endpoints of the service on the same node as the pod, dropping the traffic if there are no local endpoints. The default value, "Cluster", uses the standard behavior of routing to all endpoints evenly (possibly modified by topology and other features).
    *
    * @schema io.k8s.api.core.v1.ServiceSpec#internalTrafficPolicy
    */
   readonly internalTrafficPolicy?: string;
 
   /**
-   * IPFamilies is a list of IP families (e.g. IPv4, IPv6) assigned to this service. This field is usually assigned automatically based on cluster configuration and the ipFamilyPolicy field. If this field is specified manually, the requested family is available in the cluster, and ipFamilyPolicy allows it, it will be used; otherwise creation of the service will fail. This field is conditionally mutable: it allows for adding or removing a secondary IP family, but it does not allow changing the primary IP family of the Service. Valid values are "IPv4" and "IPv6".  This field only applies to Services of types ClusterIP, NodePort, and LoadBalancer, and does apply to "headless" services. This field will be wiped when updating a Service to type ExternalName.
+   * ipFamilies is a list of IP families (e.g. IPv4, IPv6) assigned to this service. This field is usually assigned automatically based on cluster configuration and the ipFamilyPolicy field. If this field is specified manually, the requested family is available in the cluster, and ipFamilyPolicy allows it, it will be used; otherwise creation of the service will fail. This field is conditionally mutable: it allows for adding or removing a secondary IP family, but it does not allow changing the primary IP family of the Service. Valid values are "IPv4" and "IPv6".  This field only applies to Services of types ClusterIP, NodePort, and LoadBalancer, and does apply to "headless" services. This field will be wiped when updating a Service to type ExternalName.
    *
    * This field may hold a maximum of two entries (dual-stack families, in either order).  These families must correspond to the values of the clusterIPs field, if specified. Both clusterIPs and ipFamilies are governed by the ipFamilyPolicy field.
    *
@@ -22323,7 +21795,7 @@ export interface ServiceSpec {
   readonly ipFamilies?: string[];
 
   /**
-   * IPFamilyPolicy represents the dual-stack-ness requested or required by this Service. If there is no value provided, then this field will be set to SingleStack. Services can be "SingleStack" (a single IP family), "PreferDualStack" (two IP families on dual-stack configured clusters or a single IP family on single-stack clusters), or "RequireDualStack" (two IP families on dual-stack configured clusters, otherwise fail). The ipFamilies and clusterIPs fields depend on the value of this field. This field will be wiped when updating a service to type ExternalName.
+   * ipFamilyPolicy represents the dual-stack-ness requested or required by this Service. If there is no value provided, then this field will be set to SingleStack. Services can be "SingleStack" (a single IP family), "PreferDualStack" (two IP families on dual-stack configured clusters or a single IP family on single-stack clusters), or "RequireDualStack" (two IP families on dual-stack configured clusters, otherwise fail). The ipFamilies and clusterIPs fields depend on the value of this field. This field will be wiped when updating a service to type ExternalName.
    *
    * @schema io.k8s.api.core.v1.ServiceSpec#ipFamilyPolicy
    */
@@ -22337,21 +21809,23 @@ export interface ServiceSpec {
   readonly loadBalancerClass?: string;
 
   /**
-   * Only applies to Service Type: LoadBalancer. This feature depends on whether the underlying cloud-provider supports specifying the loadBalancerIP when a load balancer is created. This field will be ignored if the cloud-provider does not support the feature. Deprecated: This field was under-specified and its meaning varies across implementations. Using it is non-portable and it may not support dual-stack. Users are encouraged to use implementation-specific annotations when available.
+   * loadBalancerIP only applies to Service Type: LoadBalancer. This feature depends on whether the underlying cloud-provider supports specifying the loadBalancerIP when a load balancer is created. This field will be ignored if the cloud-provider does not support the feature.
+   *
+   * Deprecated: This field was under-specified and its meaning varies across implementations. Using it is non-portable and it may not support dual-stack. Users are encouraged to use implementation-specific annotations when available.
    *
    * @schema io.k8s.api.core.v1.ServiceSpec#loadBalancerIP
    */
   readonly loadBalancerIp?: string;
 
   /**
-   * If specified and supported by the platform, this will restrict traffic through the cloud-provider load-balancer will be restricted to the specified client IPs. This field will be ignored if the cloud-provider does not support the feature." More info: https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/
+   * loadBalancerSourceRanges If specified and supported by the platform, this will restrict traffic through the cloud-provider load-balancer will be restricted to the specified client IPs. This field will be ignored if the cloud-provider does not support the feature." More info: https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/
    *
    * @schema io.k8s.api.core.v1.ServiceSpec#loadBalancerSourceRanges
    */
   readonly loadBalancerSourceRanges?: string[];
 
   /**
-   * The list of ports that are exposed by this service. More info: https://kubernetes.io/docs/concepts/services-networking/service/#virtual-ips-and-service-proxies
+   * ports is the list of ports that are exposed by this service. More info: https://kubernetes.io/docs/concepts/services-networking/service/#virtual-ips-and-service-proxies
    *
    * @schema io.k8s.api.core.v1.ServiceSpec#ports
    */
@@ -22365,14 +21839,14 @@ export interface ServiceSpec {
   readonly publishNotReadyAddresses?: boolean;
 
   /**
-   * Route service traffic to pods with label keys and values matching this selector. If empty or not present, the service is assumed to have an external process managing its endpoints, which Kubernetes will not modify. Only applies to types ClusterIP, NodePort, and LoadBalancer. Ignored if type is ExternalName. More info: https://kubernetes.io/docs/concepts/services-networking/service/
+   * selector routes service traffic to pods with label keys and values matching this selector. If empty or not present, the service is assumed to have an external process managing its endpoints, which Kubernetes will not modify. Only applies to types ClusterIP, NodePort, and LoadBalancer. Ignored if type is ExternalName. More info: https://kubernetes.io/docs/concepts/services-networking/service/
    *
    * @schema io.k8s.api.core.v1.ServiceSpec#selector
    */
   readonly selector?: { [key: string]: string };
 
   /**
-   * Supports "ClientIP" and "None". Used to maintain session affinity. Enable client IP based session affinity. Must be ClientIP or None. Defaults to None. More info: https://kubernetes.io/docs/concepts/services-networking/service/#virtual-ips-and-service-proxies
+   * sessionAffinity supports "ClientIP" and "None". Used to maintain session affinity. Enable client IP based session affinity. Must be ClientIP or None. Defaults to None. More info: https://kubernetes.io/docs/concepts/services-networking/service/#virtual-ips-and-service-proxies
    *
    * @default None. More info: https://kubernetes.io/docs/concepts/services-networking/service/#virtual-ips-and-service-proxies
    * @schema io.k8s.api.core.v1.ServiceSpec#sessionAffinity
@@ -22387,7 +21861,7 @@ export interface ServiceSpec {
   readonly sessionAffinityConfig?: SessionAffinityConfig;
 
   /**
-   * TrafficDistribution offers a way to express preferences for how traffic is distributed to Service endpoints. Implementations can use this field as a hint, but are not required to guarantee strict adherence. If the field is not set, the implementation will apply its default routing strategy. If set to "PreferClose", implementations should prioritize endpoints that are in the same zone.
+   * trafficDistribution offers a way to express preferences for how traffic is distributed to Service endpoints. Implementations can use this field as a hint, but are not required to guarantee strict adherence. If the field is not set, the implementation will apply its default routing strategy. If set to "PreferClose", implementations should prioritize endpoints that are in the same zone.
    *
    * @schema io.k8s.api.core.v1.ServiceSpec#trafficDistribution
    */
@@ -22442,7 +21916,7 @@ export function toJson_ServiceSpec(obj: ServiceSpec | undefined): Record<string,
  */
 export interface LocalObjectReference {
   /**
-   * Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+   * name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
    *
    * @schema io.k8s.api.core.v1.LocalObjectReference#name
    */
@@ -22548,7 +22022,7 @@ export function toJson_Endpoint(obj: Endpoint | undefined): Record<string, any> 
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * EndpointPort is a tuple that describes a single port. Deprecated: This API is deprecated in v1.33+.
+ * EndpointPort is a tuple that describes a single port.
  *
  * @schema io.k8s.api.core.v1.EndpointPort
  */
@@ -22616,28 +22090,28 @@ export function toJson_EndpointPort(obj: EndpointPort | undefined): Record<strin
  */
 export interface FlowSchemaSpec {
   /**
-   * `distinguisherMethod` defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
+   * distinguisherMethod defines how to compute the flow distinguisher for requests that match this schema. `nil` specifies that the distinguisher is disabled and thus will always be the empty string.
    *
    * @schema io.k8s.api.flowcontrol.v1.FlowSchemaSpec#distinguisherMethod
    */
   readonly distinguisherMethod?: FlowDistinguisherMethod;
 
   /**
-   * `matchingPrecedence` is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
+   * matchingPrecedence is used to choose among the FlowSchemas that match a given request. The chosen FlowSchema is among those with the numerically lowest (which we take to be logically highest) MatchingPrecedence.  Each MatchingPrecedence value must be ranged in [1,10000]. Note that if the precedence is not specified, it will be set to 1000 as default.
    *
    * @schema io.k8s.api.flowcontrol.v1.FlowSchemaSpec#matchingPrecedence
    */
   readonly matchingPrecedence?: number;
 
   /**
-   * `priorityLevelConfiguration` should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
+   * priorityLevelConfiguration should reference a PriorityLevelConfiguration in the cluster. If the reference cannot be resolved, the FlowSchema will be ignored and marked as invalid in its status. Required.
    *
    * @schema io.k8s.api.flowcontrol.v1.FlowSchemaSpec#priorityLevelConfiguration
    */
   readonly priorityLevelConfiguration: PriorityLevelConfigurationReference;
 
   /**
-   * `rules` describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
+   * rules describes which requests will match this flow schema. This FlowSchema matches a request if and only if at least one member of rules matches the request. if it is an empty slice, there will be no requests matching the FlowSchema.
    *
    * @schema io.k8s.api.flowcontrol.v1.FlowSchemaSpec#rules
    */
@@ -22668,21 +22142,21 @@ export function toJson_FlowSchemaSpec(obj: FlowSchemaSpec | undefined): Record<s
  */
 export interface PriorityLevelConfigurationSpec {
   /**
-   * `exempt` specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
+   * exempt specifies how requests are handled for an exempt priority level. This field MUST be empty if `type` is `"Limited"`. This field MAY be non-empty if `type` is `"Exempt"`. If empty and `type` is `"Exempt"` then the default values for `ExemptPriorityLevelConfiguration` apply.
    *
    * @schema io.k8s.api.flowcontrol.v1.PriorityLevelConfigurationSpec#exempt
    */
   readonly exempt?: ExemptPriorityLevelConfiguration;
 
   /**
-   * `limited` specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if `type` is `"Limited"`.
+   * limited specifies how requests are handled for a Limited priority level. This field must be non-empty if and only if type is `"Limited"`.
    *
    * @schema io.k8s.api.flowcontrol.v1.PriorityLevelConfigurationSpec#limited
    */
   readonly limited?: LimitedPriorityLevelConfiguration;
 
   /**
-   * `type` indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
+   * type indicates whether this priority level is subject to limitation on request execution.  A value of `"Exempt"` means that requests of this priority level are not subject to a limit (and thus are never queued) and do not detract from the capacity made available to other priority levels.  A value of `"Limited"` means that (a) requests of this priority level _are_ subject to limits and (b) some of the server's limited capacity is made available exclusively to this priority level. Required.
    *
    * @schema io.k8s.api.flowcontrol.v1.PriorityLevelConfigurationSpec#type
    */
@@ -22877,7 +22351,7 @@ export interface IngressClassSpec {
    *
    * @schema io.k8s.api.networking.v1.IngressClassSpec#controller
    */
-  readonly controller?: string;
+  readonly controller: string;
 
   /**
    * parameters is a link to a custom resource containing additional configuration for the controller. This is optional if the controller does not require extra parameters.
@@ -23383,7 +22857,7 @@ export function toJson_Subject(obj: Subject | undefined): Record<string, any> | 
  */
 export interface DeviceClassSpec {
   /**
-   * Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+   * config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
    *
    * They are passed to the driver, but are not considered while allocating the claim.
    *
@@ -23392,14 +22866,23 @@ export interface DeviceClassSpec {
   readonly config?: DeviceClassConfiguration[];
 
   /**
-   * ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+   * extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
    *
    * @schema io.k8s.api.resource.v1.DeviceClassSpec#extendedResourceName
    */
   readonly extendedResourceName?: string;
 
   /**
-   * Each selector must be satisfied by a device which is claimed via this class.
+   * extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+   *
+   * This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+   *
+   * @schema io.k8s.api.resource.v1.DeviceClassSpec#extendedResourceRequest
+   */
+  readonly extendedResourceRequest?: ExtendedResourceRequest;
+
+  /**
+   * selectors is the list of device selectors. Each selector must be satisfied by a device which is claimed via this class.
    *
    * @schema io.k8s.api.resource.v1.DeviceClassSpec#selectors
    */
@@ -23415,6 +22898,7 @@ export function toJson_DeviceClassSpec(obj: DeviceClassSpec | undefined): Record
   const result = {
     'config': obj.config?.map(y => toJson_DeviceClassConfiguration(y)),
     'extendedResourceName': obj.extendedResourceName,
+    'extendedResourceRequest': toJson_ExtendedResourceRequest(obj.extendedResourceRequest),
     'selectors': obj.selectors?.map(y => toJson_DeviceSelector(y)),
   };
   // filter undefined values
@@ -23429,14 +22913,14 @@ export function toJson_DeviceClassSpec(obj: DeviceClassSpec | undefined): Record
  */
 export interface DeviceTaintRuleSpec {
   /**
-   * DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+   * deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
    *
    * @schema io.k8s.api.resource.v1.DeviceTaintRuleSpec#deviceSelector
    */
   readonly deviceSelector?: DeviceTaintSelector;
 
   /**
-   * The taint that gets applied to matching devices.
+   * taint is the taint that gets applied to matching devices.
    *
    * @schema io.k8s.api.resource.v1.DeviceTaintRuleSpec#taint
    */
@@ -23465,7 +22949,7 @@ export function toJson_DeviceTaintRuleSpec(obj: DeviceTaintRuleSpec | undefined)
  */
 export interface ResourceClaimSpec {
   /**
-   * Devices defines how to request devices.
+   * devices defines how to request devices.
    *
    * @schema io.k8s.api.resource.v1.ResourceClaimSpec#devices
    */
@@ -23493,14 +22977,14 @@ export function toJson_ResourceClaimSpec(obj: ResourceClaimSpec | undefined): Re
  */
 export interface ResourceClaimTemplateSpec {
   /**
-   * ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
+   * metadata may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
    *
    * @schema io.k8s.api.resource.v1.ResourceClaimTemplateSpec#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
+   * spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
    *
    * @schema io.k8s.api.resource.v1.ResourceClaimTemplateSpec#spec
    */
@@ -23529,7 +23013,7 @@ export function toJson_ResourceClaimTemplateSpec(obj: ResourceClaimTemplateSpec 
  */
 export interface ResourceSliceSpec {
   /**
-   * AllNodes indicates that all nodes have access to the resources in the pool.
+   * allNodes indicates that all nodes have access to the resources in the pool.
    *
    * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
    *
@@ -23538,7 +23022,7 @@ export interface ResourceSliceSpec {
   readonly allNodes?: boolean;
 
   /**
-   * Devices lists some or all of the devices in this pool.
+   * devices lists some or all of the devices in this pool.
    *
    * Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
    *
@@ -23549,7 +23033,7 @@ export interface ResourceSliceSpec {
   readonly devices?: Device[];
 
   /**
-   * Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+   * driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
    *
    * Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
    *
@@ -23558,7 +23042,7 @@ export interface ResourceSliceSpec {
   readonly driver: string;
 
   /**
-   * NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+   * nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
    *
    * This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
    *
@@ -23569,7 +23053,7 @@ export interface ResourceSliceSpec {
   readonly nodeName?: string;
 
   /**
-   * NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+   * nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
    *
    * Must use exactly one term.
    *
@@ -23580,7 +23064,7 @@ export interface ResourceSliceSpec {
   readonly nodeSelector?: NodeSelector;
 
   /**
-   * PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
+   * partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
    *
    * When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
    *
@@ -23589,7 +23073,7 @@ export interface ResourceSliceSpec {
   readonly partitionTypeAttribute?: string;
 
   /**
-   * PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+   * perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
    *
    * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
    *
@@ -23598,14 +23082,14 @@ export interface ResourceSliceSpec {
   readonly perDeviceNodeSelection?: boolean;
 
   /**
-   * Pool describes the pool that this ResourceSlice belongs to.
+   * pool describes the pool that this ResourceSlice belongs to.
    *
    * @schema io.k8s.api.resource.v1.ResourceSliceSpec#pool
    */
   readonly pool: ResourcePool;
 
   /**
-   * SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+   * sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
    *
    * The names of the counter sets must be unique in the ResourcePool.
    *
@@ -23618,7 +23102,7 @@ export interface ResourceSliceSpec {
   readonly sharedCounters?: CounterSet[];
 
   /**
-   * SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+   * skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
    *
    * - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This
    * value cannot be specified unless "NodeUnprepareResources" is also listed
@@ -23662,14 +23146,14 @@ export function toJson_ResourceSliceSpec(obj: ResourceSliceSpec | undefined): Re
  */
 export interface DeviceTaintRuleSpecV1Alpha3 {
   /**
-   * DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+   * deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
    *
    * @schema io.k8s.api.resource.v1alpha3.DeviceTaintRuleSpec#deviceSelector
    */
   readonly deviceSelector?: DeviceTaintSelectorV1Alpha3;
 
   /**
-   * The taint that gets applied to matching devices.
+   * taint is the taint that gets applied to matching devices.
    *
    * @schema io.k8s.api.resource.v1alpha3.DeviceTaintRuleSpec#taint
    */
@@ -23698,7 +23182,7 @@ export function toJson_DeviceTaintRuleSpecV1Alpha3(obj: DeviceTaintRuleSpecV1Alp
  */
 export interface ResourcePoolStatusRequestSpecV1Alpha3 {
   /**
-   * DefaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
+   * defaultPartitionTypeAttribute optionally names a device attribute (by its fully qualified name, e.g. "gpu.example.com/profile") to use as the default grouping attribute for partitionable devices whose slice has not declared one themselves.
    *
    * A slice's own PartitionTypeAttribute always takes precedence. This default applies only to devices whose slice does not declare one, so that a request can still get an accurate partitionSummary from a driver that has not been updated to declare it. When neither the slice nor this default names an attribute, a partitionable pool reports no partitionSummary.
    *
@@ -23709,14 +23193,14 @@ export interface ResourcePoolStatusRequestSpecV1Alpha3 {
   readonly defaultPartitionTypeAttribute?: string;
 
   /**
-   * Driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
+   * driver specifies the DRA driver name to filter pools. Only pools from ResourceSlices with this driver will be included. Must be a DNS subdomain (e.g., "gpu.example.com").
    *
    * @schema io.k8s.api.resource.v1alpha3.ResourcePoolStatusRequestSpec#driver
    */
   readonly driver: string;
 
   /**
-   * Limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
+   * limit optionally specifies the maximum number of pools to return in the status. If more pools match the filter criteria, the response will be truncated (i.e., len(status.pools) < status.poolCount).
    *
    * Default: 100 Minimum: 1 Maximum: 1000
    *
@@ -23725,7 +23209,7 @@ export interface ResourcePoolStatusRequestSpecV1Alpha3 {
   readonly limit?: number;
 
   /**
-   * PoolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
+   * poolName optionally filters to a specific pool name. If not specified, all pools from the specified driver are included. When specified, must be a non-empty valid resource pool name (DNS subdomains separated by "/").
    *
    * @schema io.k8s.api.resource.v1alpha3.ResourcePoolStatusRequestSpec#poolName
    */
@@ -23752,254 +23236,11 @@ export function toJson_ResourcePoolStatusRequestSpecV1Alpha3(obj: ResourcePoolSt
 /**
  * DeviceClassSpec is used in a [DeviceClass] to define what can be allocated and how to configure it.
  *
- * @schema io.k8s.api.resource.v1beta1.DeviceClassSpec
- */
-export interface DeviceClassSpecV1Beta1 {
-  /**
-   * Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
-   *
-   * They are passed to the driver, but are not considered while allocating the claim.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceClassSpec#config
-   */
-  readonly config?: DeviceClassConfigurationV1Beta1[];
-
-  /**
-   * ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceClassSpec#extendedResourceName
-   */
-  readonly extendedResourceName?: string;
-
-  /**
-   * Each selector must be satisfied by a device which is claimed via this class.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceClassSpec#selectors
-   */
-  readonly selectors?: DeviceSelectorV1Beta1[];
-}
-
-/**
- * Converts an object of type 'DeviceClassSpecV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_DeviceClassSpecV1Beta1(obj: DeviceClassSpecV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'config': obj.config?.map(y => toJson_DeviceClassConfigurationV1Beta1(y)),
-    'extendedResourceName': obj.extendedResourceName,
-    'selectors': obj.selectors?.map(y => toJson_DeviceSelectorV1Beta1(y)),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * ResourceClaimSpec defines what is being requested in a ResourceClaim and how to configure it.
- *
- * @schema io.k8s.api.resource.v1beta1.ResourceClaimSpec
- */
-export interface ResourceClaimSpecV1Beta1 {
-  /**
-   * Devices defines how to request devices.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceClaimSpec#devices
-   */
-  readonly devices?: DeviceClaimV1Beta1;
-}
-
-/**
- * Converts an object of type 'ResourceClaimSpecV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_ResourceClaimSpecV1Beta1(obj: ResourceClaimSpecV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'devices': toJson_DeviceClaimV1Beta1(obj.devices),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * ResourceClaimTemplateSpec contains the metadata and fields for a ResourceClaim.
- *
- * @schema io.k8s.api.resource.v1beta1.ResourceClaimTemplateSpec
- */
-export interface ResourceClaimTemplateSpecV1Beta1 {
-  /**
-   * ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceClaimTemplateSpec#metadata
-   */
-  readonly metadata?: ObjectMeta;
-
-  /**
-   * Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceClaimTemplateSpec#spec
-   */
-  readonly spec?: ResourceClaimSpecV1Beta1;
-}
-
-/**
- * Converts an object of type 'ResourceClaimTemplateSpecV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_ResourceClaimTemplateSpecV1Beta1(obj: ResourceClaimTemplateSpecV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'metadata': toJson_ObjectMeta(obj.metadata),
-    'spec': toJson_ResourceClaimSpecV1Beta1(obj.spec),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * ResourceSliceSpec contains the information published by the driver in one ResourceSlice.
- *
- * @schema io.k8s.api.resource.v1beta1.ResourceSliceSpec
- */
-export interface ResourceSliceSpecV1Beta1 {
-  /**
-   * AllNodes indicates that all nodes have access to the resources in the pool.
-   *
-   * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceSliceSpec#allNodes
-   */
-  readonly allNodes?: boolean;
-
-  /**
-   * Devices lists some or all of the devices in this pool.
-   *
-   * Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
-   *
-   * Only one of Devices and SharedCounters can be set in a ResourceSlice.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceSliceSpec#devices
-   */
-  readonly devices?: DeviceV1Beta1[];
-
-  /**
-   * Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
-   *
-   * Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceSliceSpec#driver
-   */
-  readonly driver: string;
-
-  /**
-   * NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
-   *
-   * This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
-   *
-   * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set. This field is immutable.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceSliceSpec#nodeName
-   */
-  readonly nodeName?: string;
-
-  /**
-   * NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
-   *
-   * Must use exactly one term.
-   *
-   * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceSliceSpec#nodeSelector
-   */
-  readonly nodeSelector?: NodeSelector;
-
-  /**
-   * PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
-   *
-   * When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceSliceSpec#partitionTypeAttribute
-   */
-  readonly partitionTypeAttribute?: string;
-
-  /**
-   * PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
-   *
-   * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceSliceSpec#perDeviceNodeSelection
-   */
-  readonly perDeviceNodeSelection?: boolean;
-
-  /**
-   * Pool describes the pool that this ResourceSlice belongs to.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceSliceSpec#pool
-   */
-  readonly pool: ResourcePoolV1Beta1;
-
-  /**
-   * SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
-   *
-   * The names of the counter sets must be unique in the ResourcePool.
-   *
-   * Only one of Devices and SharedCounters can be set in a ResourceSlice.
-   *
-   * The maximum number of counter sets is 8.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceSliceSpec#sharedCounters
-   */
-  readonly sharedCounters?: CounterSetV1Beta1[];
-
-  /**
-   * SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
-   *
-   * - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This
-   * value cannot be specified unless "NodeUnprepareResources" is also listed
-   * (or "*" is specified).
-   * - "NodeUnprepareResources": NodeUnprepareResources gRPC calls are skipped. - "*": All node-local resource operations are skipped.
-   *
-   * Other values may be added in the future. The kubelet must ignore unknown values.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourceSliceSpec#skipNodeOperations
-   */
-  readonly skipNodeOperations?: string[];
-}
-
-/**
- * Converts an object of type 'ResourceSliceSpecV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_ResourceSliceSpecV1Beta1(obj: ResourceSliceSpecV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'allNodes': obj.allNodes,
-    'devices': obj.devices?.map(y => toJson_DeviceV1Beta1(y)),
-    'driver': obj.driver,
-    'nodeName': obj.nodeName,
-    'nodeSelector': toJson_NodeSelector(obj.nodeSelector),
-    'partitionTypeAttribute': obj.partitionTypeAttribute,
-    'perDeviceNodeSelection': obj.perDeviceNodeSelection,
-    'pool': toJson_ResourcePoolV1Beta1(obj.pool),
-    'sharedCounters': obj.sharedCounters?.map(y => toJson_CounterSetV1Beta1(y)),
-    'skipNodeOperations': obj.skipNodeOperations?.map(y => y),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * DeviceClassSpec is used in a [DeviceClass] to define what can be allocated and how to configure it.
- *
  * @schema io.k8s.api.resource.v1beta2.DeviceClassSpec
  */
 export interface DeviceClassSpecV1Beta2 {
   /**
-   * Config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
+   * config defines configuration parameters that apply to each device that is claimed via this class. Some classses may potentially be satisfied by multiple drivers, so each instance of a vendor configuration applies to exactly one driver.
    *
    * They are passed to the driver, but are not considered while allocating the claim.
    *
@@ -24008,14 +23249,23 @@ export interface DeviceClassSpecV1Beta2 {
   readonly config?: DeviceClassConfigurationV1Beta2[];
 
   /**
-   * ExtendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
+   * extendedResourceName is the extended resource name for the devices of this class. The devices of this class can be used to satisfy a pod's extended resource requests. It has the same format as the name of a pod's extended resource. It should be unique among all the device classes in a cluster. If two device classes have the same name, then the class created later is picked to satisfy a pod's extended resource requests. If two classes are created at the same time, then the name of the class lexicographically sorted first is picked.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceClassSpec#extendedResourceName
    */
   readonly extendedResourceName?: string;
 
   /**
-   * Each selector must be satisfied by a device which is claimed via this class.
+   * extendedResourceRequest defines how the scheduler populates the device request of each ResourceClaim it synthesizes to satisfy the extended resource of this class.
+   *
+   * This is an alpha field and requires enabling the DRAExtendedResourceCapacity feature gate, which depends on DRAConsumableCapacity.
+   *
+   * @schema io.k8s.api.resource.v1beta2.DeviceClassSpec#extendedResourceRequest
+   */
+  readonly extendedResourceRequest?: ExtendedResourceRequestV1Beta2;
+
+  /**
+   * selectors must be satisfied by a device which is claimed via this class.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceClassSpec#selectors
    */
@@ -24031,6 +23281,7 @@ export function toJson_DeviceClassSpecV1Beta2(obj: DeviceClassSpecV1Beta2 | unde
   const result = {
     'config': obj.config?.map(y => toJson_DeviceClassConfigurationV1Beta2(y)),
     'extendedResourceName': obj.extendedResourceName,
+    'extendedResourceRequest': toJson_ExtendedResourceRequestV1Beta2(obj.extendedResourceRequest),
     'selectors': obj.selectors?.map(y => toJson_DeviceSelectorV1Beta2(y)),
   };
   // filter undefined values
@@ -24045,14 +23296,14 @@ export function toJson_DeviceClassSpecV1Beta2(obj: DeviceClassSpecV1Beta2 | unde
  */
 export interface DeviceTaintRuleSpecV1Beta2 {
   /**
-   * DeviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
+   * deviceSelector defines which device(s) the taint is applied to. All selector criteria must be satisfied for a device to match. The empty selector matches all devices. Without a selector, no devices are matches.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceTaintRuleSpec#deviceSelector
    */
   readonly deviceSelector?: DeviceTaintSelectorV1Beta2;
 
   /**
-   * The taint that gets applied to matching devices.
+   * taint is the taint that gets applied to matching devices.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceTaintRuleSpec#taint
    */
@@ -24081,7 +23332,7 @@ export function toJson_DeviceTaintRuleSpecV1Beta2(obj: DeviceTaintRuleSpecV1Beta
  */
 export interface ResourceClaimSpecV1Beta2 {
   /**
-   * Devices defines how to request devices.
+   * devices defines how to request devices.
    *
    * @schema io.k8s.api.resource.v1beta2.ResourceClaimSpec#devices
    */
@@ -24109,14 +23360,14 @@ export function toJson_ResourceClaimSpecV1Beta2(obj: ResourceClaimSpecV1Beta2 | 
  */
 export interface ResourceClaimTemplateSpecV1Beta2 {
   /**
-   * ObjectMeta may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
+   * metadata may contain labels and annotations that will be copied into the ResourceClaim when creating it. No other fields are allowed and will be rejected during validation.
    *
    * @schema io.k8s.api.resource.v1beta2.ResourceClaimTemplateSpec#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
+   * spec for the ResourceClaim. The entire content is copied unchanged into the ResourceClaim that gets created from this template. The same fields as in a ResourceClaim are also valid here.
    *
    * @schema io.k8s.api.resource.v1beta2.ResourceClaimTemplateSpec#spec
    */
@@ -24145,7 +23396,7 @@ export function toJson_ResourceClaimTemplateSpecV1Beta2(obj: ResourceClaimTempla
  */
 export interface ResourceSliceSpecV1Beta2 {
   /**
-   * AllNodes indicates that all nodes have access to the resources in the pool.
+   * allNodes indicates that all nodes have access to the resources in the pool.
    *
    * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
    *
@@ -24154,7 +23405,7 @@ export interface ResourceSliceSpecV1Beta2 {
   readonly allNodes?: boolean;
 
   /**
-   * Devices lists some or all of the devices in this pool.
+   * devices lists some or all of the devices in this pool.
    *
    * Must not have more than 128 entries. If any device uses taints or consumes counters the limit is 64.
    *
@@ -24165,7 +23416,7 @@ export interface ResourceSliceSpecV1Beta2 {
   readonly devices?: DeviceV1Beta2[];
 
   /**
-   * Driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
+   * driver identifies the DRA driver providing the capacity information. A field selector can be used to list only ResourceSlice objects with a certain driver name.
    *
    * Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters. This field is immutable.
    *
@@ -24174,7 +23425,7 @@ export interface ResourceSliceSpecV1Beta2 {
   readonly driver: string;
 
   /**
-   * NodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
+   * nodeName identifies the node which provides the resources in this pool. A field selector can be used to list only ResourceSlice objects belonging to a certain node.
    *
    * This field can be used to limit access from nodes to ResourceSlices with the same node name. It also indicates to autoscalers that adding new nodes of the same type as some old node might also make new resources available.
    *
@@ -24185,7 +23436,7 @@ export interface ResourceSliceSpecV1Beta2 {
   readonly nodeName?: string;
 
   /**
-   * NodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
+   * nodeSelector defines which nodes have access to the resources in the pool, when that pool is not limited to a single node.
    *
    * Must use exactly one term.
    *
@@ -24196,7 +23447,7 @@ export interface ResourceSliceSpecV1Beta2 {
   readonly nodeSelector?: NodeSelector;
 
   /**
-   * PartitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
+   * partitionTypeAttribute names a string device attribute (by fully qualified name, e.g. "gpu.example.com/profile") whose value labels each device with its partition type, such as "Full" or "Half" for a MIG-style GPU.
    *
    * When set, every partitionable device in the slice must carry the attribute and devices sharing a value must share the same ConsumesCounters cost.
    *
@@ -24205,7 +23456,7 @@ export interface ResourceSliceSpecV1Beta2 {
   readonly partitionTypeAttribute?: string;
 
   /**
-   * PerDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
+   * perDeviceNodeSelection defines whether the access from nodes to resources in the pool is set on the ResourceSlice level or on each device. If it is set to true, every device defined the ResourceSlice must specify this individually.
    *
    * Exactly one of NodeName, NodeSelector, AllNodes, and PerDeviceNodeSelection must be set.
    *
@@ -24214,14 +23465,14 @@ export interface ResourceSliceSpecV1Beta2 {
   readonly perDeviceNodeSelection?: boolean;
 
   /**
-   * Pool describes the pool that this ResourceSlice belongs to.
+   * pool describes the pool that this ResourceSlice belongs to.
    *
    * @schema io.k8s.api.resource.v1beta2.ResourceSliceSpec#pool
    */
   readonly pool: ResourcePoolV1Beta2;
 
   /**
-   * SharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
+   * sharedCounters defines a list of counter sets, each of which has a name and a list of counters available.
    *
    * The names of the counter sets must be unique in the ResourcePool.
    *
@@ -24234,7 +23485,7 @@ export interface ResourceSliceSpecV1Beta2 {
   readonly sharedCounters?: CounterSetV1Beta2[];
 
   /**
-   * SkipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
+   * skipNodeOperations lists node-local resource operations (gRPC calls) that will be skipped for the devices in this slice when determining whether operations are necessary on the node. If all allocated devices for a driver in a claim skip an operation, that gRPC call will be skipped. Valid values are:
    *
    * - "NodePrepareResources": NodePrepareResources gRPC calls are skipped. This
    * value cannot be specified unless "NodeUnprepareResources" is also listed
@@ -24293,9 +23544,9 @@ export interface CompositePodGroupSpecV1Alpha3 {
   readonly parentCompositePodGroupName?: string;
 
   /**
-   * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+   * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
    *
-   * @default PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+   * @default PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
    * @schema io.k8s.api.scheduling.v1alpha3.CompositePodGroupSpec#preemptionPolicy
    */
   readonly preemptionPolicy?: string;
@@ -24322,7 +23573,7 @@ export interface CompositePodGroupSpecV1Alpha3 {
   readonly schedulingConstraints?: CompositePodGroupSchedulingConstraintsV1Alpha3;
 
   /**
-   * schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
+   * schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate.
    *
    * @schema io.k8s.api.scheduling.v1alpha3.CompositePodGroupSpec#schedulingPolicy
    */
@@ -24379,9 +23630,9 @@ export interface PodGroupSpecV1Alpha3 {
   readonly parentCompositePodGroupName?: string;
 
   /**
-   * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+   * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
    *
-   * @default PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+   * @default PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
    * @schema io.k8s.api.scheduling.v1alpha3.PodGroupSpec#preemptionPolicy
    */
   readonly preemptionPolicy?: string;
@@ -24394,7 +23645,7 @@ export interface PodGroupSpecV1Alpha3 {
   readonly priority?: number;
 
   /**
-   * priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName on PodGroupTemplate (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
+   * priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName in Pods (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
    *
    * @schema io.k8s.api.scheduling.v1alpha3.PodGroupSpec#priorityClassName
    */
@@ -24462,7 +23713,7 @@ export function toJson_PodGroupSpecV1Alpha3(obj: PodGroupSpecV1Alpha3 | undefine
  */
 export interface WorkloadSpecV1Alpha3 {
   /**
-   * compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. This field is immutable. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
+   * compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. Templates cannot be added or removed after the workload is created. Existing templates may still be updated where their individual fields allow it. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
    *
    * This field is used only when the CompositePodGroup feature gate is enabled.
    *
@@ -24502,6 +23753,92 @@ export function toJson_WorkloadSpecV1Alpha3(obj: WorkloadSpecV1Alpha3 | undefine
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
+ * CompositePodGroupSpec defines the desired state of CompositePodGroup.
+ *
+ * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSpec
+ */
+export interface CompositePodGroupSpecV1Beta1 {
+  /**
+   * disruptionMode defines the mode in which a given CompositePodGroup can be disrupted. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. One of Single, All. Defaults to Single if unset. This field is immutable.
+   *
+   * @default Single if unset. This field is immutable.
+   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSpec#disruptionMode
+   */
+  readonly disruptionMode?: CompositeDisruptionModeV1Beta1;
+
+  /**
+   * parentCompositePodGroupName contains the name of the parent composite pod group within the same namespace as this composite pod group. It must be a DNS name. If it's nil, then this composite pod group is a root of a workload's hierarchy. This field is immutable.
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSpec#parentCompositePodGroupName
+   */
+  readonly parentCompositePodGroupName?: string;
+
+  /**
+   * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
+   *
+   * @default PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
+   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSpec#preemptionPolicy
+   */
+  readonly preemptionPolicy?: string;
+
+  /**
+   * priority is the value of priority of this composite pod group. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSpec#priority
+   */
+  readonly priority?: number;
+
+  /**
+   * priorityClassName defines the priority that should be considered when scheduling this CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. If left unspecified, it is validated and resolved similarly to the PriorityClassName field in Pods (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the composite pod group's priority will be zero). This field is immutable.
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSpec#priorityClassName
+   */
+  readonly priorityClassName?: string;
+
+  /**
+   * schedulingConstraints defines optional scheduling constraints (e.g. topology) for this CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate. This field is immutable.
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSpec#schedulingConstraints
+   */
+  readonly schedulingConstraints?: CompositePodGroupSchedulingConstraintsV1Beta1;
+
+  /**
+   * schedulingPolicy defines the scheduling policy for this instance of the CompositePodGroup. Controllers are expected to fill this field by copying it from a CompositePodGroupTemplate.
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSpec#schedulingPolicy
+   */
+  readonly schedulingPolicy: CompositePodGroupSchedulingPolicyV1Beta1;
+
+  /**
+   * workloadRef references an optional CompositePodGroup template within the Workload object that was used to create the CompositePodGroup. This field is required. This field is immutable.
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSpec#workloadRef
+   */
+  readonly workloadRef: WorkloadReferenceV1Beta1;
+}
+
+/**
+ * Converts an object of type 'CompositePodGroupSpecV1Beta1' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_CompositePodGroupSpecV1Beta1(obj: CompositePodGroupSpecV1Beta1 | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'disruptionMode': toJson_CompositeDisruptionModeV1Beta1(obj.disruptionMode),
+    'parentCompositePodGroupName': obj.parentCompositePodGroupName,
+    'preemptionPolicy': obj.preemptionPolicy,
+    'priority': obj.priority,
+    'priorityClassName': obj.priorityClassName,
+    'schedulingConstraints': toJson_CompositePodGroupSchedulingConstraintsV1Beta1(obj.schedulingConstraints),
+    'schedulingPolicy': toJson_CompositePodGroupSchedulingPolicyV1Beta1(obj.schedulingPolicy),
+    'workloadRef': toJson_WorkloadReferenceV1Beta1(obj.workloadRef),
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
  * PodGroupSpec defines the desired state of a PodGroup.
  *
  * @schema io.k8s.api.scheduling.v1beta1.PodGroupSpec
@@ -24523,9 +23860,9 @@ export interface PodGroupSpecV1Beta1 {
   readonly parentCompositePodGroupName?: string;
 
   /**
-   * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+   * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. Defaults to PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
    *
-   * @default PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+   * @default PreemptLowerPriority if unset. When Priority Admission Controller is enabled, it populates this field from PriorityClassName, and defaults to PreemptLowerPriority if value is unset in PriorityClass. This field is immutable.
    * @schema io.k8s.api.scheduling.v1beta1.PodGroupSpec#preemptionPolicy
    */
   readonly preemptionPolicy?: string;
@@ -24538,7 +23875,7 @@ export interface PodGroupSpecV1Beta1 {
   readonly priority?: number;
 
   /**
-   * priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName on PodGroupTemplate (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
+   * priorityClassName defines the priority that should be considered when scheduling this pod group. Controllers are expected to fill this field by copying it from a PodGroupTemplate. Otherwise, it is validated and resolved similarly to the PriorityClassName in Pods (i.e. if no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, the pod group's priority will be zero). This field is immutable.
    *
    * @schema io.k8s.api.scheduling.v1beta1.PodGroupSpec#priorityClassName
    */
@@ -24606,7 +23943,7 @@ export function toJson_PodGroupSpecV1Beta1(obj: PodGroupSpecV1Beta1 | undefined)
  */
 export interface WorkloadSpecV1Beta1 {
   /**
-   * compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. This field is immutable. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
+   * compositePodGroupTemplates is the list of CompositePodGroup templates that make up the Workload. The maximum number of templates is 8. Templates cannot be added or removed after the workload is created. Existing templates may still be updated where their individual fields allow it. Exactly one of CompositePodGroupTemplates and PodGroupTemplates must be set.
    *
    * This field is used only when the CompositePodGroup feature gate is enabled.
    *
@@ -24825,11 +24162,18 @@ export function toJson_CsiDriverSpec(obj: CsiDriverSpec | undefined): Record<str
  */
 export interface CsiNodeSpec {
   /**
-   * drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty.
+   * driverRegistrations lists CSI drivers on this node whose topology and volume attachment limit are reported by the CSI controller instead of the node. kubelet adds an entry with the node ID returned by the driver's NodeGetInfo call, and external-attacher then adds the driver to drivers using ControllerGetNodeInfo. An entry's nodeID must match the nodeID of the drivers entry with the same name, if one exists. This is an alpha field and requires enabling the CSIControllerGetNodeInfo feature gate.
+   *
+   * @schema io.k8s.api.storage.v1.CSINodeSpec#driverRegistrations
+   */
+  readonly driverRegistrations?: CsiNodeDriverRegistration[];
+
+  /**
+   * drivers is a list of information of all CSI Drivers existing on a node. If all drivers in the list are uninstalled, this can become empty. A driver in driverRegistrations may be missing from this list until external-attacher adds it.
    *
    * @schema io.k8s.api.storage.v1.CSINodeSpec#drivers
    */
-  readonly drivers: CsiNodeDriver[];
+  readonly drivers?: CsiNodeDriver[];
 }
 
 /**
@@ -24839,6 +24183,7 @@ export interface CsiNodeSpec {
 export function toJson_CsiNodeSpec(obj: CsiNodeSpec | undefined): Record<string, any> | undefined {
   if (obj === undefined) { return undefined; }
   const result = {
+    'driverRegistrations': obj.driverRegistrations?.map(y => toJson_CsiNodeDriverRegistration(y)),
     'drivers': obj.drivers?.map(y => toJson_CsiNodeDriver(y)),
   };
   // filter undefined values
@@ -24903,7 +24248,7 @@ export function toJson_LabelSelector(obj: LabelSelector | undefined): Record<str
  */
 export interface TopologySelectorTerm {
   /**
-   * A list of topology selector requirements by labels.
+   * matchLabelExpressions is a list of topology selector requirements by labels. Usage: Fields of type []TopologySelectorTerm must be listType=atomic. A list of topology selector requirements by labels.
    *
    * @schema io.k8s.api.core.v1.TopologySelectorTerm#matchLabelExpressions
    */
@@ -24975,7 +24320,7 @@ export function toJson_VolumeAttachmentSpec(obj: VolumeAttachmentSpec | undefine
  */
 export interface StorageVersionMigrationSpec {
   /**
-   * The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+   * resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
    *
    * @schema io.k8s.api.storagemigration.v1.StorageVersionMigrationSpec#resource
    */
@@ -25003,7 +24348,7 @@ export function toJson_StorageVersionMigrationSpec(obj: StorageVersionMigrationS
  */
 export interface StorageVersionMigrationSpecV1Beta1 {
   /**
-   * The resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
+   * resource is the resource that is being migrated. The migrator sends requests to the endpoint serving the resource. Immutable.
    *
    * @schema io.k8s.api.storagemigration.v1beta1.StorageVersionMigrationSpec#resource
    */
@@ -25681,7 +25026,7 @@ export interface ParamRef {
    *
    * @schema io.k8s.api.admissionregistration.v1.ParamRef#parameterNotFoundAction
    */
-  readonly parameterNotFoundAction?: string;
+  readonly parameterNotFoundAction: string;
 
   /**
    * selector can be used to match multiple param objects based on their labels. Supply selector: {} to match all resources of the ParamKind.
@@ -26612,7 +25957,7 @@ export interface ParamRefV1Beta1 {
    *
    * @schema io.k8s.api.admissionregistration.v1beta1.ParamRef#parameterNotFoundAction
    */
-  readonly parameterNotFoundAction?: string;
+  readonly parameterNotFoundAction: string;
 
   /**
    * selector can be used to match multiple param objects based on their labels. Supply selector: {} to match all resources of the ParamKind.
@@ -26650,14 +25995,14 @@ export function toJson_ParamRefV1Beta1(obj: ParamRefV1Beta1 | undefined): Record
  */
 export interface DaemonSetUpdateStrategy {
   /**
-   * Rolling update config params. Present only if type = "RollingUpdate".
+   * rollingUpdate config params. Present only if type = "RollingUpdate".
    *
    * @schema io.k8s.api.apps.v1.DaemonSetUpdateStrategy#rollingUpdate
    */
   readonly rollingUpdate?: RollingUpdateDaemonSet;
 
   /**
-   * Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
+   * type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
    *
    * @default RollingUpdate.
    * @schema io.k8s.api.apps.v1.DaemonSetUpdateStrategy#type
@@ -26681,20 +26026,72 @@ export function toJson_DaemonSetUpdateStrategy(obj: DaemonSetUpdateStrategy | un
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
+ * DeploymentSchedulingConfiguration composes the reusable scheduling building blocks from scheduling.k8s.io for use on a Deployment.
+ *
+ * @schema io.k8s.api.apps.v1.DeploymentSchedulingConfiguration
+ */
+export interface DeploymentSchedulingConfiguration {
+  /**
+   * disruptionMode defines the mode in which the Deployment's pods can be disrupted. One of Single or All. If omitted, standard per-pod disruption behavior is used. The All mode requires a gang schedulingPolicy. disruptionMode affects scheduler preemption only. It does not affect eviction or PodDisruptionBudgets.
+   *
+   * @schema io.k8s.api.apps.v1.DeploymentSchedulingConfiguration#disruptionMode
+   */
+  readonly disruptionMode?: WorkloadPodGroupDisruptionMode;
+
+  /**
+   * resourceClaims defines which ResourceClaims may be shared among Pods in the Deployment. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup.
+   *
+   * @schema io.k8s.api.apps.v1.DeploymentSchedulingConfiguration#resourceClaims
+   */
+  readonly resourceClaims?: WorkloadPodGroupResourceClaim[];
+
+  /**
+   * schedulingConstraints defines optional scheduling constraints (e.g. topology) for the Deployment's pods.
+   *
+   * @schema io.k8s.api.apps.v1.DeploymentSchedulingConfiguration#schedulingConstraints
+   */
+  readonly schedulingConstraints?: WorkloadPodGroupSchedulingConstraints;
+
+  /**
+   * schedulingPolicy defines the scheduling policy for this Deployment. If spec.scheduling.schedulingPolicy is omitted, the Basic policy is used. Otherwise, exactly one of Basic or Gang must be set. For Gang, minCount may be omitted to derive it from replicas.
+   *
+   * @schema io.k8s.api.apps.v1.DeploymentSchedulingConfiguration#schedulingPolicy
+   */
+  readonly schedulingPolicy?: WorkloadPodGroupSchedulingPolicy;
+}
+
+/**
+ * Converts an object of type 'DeploymentSchedulingConfiguration' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_DeploymentSchedulingConfiguration(obj: DeploymentSchedulingConfiguration | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'disruptionMode': toJson_WorkloadPodGroupDisruptionMode(obj.disruptionMode),
+    'resourceClaims': obj.resourceClaims?.map(y => toJson_WorkloadPodGroupResourceClaim(y)),
+    'schedulingConstraints': toJson_WorkloadPodGroupSchedulingConstraints(obj.schedulingConstraints),
+    'schedulingPolicy': toJson_WorkloadPodGroupSchedulingPolicy(obj.schedulingPolicy),
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
  * DeploymentStrategy describes how to replace existing pods with new ones.
  *
  * @schema io.k8s.api.apps.v1.DeploymentStrategy
  */
 export interface DeploymentStrategy {
   /**
-   * Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate.
+   * rollingUpdate config params. Present only if type = RollingUpdate.
    *
    * @schema io.k8s.api.apps.v1.DeploymentStrategy#rollingUpdate
    */
   readonly rollingUpdate?: RollingUpdateDeployment;
 
   /**
-   * Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
+   * type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
    *
    * @default RollingUpdate.
    * @schema io.k8s.api.apps.v1.DeploymentStrategy#type
@@ -26755,14 +26152,14 @@ export function toJson_StatefulSetOrdinals(obj: StatefulSetOrdinals | undefined)
  */
 export interface StatefulSetPersistentVolumeClaimRetentionPolicy {
   /**
-   * WhenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
+   * whenDeleted specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is deleted. The default policy of `Retain` causes PVCs to not be affected by StatefulSet deletion. The `Delete` policy causes those PVCs to be deleted.
    *
    * @schema io.k8s.api.apps.v1.StatefulSetPersistentVolumeClaimRetentionPolicy#whenDeleted
    */
   readonly whenDeleted?: string;
 
   /**
-   * WhenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
+   * whenScaled specifies what happens to PVCs created from StatefulSet VolumeClaimTemplates when the StatefulSet is scaled down. The default policy of `Retain` causes PVCs to not be affected by a scaledown. The `Delete` policy causes the associated PVCs for any excess pods above the replica count to be deleted.
    *
    * @schema io.k8s.api.apps.v1.StatefulSetPersistentVolumeClaimRetentionPolicy#whenScaled
    */
@@ -26791,14 +26188,14 @@ export function toJson_StatefulSetPersistentVolumeClaimRetentionPolicy(obj: Stat
  */
 export interface StatefulSetUpdateStrategy {
   /**
-   * RollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
+   * rollingUpdate is used to communicate parameters when Type is RollingUpdateStatefulSetStrategyType.
    *
    * @schema io.k8s.api.apps.v1.StatefulSetUpdateStrategy#rollingUpdate
    */
   readonly rollingUpdate?: RollingUpdateStatefulSetStrategy;
 
   /**
-   * Type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
+   * type indicates the type of the StatefulSetUpdateStrategy. Default is RollingUpdate.
    *
    * @default RollingUpdate.
    * @schema io.k8s.api.apps.v1.StatefulSetUpdateStrategy#type
@@ -26867,6 +26264,37 @@ export function toJson_BoundObjectReference(obj: BoundObjectReference | undefine
     'kind': obj.kind,
     'name': obj.name,
     'uid': obj.uid,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * AuthorizationOptions contains options for specifying the client's authorization abilities.
+ *
+ * @schema io.k8s.api.authorization.v1.AuthorizationOptions
+ */
+export interface AuthorizationOptions {
+  /**
+   * handledDecisionTypes specifies what decision types the client can handle in the context it is in. Currently valid values are: - [Allow, Deny, NoOpinion] (for conditions-unaware clients) or - [Allow, Deny, NoOpinion, ConditionsMap, Union, ...] (for conditions-aware clients) If the authorizer would like to return conditions, but the client does not opt in to handle those here,
+   * the authorizer must fail closed to a safe unconditional decision
+   * (Deny if any Deny conditions were present, otherwise NoOpinion).
+   * Order does not matter in this slice; set semantics should be used. The server does not reject unrecognized decision types, but focuses on whether the client supports a mode that the server does. All clients must support "classic", conditions-unaware authorization.
+   *
+   * @schema io.k8s.api.authorization.v1.AuthorizationOptions#handledDecisionTypes
+   */
+  readonly handledDecisionTypes: string[];
+}
+
+/**
+ * Converts an object of type 'AuthorizationOptions' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_AuthorizationOptions(obj: AuthorizationOptions | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'handledDecisionTypes': obj.handledDecisionTypes?.map(y => y),
   };
   // filter undefined values
   return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
@@ -27203,18 +26631,18 @@ export function toJson_CrossVersionObjectReferenceV2(obj: CrossVersionObjectRefe
  */
 export interface JobTemplateSpec {
   /**
-   * Standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+   * metadata is the standard object's metadata of the jobs created from this template. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
    *
    * @schema io.k8s.api.batch.v1.JobTemplateSpec#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * Specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+   * spec is the specification of the desired behavior of the job. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
    *
    * @schema io.k8s.api.batch.v1.JobTemplateSpec#spec
    */
-  readonly spec?: JobSpec;
+  readonly spec: JobSpec;
 }
 
 /**
@@ -27239,11 +26667,11 @@ export function toJson_JobTemplateSpec(obj: JobTemplateSpec | undefined): Record
  */
 export interface PodFailurePolicy {
   /**
-   * A list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
+   * rules is a list of pod failure policy rules. The rules are evaluated in order. Once a rule matches a Pod failure, the remaining of the rules are ignored. When no rule matches the Pod failure, the default handling applies - the counter of pod failures is incremented and it is checked against the backoffLimit. At most 20 elements are allowed.
    *
    * @schema io.k8s.api.batch.v1.PodFailurePolicy#rules
    */
-  readonly rules: PodFailurePolicyRule[];
+  readonly rules?: PodFailurePolicyRule[];
 }
 
 /**
@@ -27267,32 +26695,32 @@ export function toJson_PodFailurePolicy(obj: PodFailurePolicy | undefined): Reco
  */
 export interface JobSchedulingConfiguration {
   /**
-   * DisruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
+   * disruptionMode defines the mode in which the Job's pods can be disrupted. One of Single, All. This field is immutable after creation: it may not be added or removed, and the selected mode may not be changed.
    *
    * @schema io.k8s.api.batch.v1.JobSchedulingConfiguration#disruptionMode
    */
-  readonly disruptionMode?: WorkloadPodGroupDisruptionModeV1Alpha3;
+  readonly disruptionMode?: WorkloadPodGroupDisruptionMode;
 
   /**
-   * ResourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
+   * resourceClaims defines which ResourceClaims may be shared among Pods in the Job. Pods consume the devices allocated to a PodGroup's claim by defining a claim in its own Spec.ResourceClaims that matches the PodGroup's claim exactly. The claim must have the same name and refer to the same ResourceClaim or ResourceClaimTemplate. At most 4 claims may be set, matching the limit on the resulting PodGroup. This list is immutable after creation: entries may neither be added, removed, nor modified.
    *
    * @schema io.k8s.api.batch.v1.JobSchedulingConfiguration#resourceClaims
    */
-  readonly resourceClaims?: WorkloadPodGroupResourceClaimV1Alpha3[];
+  readonly resourceClaims?: WorkloadPodGroupResourceClaim[];
 
   /**
-   * SchedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
+   * schedulingConstraints defines scheduling constraints (e.g. topology) for the Job's pods. This field is immutable after creation.
    *
    * @schema io.k8s.api.batch.v1.JobSchedulingConfiguration#schedulingConstraints
    */
-  readonly schedulingConstraints?: WorkloadPodGroupSchedulingConstraintsV1Alpha3;
+  readonly schedulingConstraints?: WorkloadPodGroupSchedulingConstraints;
 
   /**
-   * SchedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
+   * schedulingPolicy defines the scheduling policy for this Job. Exactly one of Basic or Gang must be set. This field is immutable after creation: the policy may not be added or removed. The policy variant (basic/gang) is frozen by hand-written validation; only schedulingPolicy.gang.minCount may be changed.
    *
    * @schema io.k8s.api.batch.v1.JobSchedulingConfiguration#schedulingPolicy
    */
-  readonly schedulingPolicy?: WorkloadPodGroupSchedulingPolicyV1Alpha3;
+  readonly schedulingPolicy?: WorkloadPodGroupSchedulingPolicy;
 }
 
 /**
@@ -27302,10 +26730,10 @@ export interface JobSchedulingConfiguration {
 export function toJson_JobSchedulingConfiguration(obj: JobSchedulingConfiguration | undefined): Record<string, any> | undefined {
   if (obj === undefined) { return undefined; }
   const result = {
-    'disruptionMode': toJson_WorkloadPodGroupDisruptionModeV1Alpha3(obj.disruptionMode),
-    'resourceClaims': obj.resourceClaims?.map(y => toJson_WorkloadPodGroupResourceClaimV1Alpha3(y)),
-    'schedulingConstraints': toJson_WorkloadPodGroupSchedulingConstraintsV1Alpha3(obj.schedulingConstraints),
-    'schedulingPolicy': toJson_WorkloadPodGroupSchedulingPolicyV1Alpha3(obj.schedulingPolicy),
+    'disruptionMode': toJson_WorkloadPodGroupDisruptionMode(obj.disruptionMode),
+    'resourceClaims': obj.resourceClaims?.map(y => toJson_WorkloadPodGroupResourceClaim(y)),
+    'schedulingConstraints': toJson_WorkloadPodGroupSchedulingConstraints(obj.schedulingConstraints),
+    'schedulingPolicy': toJson_WorkloadPodGroupSchedulingPolicy(obj.schedulingPolicy),
   };
   // filter undefined values
   return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
@@ -27341,7 +26769,7 @@ export function toJson_SuccessPolicy(obj: SuccessPolicy | undefined): Record<str
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * EndpointAddress is a tuple that describes single IP address. Deprecated: This API is deprecated in v1.33+.
+ * EndpointAddress is a tuple that describes single IP address.
  *
  * @schema io.k8s.api.core.v1.EndpointAddress
  */
@@ -27399,42 +26827,42 @@ export function toJson_EndpointAddress(obj: EndpointAddress | undefined): Record
  */
 export interface LimitRangeItem {
   /**
-   * Default resource requirement limit value by resource name if resource limit is omitted.
+   * default specifies resource limit values by resource name. These are applied to containers which do not specify their own limits for those resources.
    *
    * @schema io.k8s.api.core.v1.LimitRangeItem#default
    */
   readonly default?: { [key: string]: Quantity };
 
   /**
-   * DefaultRequest is the default resource requirement request value by resource name if resource request is omitted.
+   * defaultRequest specifies resource request values by resource name. These are applied to containers which do not specify their own requests for those resources.
    *
    * @schema io.k8s.api.core.v1.LimitRangeItem#defaultRequest
    */
   readonly defaultRequest?: { [key: string]: Quantity };
 
   /**
-   * Max usage constraints on this kind by resource name.
+   * max usage constraints on this kind by resource name.
    *
    * @schema io.k8s.api.core.v1.LimitRangeItem#max
    */
   readonly max?: { [key: string]: Quantity };
 
   /**
-   * MaxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
+   * maxLimitRequestRatio if specified, the named resource must have a request and limit that are both non-zero where limit divided by request is less than or equal to the enumerated value; this represents the max burst for the named resource.
    *
    * @schema io.k8s.api.core.v1.LimitRangeItem#maxLimitRequestRatio
    */
   readonly maxLimitRequestRatio?: { [key: string]: Quantity };
 
   /**
-   * Min usage constraints on this kind by resource name.
+   * min usage constraints on this kind by resource name.
    *
    * @schema io.k8s.api.core.v1.LimitRangeItem#min
    */
   readonly min?: { [key: string]: Quantity };
 
   /**
-   * Type of resource that this limit applies to.
+   * type of resource that this limit applies to.
    *
    * @schema io.k8s.api.core.v1.LimitRangeItem#type
    */
@@ -27467,7 +26895,7 @@ export function toJson_LimitRangeItem(obj: LimitRangeItem | undefined): Record<s
  */
 export interface NodeConfigSource {
   /**
-   * ConfigMap is a reference to a Node's ConfigMap
+   * configMap is a reference to a Node's ConfigMap
    *
    * @schema io.k8s.api.core.v1.NodeConfigSource#configMap
    */
@@ -27495,7 +26923,7 @@ export function toJson_NodeConfigSource(obj: NodeConfigSource | undefined): Reco
  */
 export interface NodePodPreemptionPolicy {
   /**
-   * DisableResizePreemption lists the owners (e.g., autoscalers, operators, administrators) that have requested to disable scheduler and Kubelet preemption for in-place pod resize on this node. If this list is non-empty, resize-induced preemption is disabled on this node. This is an alpha field and requires enabling the InPlacePodVerticalScalingSchedulerPreemption feature gate.
+   * disableResizePreemption lists the owners (e.g., autoscalers, operators, administrators) that have requested to disable scheduler and Kubelet preemption for in-place pod resize on this node. If this list is non-empty, resize-induced preemption is disabled on this node. This is a beta field and requires the InPlacePodVerticalScalingSchedulerPreemption feature gate to be enabled (enabled by default).
    *
    * @schema io.k8s.api.core.v1.NodePodPreemptionPolicy#disableResizePreemption
    */
@@ -27523,28 +26951,28 @@ export function toJson_NodePodPreemptionPolicy(obj: NodePodPreemptionPolicy | un
  */
 export interface Taint {
   /**
-   * Required. The effect of the taint on pods that do not tolerate the taint. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
+   * effect is the effect of the taint on pods that do not tolerate the taint. Required. Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
    *
    * @schema io.k8s.api.core.v1.Taint#effect
    */
   readonly effect: string;
 
   /**
-   * Required. The taint key to be applied to a node.
+   * key is the taint key to be applied to a node. Required. The taint key to be applied to a node.
    *
    * @schema io.k8s.api.core.v1.Taint#key
    */
   readonly key: string;
 
   /**
-   * TimeAdded represents the time at which the taint was added.
+   * timeAdded represents the time at which the taint was added.
    *
    * @schema io.k8s.api.core.v1.Taint#timeAdded
    */
   readonly timeAdded?: Date;
 
   /**
-   * The taint value corresponding to the taint key.
+   * value is the taint value corresponding to the taint key.
    *
    * @schema io.k8s.api.core.v1.Taint#value
    */
@@ -28322,7 +27750,7 @@ export interface IscsiPersistentVolumeSource {
    *
    * @schema io.k8s.api.core.v1.ISCSIPersistentVolumeSource#lun
    */
-  readonly lun: number;
+  readonly lun?: number;
 
   /**
    * portals is the iSCSI Target Portal List. The Portal is either an IP or ip_addr:port if the port is other than default (typically TCP ports 860 and 3260).
@@ -28470,7 +27898,7 @@ export interface VolumeNodeAffinity {
    *
    * @schema io.k8s.api.core.v1.VolumeNodeAffinity#required
    */
-  readonly required?: NodeSelector;
+  readonly required: NodeSelector;
 }
 
 /**
@@ -28530,7 +27958,7 @@ export function toJson_PhotonPersistentDiskVolumeSource(obj: PhotonPersistentDis
  */
 export interface PortworxVolumeSource {
   /**
-   * fSType represents the filesystem type to mount Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs". Implicitly inferred to be "ext4" if unspecified.
+   * fsType represents the filesystem type to mount Must be a filesystem type supported by the host operating system. Ex. "ext4", "xfs". Implicitly inferred to be "ext4" if unspecified.
    *
    * @schema io.k8s.api.core.v1.PortworxVolumeSource#fsType
    */
@@ -28767,7 +28195,7 @@ export interface ScaleIoPersistentVolumeSource {
    *
    * @schema io.k8s.api.core.v1.ScaleIOPersistentVolumeSource#secretRef
    */
-  readonly secretRef: SecretReference;
+  readonly secretRef?: SecretReference;
 
   /**
    * sslEnabled is the flag to enable/disable SSL communication with Gateway, default false
@@ -28803,7 +28231,7 @@ export interface ScaleIoPersistentVolumeSource {
    *
    * @schema io.k8s.api.core.v1.ScaleIOPersistentVolumeSource#volumeName
    */
-  readonly volumeName?: string;
+  readonly volumeName: string;
 }
 
 /**
@@ -28861,7 +28289,7 @@ export interface StorageOsPersistentVolumeSource {
    *
    * @schema io.k8s.api.core.v1.StorageOSPersistentVolumeSource#volumeName
    */
-  readonly volumeName?: string;
+  readonly volumeName: string;
 
   /**
    * volumeNamespace specifies the scope of the volume within StorageOS.  If no namespace is specified then the Pod's namespace will be used.  This allows the Kubernetes name scoping to be mirrored within StorageOS for tighter integration. Set VolumeName to any name to override the default behaviour. Set to "default" if you are not using namespaces within StorageOS. Namespaces that do not pre-exist within StorageOS will be created.
@@ -28948,21 +28376,21 @@ export function toJson_VsphereVirtualDiskVolumeSource(obj: VsphereVirtualDiskVol
  */
 export interface TypedLocalObjectReference {
   /**
-   * APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
+   * apiGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
    *
    * @schema io.k8s.api.core.v1.TypedLocalObjectReference#apiGroup
    */
   readonly apiGroup?: string;
 
   /**
-   * Kind is the type of resource being referenced
+   * kind is the type of resource being referenced
    *
    * @schema io.k8s.api.core.v1.TypedLocalObjectReference#kind
    */
   readonly kind: string;
 
   /**
-   * Name is the name of resource being referenced
+   * name is the name of resource being referenced
    *
    * @schema io.k8s.api.core.v1.TypedLocalObjectReference#name
    */
@@ -28992,28 +28420,28 @@ export function toJson_TypedLocalObjectReference(obj: TypedLocalObjectReference 
  */
 export interface TypedObjectReference {
   /**
-   * APIGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
+   * apiGroup is the group for the resource being referenced. If APIGroup is not specified, the specified Kind must be in the core API group. For any other third-party types, APIGroup is required.
    *
    * @schema io.k8s.api.core.v1.TypedObjectReference#apiGroup
    */
   readonly apiGroup?: string;
 
   /**
-   * Kind is the type of resource being referenced
+   * kind is the type of resource being referenced
    *
    * @schema io.k8s.api.core.v1.TypedObjectReference#kind
    */
   readonly kind: string;
 
   /**
-   * Name is the name of resource being referenced
+   * name is the name of resource being referenced
    *
    * @schema io.k8s.api.core.v1.TypedObjectReference#name
    */
   readonly name: string;
 
   /**
-   * Namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace's owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
+   * namespace is the namespace of resource being referenced Note that when a namespace is specified, a gateway.networking.k8s.io/ReferenceGrant object is required in the referent namespace to allow that namespace's owner to accept the reference. See the ReferenceGrant documentation for details. (Alpha) This field requires the CrossNamespaceVolumeDataSource feature gate to be enabled.
    *
    * @schema io.k8s.api.core.v1.TypedObjectReference#namespace
    */
@@ -29044,14 +28472,14 @@ export function toJson_TypedObjectReference(obj: TypedObjectReference | undefine
  */
 export interface VolumeResourceRequirements {
   /**
-   * Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+   * limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
    *
    * @schema io.k8s.api.core.v1.VolumeResourceRequirements#limits
    */
   readonly limits?: { [key: string]: Quantity };
 
   /**
-   * Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+   * requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
    *
    * @schema io.k8s.api.core.v1.VolumeResourceRequirements#requests
    */
@@ -29080,21 +28508,21 @@ export function toJson_VolumeResourceRequirements(obj: VolumeResourceRequirement
  */
 export interface Affinity {
   /**
-   * Describes node affinity scheduling rules for the pod.
+   * nodeAffinity describes node affinity scheduling rules for the pod.
    *
    * @schema io.k8s.api.core.v1.Affinity#nodeAffinity
    */
   readonly nodeAffinity?: NodeAffinity;
 
   /**
-   * Describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
+   * podAffinity describes pod affinity scheduling rules (e.g. co-locate this pod in the same node, zone, etc. as some other pod(s)).
    *
    * @schema io.k8s.api.core.v1.Affinity#podAffinity
    */
   readonly podAffinity?: PodAffinity;
 
   /**
-   * Describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
+   * podAntiAffinity describes pod anti-affinity scheduling rules (e.g. avoid putting this pod in the same node, zone, etc. as some other pod(s)).
    *
    * @schema io.k8s.api.core.v1.Affinity#podAntiAffinity
    */
@@ -29124,42 +28552,49 @@ export function toJson_Affinity(obj: Affinity | undefined): Record<string, any> 
  */
 export interface Container {
   /**
-   * Arguments to the entrypoint. The container image's CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container's environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+   * args are the arguments to the entrypoint. The container image's CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container's environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
    *
    * @schema io.k8s.api.core.v1.Container#args
    */
   readonly args?: string[];
 
   /**
-   * Entrypoint array. Not executed within a shell. The container image's ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container's environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+   * command is the entrypoint array. Not executed within a shell. The container image's ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container's environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
    *
    * @schema io.k8s.api.core.v1.Container#command
    */
   readonly command?: string[];
 
   /**
-   * List of environment variables to set in the container. Cannot be updated.
+   * env is the list of environment variables to set in the container. Cannot be updated.
    *
    * @schema io.k8s.api.core.v1.Container#env
    */
   readonly env?: EnvVar[];
 
   /**
-   * List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except '='. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
+   * envFrom is the list of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except '='. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
    *
    * @schema io.k8s.api.core.v1.Container#envFrom
    */
   readonly envFrom?: EnvFromSource[];
 
   /**
-   * Container image name. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.
+   * hostCgroupNamespace specifies whether the container uses the host's cgroup namespace. If true, the container shares the cgroup namespace with the host, so cgroups other than the container's own cgroup are visible to the container. If false, a new cgroup namespace rooted at the container's own cgroup is created for the container. If unset, the container runtime selects the behavior. Must not be set to true when the pod uses user namespaces (spec.hostUsers is false). Must not be set to true with securityContext.cgroupOptions.mountMode set to ReadWrite, unless securityContext.privileged is true. Must not be set when spec.os.name is windows. The runtime handler must support cgroup namespaces, otherwise the container will fail to start. Cannot be updated.
+   *
+   * @schema io.k8s.api.core.v1.Container#hostCgroupNamespace
+   */
+  readonly hostCgroupNamespace?: boolean;
+
+  /**
+   * image is the container image name. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.
    *
    * @schema io.k8s.api.core.v1.Container#image
    */
   readonly image?: string;
 
   /**
-   * Image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
+   * imagePullPolicy is the image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
    *
    * @default Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
    * @schema io.k8s.api.core.v1.Container#imagePullPolicy
@@ -29167,84 +28602,84 @@ export interface Container {
   readonly imagePullPolicy?: string;
 
   /**
-   * Actions that the management system should take in response to container lifecycle events. Cannot be updated.
+   * lifecycle are the actions that the management system should take in response to container lifecycle events. Cannot be updated.
    *
    * @schema io.k8s.api.core.v1.Container#lifecycle
    */
   readonly lifecycle?: Lifecycle;
 
   /**
-   * Periodic probe of container liveness. Container will be restarted if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+   * livenessProbe is the periodic probe of container liveness. Container will be restarted if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
    *
    * @schema io.k8s.api.core.v1.Container#livenessProbe
    */
   readonly livenessProbe?: Probe;
 
   /**
-   * Name of the container specified as a DNS_LABEL. Each container in a pod must have a unique name (DNS_LABEL). Cannot be updated.
+   * name of the container specified as a DNS_LABEL. Each container in a pod must have a unique name (DNS_LABEL). Cannot be updated.
    *
    * @schema io.k8s.api.core.v1.Container#name
    */
   readonly name: string;
 
   /**
-   * List of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default "0.0.0.0" address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
+   * ports is the list of ports to expose from the container. Not specifying a port here DOES NOT prevent that port from being exposed. Any port which is listening on the default "0.0.0.0" address inside a container will be accessible from the network. Modifying this array with strategic merge patch may corrupt the data. For more information See https://github.com/kubernetes/kubernetes/issues/108255. Cannot be updated.
    *
    * @schema io.k8s.api.core.v1.Container#ports
    */
   readonly ports?: ContainerPort[];
 
   /**
-   * Periodic probe of container service readiness. Container will be removed from service endpoints if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+   * readinessProbe is the periodic probe of container service readiness. Container will be removed from service endpoints if the probe fails. Cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
    *
    * @schema io.k8s.api.core.v1.Container#readinessProbe
    */
   readonly readinessProbe?: Probe;
 
   /**
-   * Resources resize policy for the container. This field cannot be set on ephemeral containers.
+   * resizePolicy is the resize policy for the container. This field cannot be set on ephemeral containers.
    *
    * @schema io.k8s.api.core.v1.Container#resizePolicy
    */
   readonly resizePolicy?: ContainerResizePolicy[];
 
   /**
-   * Compute Resources required by this container. Cannot be updated. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+   * resources is the compute Resources required by this container. Cannot be updated. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
    *
    * @schema io.k8s.api.core.v1.Container#resources
    */
   readonly resources?: ResourceRequirements;
 
   /**
-   * RestartPolicy defines the restart behavior of individual containers in a pod. This overrides the pod-level restart policy. When this field is not specified, the restart behavior is defined by the Pod's restart policy and the container type. Additionally, setting the RestartPolicy as "Always" for the init container will have the following effect: this init container will be continually restarted on exit until all regular containers have terminated. Once all regular containers have completed, all init containers with restartPolicy "Always" will be shut down. This lifecycle differs from normal init containers and is often referred to as a "sidecar" container. Although this init container still starts in the init container sequence, it does not wait for the container to complete before proceeding to the next init container. Instead, the next init container starts immediately after this init container is started, or after any startupProbe has successfully completed.
+   * restartPolicy defines the restart behavior of individual containers in a pod. This overrides the pod-level restart policy. When this field is not specified, the restart behavior is defined by the Pod's restart policy and the container type. Additionally, setting the RestartPolicy as "Always" for the init container will have the following effect: this init container will be continually restarted on exit until all regular containers have terminated. Once all regular containers have completed, all init containers with restartPolicy "Always" will be shut down. This lifecycle differs from normal init containers and is often referred to as a "sidecar" container. Although this init container still starts in the init container sequence, it does not wait for the container to complete before proceeding to the next init container. Instead, the next init container starts immediately after this init container is started, or after any startupProbe has successfully completed.
    *
    * @schema io.k8s.api.core.v1.Container#restartPolicy
    */
   readonly restartPolicy?: string;
 
   /**
-   * Represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod's RestartPolicy.
+   * restartPolicyRules represents a list of rules to be checked to determine if the container should be restarted on exit. The rules are evaluated in order. Once a rule matches a container exit condition, the remaining rules are ignored. If no rule matches the container exit condition, the Container-level restart policy determines the whether the container is restarted or not. Constraints on the rules: - At most 20 rules are allowed. - Rules can have the same action. - Identical rules are not forbidden in validations. When rules are specified, container MUST set RestartPolicy explicitly even it if matches the Pod's RestartPolicy.
    *
    * @schema io.k8s.api.core.v1.Container#restartPolicyRules
    */
   readonly restartPolicyRules?: ContainerRestartRule[];
 
   /**
-   * SecurityContext defines the security options the container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext. More info: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+   * securityContext defines the security options the container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext. More info: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
    *
    * @schema io.k8s.api.core.v1.Container#securityContext
    */
   readonly securityContext?: SecurityContext;
 
   /**
-   * StartupProbe indicates that the Pod has successfully initialized. If specified, no other probes are executed until this completes successfully. If this probe fails, the Pod will be restarted, just as if the livenessProbe failed. This can be used to provide different probe parameters at the beginning of a Pod's lifecycle, when it might take a long time to load data or warm a cache, than during steady-state operation. This cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+   * startupProbe indicates that the Pod has successfully initialized. If specified, no other probes are executed until this completes successfully. If this probe fails, the Pod will be restarted, just as if the livenessProbe failed. This can be used to provide different probe parameters at the beginning of a Pod's lifecycle, when it might take a long time to load data or warm a cache, than during steady-state operation. This cannot be updated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
    *
    * @schema io.k8s.api.core.v1.Container#startupProbe
    */
   readonly startupProbe?: Probe;
 
   /**
-   * Whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
+   * stdin indicates whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
    *
    * @default false.
    * @schema io.k8s.api.core.v1.Container#stdin
@@ -29252,7 +28687,7 @@ export interface Container {
   readonly stdin?: boolean;
 
   /**
-   * Whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
+   * stdinOnce indicates whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
    *
    * @default false
    * @schema io.k8s.api.core.v1.Container#stdinOnce
@@ -29260,7 +28695,7 @@ export interface Container {
   readonly stdinOnce?: boolean;
 
   /**
-   * Optional: Path at which the file to which the container's termination message will be written is mounted into the container's filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
+   * terminationMessagePath is the optional path at which the file to which the container's termination message will be written is mounted into the container's filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
    *
    * @default dev/termination-log. Cannot be updated.
    * @schema io.k8s.api.core.v1.Container#terminationMessagePath
@@ -29268,7 +28703,7 @@ export interface Container {
   readonly terminationMessagePath?: string;
 
   /**
-   * Indicate how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
+   * terminationMessagePolicy indicates how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
    *
    * @default File. Cannot be updated.
    * @schema io.k8s.api.core.v1.Container#terminationMessagePolicy
@@ -29276,7 +28711,7 @@ export interface Container {
   readonly terminationMessagePolicy?: string;
 
   /**
-   * Whether this container should allocate a TTY for itself, also requires 'stdin' to be true. Default is false.
+   * tty indicates whether this container should allocate a TTY for itself, also requires 'stdin' to be true. Default is false.
    *
    * @default false.
    * @schema io.k8s.api.core.v1.Container#tty
@@ -29291,14 +28726,14 @@ export interface Container {
   readonly volumeDevices?: VolumeDevice[];
 
   /**
-   * Pod volumes to mount into the container's filesystem. Cannot be updated.
+   * volumeMounts are the pod volumes to mount into the container's filesystem. Cannot be updated.
    *
    * @schema io.k8s.api.core.v1.Container#volumeMounts
    */
   readonly volumeMounts?: VolumeMount[];
 
   /**
-   * Container's working directory. If not specified, the container runtime's default will be used, which might be configured in the container image. Cannot be updated.
+   * workingDir is the Container's working directory. If not specified, the container runtime's default will be used, which might be configured in the container image. Cannot be updated.
    *
    * @schema io.k8s.api.core.v1.Container#workingDir
    */
@@ -29316,6 +28751,7 @@ export function toJson_Container(obj: Container | undefined): Record<string, any
     'command': obj.command?.map(y => y),
     'env': obj.env?.map(y => toJson_EnvVar(y)),
     'envFrom': obj.envFrom?.map(y => toJson_EnvFromSource(y)),
+    'hostCgroupNamespace': obj.hostCgroupNamespace,
     'image': obj.image,
     'imagePullPolicy': obj.imagePullPolicy,
     'lifecycle': toJson_Lifecycle(obj.lifecycle),
@@ -29350,21 +28786,21 @@ export function toJson_Container(obj: Container | undefined): Record<string, any
  */
 export interface PodDnsConfig {
   /**
-   * A list of DNS name server IP addresses. This will be appended to the base nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
+   * nameservers is a list of DNS name server IP addresses. This will be appended to the base nameservers generated from DNSPolicy. Duplicated nameservers will be removed.
    *
    * @schema io.k8s.api.core.v1.PodDNSConfig#nameservers
    */
   readonly nameservers?: string[];
 
   /**
-   * A list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.
+   * options is a list of DNS resolver options. This will be merged with the base options generated from DNSPolicy. Duplicated entries will be removed. Resolution options given in Options will override those that appear in the base DNSPolicy.
    *
    * @schema io.k8s.api.core.v1.PodDNSConfig#options
    */
   readonly options?: PodDnsConfigOption[];
 
   /**
-   * A list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed.
+   * searches is a list of DNS search domains for host-name lookup. This will be appended to the base search paths generated from DNSPolicy. Duplicated search paths will be removed.
    *
    * @schema io.k8s.api.core.v1.PodDNSConfig#searches
    */
@@ -29396,42 +28832,49 @@ export function toJson_PodDnsConfig(obj: PodDnsConfig | undefined): Record<strin
  */
 export interface EphemeralContainer {
   /**
-   * Arguments to the entrypoint. The image's CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container's environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+   * args are the arguments to the entrypoint. The image's CMD is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container's environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#args
    */
   readonly args?: string[];
 
   /**
-   * Entrypoint array. Not executed within a shell. The image's ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container's environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
+   * command is the entrypoint array. Not executed within a shell. The image's ENTRYPOINT is used if this is not provided. Variable references $(VAR_NAME) are expanded using the container's environment. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Cannot be updated. More info: https://kubernetes.io/docs/tasks/inject-data-application/define-command-argument-container/#running-a-command-in-a-shell
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#command
    */
   readonly command?: string[];
 
   /**
-   * List of environment variables to set in the container. Cannot be updated.
+   * env is the list of environment variables to set in the container. Cannot be updated.
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#env
    */
   readonly env?: EnvVar[];
 
   /**
-   * List of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except '='. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
+   * envFrom is the list of sources to populate environment variables in the container. The keys defined within a source may consist of any printable ASCII characters except '='. When a key exists in multiple sources, the value associated with the last source will take precedence. Values defined by an Env with a duplicate key will take precedence. Cannot be updated.
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#envFrom
    */
   readonly envFrom?: EnvFromSource[];
 
   /**
-   * Container image name. More info: https://kubernetes.io/docs/concepts/containers/images
+   * hostCgroupNamespace is not allowed for ephemeral containers.
+   *
+   * @schema io.k8s.api.core.v1.EphemeralContainer#hostCgroupNamespace
+   */
+  readonly hostCgroupNamespace?: boolean;
+
+  /**
+   * image is the container image name. More info: https://kubernetes.io/docs/concepts/containers/images
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#image
    */
   readonly image?: string;
 
   /**
-   * Image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
+   * imagePullPolicy is the image pull policy. One of Always, Never, IfNotPresent. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
    *
    * @default Always if :latest tag is specified, or IfNotPresent otherwise. Cannot be updated. More info: https://kubernetes.io/docs/concepts/containers/images#updating-images
    * @schema io.k8s.api.core.v1.EphemeralContainer#imagePullPolicy
@@ -29439,84 +28882,84 @@ export interface EphemeralContainer {
   readonly imagePullPolicy?: string;
 
   /**
-   * Lifecycle is not allowed for ephemeral containers.
+   * lifecycle is not allowed for ephemeral containers.
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#lifecycle
    */
   readonly lifecycle?: Lifecycle;
 
   /**
-   * Probes are not allowed for ephemeral containers.
+   * livenessProbe is not allowed for ephemeral containers.
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#livenessProbe
    */
   readonly livenessProbe?: Probe;
 
   /**
-   * Name of the ephemeral container specified as a DNS_LABEL. This name must be unique among all containers, init containers and ephemeral containers.
+   * name of the ephemeral container specified as a DNS_LABEL. This name must be unique among all containers, init containers and ephemeral containers.
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#name
    */
   readonly name: string;
 
   /**
-   * Ports are not allowed for ephemeral containers.
+   * ports are not allowed for ephemeral containers.
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#ports
    */
   readonly ports?: ContainerPort[];
 
   /**
-   * Probes are not allowed for ephemeral containers.
+   * readinessProbe is not allowed for ephemeral containers.
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#readinessProbe
    */
   readonly readinessProbe?: Probe;
 
   /**
-   * Resources resize policy for the container.
+   * resizePolicy is the resources resize policy for the container.
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#resizePolicy
    */
   readonly resizePolicy?: ContainerResizePolicy[];
 
   /**
-   * Resources are not allowed for ephemeral containers. Ephemeral containers use spare resources already allocated to the pod.
+   * resources are not allowed for ephemeral containers. Ephemeral containers use spare resources already allocated to the pod.
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#resources
    */
   readonly resources?: ResourceRequirements;
 
   /**
-   * Restart policy for the container to manage the restart behavior of each container within a pod. You cannot set this field on ephemeral containers.
+   * restartPolicy is the restart policy for the container to manage the restart behavior of each container within a pod. You cannot set this field on ephemeral containers.
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#restartPolicy
    */
   readonly restartPolicy?: string;
 
   /**
-   * Represents a list of rules to be checked to determine if the container should be restarted on exit. You cannot set this field on ephemeral containers.
+   * restartPolicyRules represents a list of rules to be checked to determine if the container should be restarted on exit. You cannot set this field on ephemeral containers.
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#restartPolicyRules
    */
   readonly restartPolicyRules?: ContainerRestartRule[];
 
   /**
-   * Optional: SecurityContext defines the security options the ephemeral container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext.
+   * securityContext is optional: SecurityContext defines the security options the ephemeral container should be run with. If set, the fields of SecurityContext override the equivalent fields of PodSecurityContext.
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#securityContext
    */
   readonly securityContext?: SecurityContext;
 
   /**
-   * Probes are not allowed for ephemeral containers.
+   * startupProbe is not allowed for ephemeral containers.
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#startupProbe
    */
   readonly startupProbe?: Probe;
 
   /**
-   * Whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
+   * stdin indicates whether this container should allocate a buffer for stdin in the container runtime. If this is not set, reads from stdin in the container will always result in EOF. Default is false.
    *
    * @default false.
    * @schema io.k8s.api.core.v1.EphemeralContainer#stdin
@@ -29524,7 +28967,7 @@ export interface EphemeralContainer {
   readonly stdin?: boolean;
 
   /**
-   * Whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
+   * stdinOnce indicates whether the container runtime should close the stdin channel after it has been opened by a single attach. When stdin is true the stdin stream will remain open across multiple attach sessions. If stdinOnce is set to true, stdin is opened on container start, is empty until the first client attaches to stdin, and then remains open and accepts data until the client disconnects, at which time stdin is closed and remains closed until the container is restarted. If this flag is false, a container processes that reads from stdin will never receive an EOF. Default is false
    *
    * @default false
    * @schema io.k8s.api.core.v1.EphemeralContainer#stdinOnce
@@ -29532,7 +28975,7 @@ export interface EphemeralContainer {
   readonly stdinOnce?: boolean;
 
   /**
-   * If set, the name of the container from PodSpec that this ephemeral container targets. The ephemeral container will be run in the namespaces (IPC, PID, etc) of this container. If not set then the ephemeral container uses the namespaces configured in the Pod spec.
+   * targetContainerName if set, the name of the container from PodSpec that this ephemeral container targets. The ephemeral container will be run in the namespaces (IPC, PID, etc) of this container. If not set then the ephemeral container uses the namespaces configured in the Pod spec.
    *
    * The container runtime must implement support for this feature. If the runtime does not support namespace targeting then the result of setting this field is undefined.
    *
@@ -29541,7 +28984,7 @@ export interface EphemeralContainer {
   readonly targetContainerName?: string;
 
   /**
-   * Optional: Path at which the file to which the container's termination message will be written is mounted into the container's filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
+   * terminationMessagePath is the optional path at which the file to which the container's termination message will be written is mounted into the container's filesystem. Message written is intended to be brief final status, such as an assertion failure message. Will be truncated by the node if greater than 4096 bytes. The total message length across all containers will be limited to 12kb. Defaults to /dev/termination-log. Cannot be updated.
    *
    * @default dev/termination-log. Cannot be updated.
    * @schema io.k8s.api.core.v1.EphemeralContainer#terminationMessagePath
@@ -29549,7 +28992,7 @@ export interface EphemeralContainer {
   readonly terminationMessagePath?: string;
 
   /**
-   * Indicate how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
+   * terminationMessagePolicy indicates how the termination message should be populated. File will use the contents of terminationMessagePath to populate the container status message on both success and failure. FallbackToLogsOnError will use the last chunk of container log output if the termination message file is empty and the container exited with an error. The log output is limited to 2048 bytes or 80 lines, whichever is smaller. Defaults to File. Cannot be updated.
    *
    * @default File. Cannot be updated.
    * @schema io.k8s.api.core.v1.EphemeralContainer#terminationMessagePolicy
@@ -29557,7 +29000,7 @@ export interface EphemeralContainer {
   readonly terminationMessagePolicy?: string;
 
   /**
-   * Whether this container should allocate a TTY for itself, also requires 'stdin' to be true. Default is false.
+   * tty indicates whether this container should allocate a TTY for itself, also requires 'stdin' to be true. Default is false.
    *
    * @default false.
    * @schema io.k8s.api.core.v1.EphemeralContainer#tty
@@ -29572,14 +29015,14 @@ export interface EphemeralContainer {
   readonly volumeDevices?: VolumeDevice[];
 
   /**
-   * Pod volumes to mount into the container's filesystem. Subpath mounts are not allowed for ephemeral containers. Cannot be updated.
+   * volumeMounts are the pod volumes to mount into the container's filesystem. Subpath mounts are not allowed for ephemeral containers. Cannot be updated.
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#volumeMounts
    */
   readonly volumeMounts?: VolumeMount[];
 
   /**
-   * Container's working directory. If not specified, the container runtime's default will be used, which might be configured in the container image. Cannot be updated.
+   * workingDir is the container's working directory. If not specified, the container runtime's default will be used, which might be configured in the container image. Cannot be updated.
    *
    * @schema io.k8s.api.core.v1.EphemeralContainer#workingDir
    */
@@ -29597,6 +29040,7 @@ export function toJson_EphemeralContainer(obj: EphemeralContainer | undefined): 
     'command': obj.command?.map(y => y),
     'env': obj.env?.map(y => toJson_EnvVar(y)),
     'envFrom': obj.envFrom?.map(y => toJson_EnvFromSource(y)),
+    'hostCgroupNamespace': obj.hostCgroupNamespace,
     'image': obj.image,
     'imagePullPolicy': obj.imagePullPolicy,
     'lifecycle': toJson_Lifecycle(obj.lifecycle),
@@ -29674,14 +29118,14 @@ export function toJson_EvictionResponder(obj: EvictionResponder | undefined): Re
  */
 export interface HostAlias {
   /**
-   * Hostnames for the above IP address.
+   * hostnames for the above IP address.
    *
    * @schema io.k8s.api.core.v1.HostAlias#hostnames
    */
   readonly hostnames?: string[];
 
   /**
-   * IP address of the host file entry.
+   * ip address of the host file entry.
    *
    * @schema io.k8s.api.core.v1.HostAlias#ip
    */
@@ -29710,7 +29154,7 @@ export function toJson_HostAlias(obj: HostAlias | undefined): Record<string, any
  */
 export interface PodOs {
   /**
-   * Name is the name of the operating system. The currently supported values are linux and windows. Additional value may be defined in future and can be one of: https://github.com/opencontainers/runtime-spec/blob/master/config.md#platform-specific-configuration Clients should expect to handle additional values and treat unrecognized values in this field as os: null
+   * name is the name of the operating system. The currently supported values are linux and windows. Additional value may be defined in future and can be one of: https://github.com/opencontainers/runtime-spec/blob/master/config.md#platform-specific-configuration Clients should expect to handle additional values and treat unrecognized values in this field as os: null
    *
    * @schema io.k8s.api.core.v1.PodOS#name
    */
@@ -29738,7 +29182,7 @@ export function toJson_PodOs(obj: PodOs | undefined): Record<string, any> | unde
  */
 export interface PodReadinessGate {
   /**
-   * ConditionType refers to a condition in the pod's condition list with matching type.
+   * conditionType refers to a condition in the pod's condition list with matching type.
    *
    * @schema io.k8s.api.core.v1.PodReadinessGate#conditionType
    */
@@ -29770,14 +29214,14 @@ export function toJson_PodReadinessGate(obj: PodReadinessGate | undefined): Reco
  */
 export interface PodResourceClaim {
   /**
-   * Name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
+   * name uniquely identifies this resource claim inside the pod. This must be a DNS_LABEL.
    *
    * @schema io.k8s.api.core.v1.PodResourceClaim#name
    */
   readonly name: string;
 
   /**
-   * ResourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.
+   * resourceClaimName is the name of a ResourceClaim object in the same namespace as this pod.
    *
    * Exactly one of ResourceClaimName and ResourceClaimTemplateName must be set.
    *
@@ -29786,7 +29230,7 @@ export interface PodResourceClaim {
   readonly resourceClaimName?: string;
 
   /**
-   * ResourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.
+   * resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace as this pod.
    *
    * The template will be used to create a new ResourceClaim, which will be bound to this pod. When this pod is deleted, the ResourceClaim will also be deleted. The pod name and resource name, along with a generated component, will be used to form a unique name for the ResourceClaim, which will be recorded in pod.status.resourceClaimStatuses.
    *
@@ -29824,9 +29268,7 @@ export function toJson_PodResourceClaim(obj: PodResourceClaim | undefined): Reco
  */
 export interface ResourceRequirements {
   /**
-   * Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
-   *
-   * This field depends on the DynamicResourceAllocation feature gate.
+   * claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.
    *
    * This field is immutable. It can only be set for containers.
    *
@@ -29835,14 +29277,16 @@ export interface ResourceRequirements {
   readonly claims?: ResourceClaim[];
 
   /**
-   * Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+   * limits describes the maximum amount of compute resources allowed. For kubelet cgroup enforcement: - cpu and memory: a limit of 0 is treated the same as an unspecified limit. If
+   * neither the container nor the pod specifies a limit, the resource is not limited.
+   * - hugepages: an unspecified limit is treated the same as a limit of 0. More details: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
    *
    * @schema io.k8s.api.core.v1.ResourceRequirements#limits
    */
   readonly limits?: { [key: string]: Quantity };
 
   /**
-   * Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+   * requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. Requests cannot exceed Limits. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
    *
    * @schema io.k8s.api.core.v1.ResourceRequirements#requests
    */
@@ -29872,7 +29316,7 @@ export function toJson_ResourceRequirements(obj: ResourceRequirements | undefine
  */
 export interface PodSchedulingGate {
   /**
-   * Name of the scheduling gate. Each scheduling gate must have a unique name field.
+   * name of the scheduling gate. Each scheduling gate must have a unique name field.
    *
    * @schema io.k8s.api.core.v1.PodSchedulingGate#name
    */
@@ -29900,7 +29344,7 @@ export function toJson_PodSchedulingGate(obj: PodSchedulingGate | undefined): Re
  */
 export interface PodSchedulingGroup {
   /**
-   * PodGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
+   * podGroupName specifies the name of the standalone PodGroup object that represents the runtime instance of this group. Must be a DNS subdomain.
    *
    * @schema io.k8s.api.core.v1.PodSchedulingGroup#podGroupName
    */
@@ -29935,7 +29379,7 @@ export interface PodSecurityContext {
   readonly appArmorProfile?: AppArmorProfile;
 
   /**
-   * A special supplemental group that applies to all containers in a pod. Some volume types allow the Kubelet to change the ownership of that volume to be owned by the pod:
+   * fsGroup is a special supplemental group that applies to all containers in a pod. Some volume types allow the Kubelet to change the ownership of that volume to be owned by the pod:
    *
    * 1. The owning GID will be the FSGroup 2. The setgid bit is set (new files created in the volume will be owned by FSGroup) 3. The permission bits are OR'd with rw-rw----
    *
@@ -29953,21 +29397,21 @@ export interface PodSecurityContext {
   readonly fsGroupChangePolicy?: string;
 
   /**
-   * The GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in SecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence for that container. Note that this field cannot be set when spec.os.name is windows.
+   * runAsGroup is the GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in SecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence for that container. Note that this field cannot be set when spec.os.name is windows.
    *
    * @schema io.k8s.api.core.v1.PodSecurityContext#runAsGroup
    */
   readonly runAsGroup?: number;
 
   /**
-   * Indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in SecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
+   * runAsNonRoot indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in SecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
    *
    * @schema io.k8s.api.core.v1.PodSecurityContext#runAsNonRoot
    */
   readonly runAsNonRoot?: boolean;
 
   /**
-   * The UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in SecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence for that container. Note that this field cannot be set when spec.os.name is windows.
+   * runAsUser is the UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in SecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence for that container. Note that this field cannot be set when spec.os.name is windows.
    *
    * @default user specified in image metadata if unspecified. May also be set in SecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence for that container. Note that this field cannot be set when spec.os.name is windows.
    * @schema io.k8s.api.core.v1.PodSecurityContext#runAsUser
@@ -29992,42 +29436,42 @@ export interface PodSecurityContext {
   readonly seLinuxChangePolicy?: string;
 
   /**
-   * The SELinux context to be applied to all containers. If unspecified, the container runtime will allocate a random SELinux context for each container.  May also be set in SecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence for that container. Note that this field cannot be set when spec.os.name is windows.
+   * seLinuxOptions is the SELinux context to be applied to all containers. If unspecified, the container runtime will allocate a random SELinux context for each container.  May also be set in SecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence for that container. Note that this field cannot be set when spec.os.name is windows.
    *
    * @schema io.k8s.api.core.v1.PodSecurityContext#seLinuxOptions
    */
   readonly seLinuxOptions?: SeLinuxOptions;
 
   /**
-   * The seccomp options to use by the containers in this pod. Note that this field cannot be set when spec.os.name is windows.
+   * seccompProfile is the seccomp options to use by the containers in this pod. Note that this field cannot be set when spec.os.name is windows.
    *
    * @schema io.k8s.api.core.v1.PodSecurityContext#seccompProfile
    */
   readonly seccompProfile?: SeccompProfile;
 
   /**
-   * A list of groups applied to the first process run in each container, in addition to the container's primary GID and fsGroup (if specified).  If the SupplementalGroupsPolicy feature is enabled, the supplementalGroupsPolicy field determines whether these are in addition to or instead of any group memberships defined in the container image. If unspecified, no additional groups are added, though group memberships defined in the container image may still be used, depending on the supplementalGroupsPolicy field. Note that this field cannot be set when spec.os.name is windows.
+   * supplementalGroups is a list of groups applied to the first process run in each container, in addition to the container's primary GID and fsGroup (if specified).  If the SupplementalGroupsPolicy feature is enabled, the supplementalGroupsPolicy field determines whether these are in addition to or instead of any group memberships defined in the container image. If unspecified, no additional groups are added, though group memberships defined in the container image may still be used, depending on the supplementalGroupsPolicy field. Note that this field cannot be set when spec.os.name is windows.
    *
    * @schema io.k8s.api.core.v1.PodSecurityContext#supplementalGroups
    */
   readonly supplementalGroups?: number[];
 
   /**
-   * Defines how supplemental groups of the first container processes are calculated. Valid values are "Merge" and "Strict". If not specified, "Merge" is used. (Alpha) Using the field requires the SupplementalGroupsPolicy feature gate to be enabled and the container runtime must implement support for this feature. Note that this field cannot be set when spec.os.name is windows.
+   * supplementalGroupsPolicy defines how supplemental groups of the first container processes are calculated. Valid values are "Merge" and "Strict". If not specified, "Merge" is used. The container runtime must implement support for this feature. Note that this field cannot be set when spec.os.name is windows.
    *
    * @schema io.k8s.api.core.v1.PodSecurityContext#supplementalGroupsPolicy
    */
   readonly supplementalGroupsPolicy?: string;
 
   /**
-   * Sysctls hold a list of namespaced sysctls used for the pod. Pods with unsupported sysctls (by the container runtime) might fail to launch. Note that this field cannot be set when spec.os.name is windows.
+   * sysctls hold a list of namespaced sysctls used for the pod. Pods with unsupported sysctls (by the container runtime) might fail to launch. Note that this field cannot be set when spec.os.name is windows.
    *
    * @schema io.k8s.api.core.v1.PodSecurityContext#sysctls
    */
   readonly sysctls?: Sysctl[];
 
   /**
-   * The Windows specific settings applied to all containers. If unspecified, the options within a container's SecurityContext will be used. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is linux.
+   * windowsOptions is the Windows specific settings applied to all containers. If unspecified, the options within a container's SecurityContext will be used. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is linux.
    *
    * @schema io.k8s.api.core.v1.PodSecurityContext#windowsOptions
    */
@@ -30067,21 +29511,21 @@ export function toJson_PodSecurityContext(obj: PodSecurityContext | undefined): 
  */
 export interface Toleration {
   /**
-   * Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.
+   * effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule, PreferNoSchedule and NoExecute.
    *
    * @schema io.k8s.api.core.v1.Toleration#effect
    */
   readonly effect?: string;
 
   /**
-   * Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys.
+   * key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys.
    *
    * @schema io.k8s.api.core.v1.Toleration#key
    */
   readonly key?: string;
 
   /**
-   * Operator represents a key's relationship to the value. Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category. Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).
+   * operator represents a key's relationship to the value. Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category. Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).
    *
    * @default Equal. Exists is equivalent to wildcard for value, so that a pod can tolerate all taints of a particular category. Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).
    * @schema io.k8s.api.core.v1.Toleration#operator
@@ -30089,14 +29533,14 @@ export interface Toleration {
   readonly operator?: string;
 
   /**
-   * TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system.
+   * tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system.
    *
    * @schema io.k8s.api.core.v1.Toleration#tolerationSeconds
    */
   readonly tolerationSeconds?: number;
 
   /**
-   * Value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string.
+   * value is the taint value the toleration matches to. If the operator is Exists, the value should be empty, otherwise just a regular string.
    *
    * @schema io.k8s.api.core.v1.Toleration#value
    */
@@ -30128,14 +29572,14 @@ export function toJson_Toleration(obj: Toleration | undefined): Record<string, a
  */
 export interface TopologySpreadConstraint {
   /**
-   * LabelSelector is used to find matching pods. Pods that match this label selector are counted to determine the number of pods in their corresponding topology domain.
+   * labelSelector is used to find matching pods. Pods that match this label selector are counted to determine the number of pods in their corresponding topology domain.
    *
    * @schema io.k8s.api.core.v1.TopologySpreadConstraint#labelSelector
    */
   readonly labelSelector?: LabelSelector;
 
   /**
-   * MatchLabelKeys is a set of pod label keys to select the pods over which spreading will be calculated. The keys are used to lookup values from the incoming pod labels, those key-value labels are ANDed with labelSelector to select the group of existing pods over which spreading will be calculated for the incoming pod. The same key is forbidden to exist in both MatchLabelKeys and LabelSelector. MatchLabelKeys cannot be set when LabelSelector isn't set. Keys that don't exist in the incoming pod labels will be ignored. A null or empty list means only match against labelSelector.
+   * matchLabelKeys is a set of pod label keys to select the pods over which spreading will be calculated. The keys are used to lookup values from the incoming pod labels, those key-value labels are ANDed with labelSelector to select the group of existing pods over which spreading will be calculated for the incoming pod. The same key is forbidden to exist in both MatchLabelKeys and LabelSelector. MatchLabelKeys cannot be set when LabelSelector isn't set. Keys that don't exist in the incoming pod labels will be ignored. A null or empty list means only match against labelSelector.
    *
    * This is a beta field and requires the MatchLabelKeysInPodTopologySpread feature gate to be enabled (enabled by default).
    *
@@ -30144,14 +29588,14 @@ export interface TopologySpreadConstraint {
   readonly matchLabelKeys?: string[];
 
   /**
-   * MaxSkew describes the degree to which pods may be unevenly distributed. When `whenUnsatisfiable=DoNotSchedule`, it is the maximum permitted difference between the number of matching pods in the target topology and the global minimum. The global minimum is the minimum number of matching pods in an eligible domain or zero if the number of eligible domains is less than MinDomains. For example, in a 3-zone cluster, MaxSkew is set to 1, and pods with the same labelSelector spread as 2/2/1: In this case, the global minimum is 1. | zone1 | zone2 | zone3 | |  P P  |  P P  |   P   | - if MaxSkew is 1, incoming pod can only be scheduled to zone3 to become 2/2/2; scheduling it onto zone1(zone2) would make the ActualSkew(3-1) on zone1(zone2) violate MaxSkew(1). - if MaxSkew is 2, incoming pod can be scheduled onto any zone. When `whenUnsatisfiable=ScheduleAnyway`, it is used to give higher precedence to topologies that satisfy it. It's a required field. Default value is 1 and 0 is not allowed.
+   * maxSkew describes the degree to which pods may be unevenly distributed. When `whenUnsatisfiable=DoNotSchedule`, it is the maximum permitted difference between the number of matching pods in the target topology and the global minimum. The global minimum is the minimum number of matching pods in an eligible domain or zero if the number of eligible domains is less than MinDomains. For example, in a 3-zone cluster, MaxSkew is set to 1, and pods with the same labelSelector spread as 2/2/1: In this case, the global minimum is 1. | zone1 | zone2 | zone3 | |  P P  |  P P  |   P   | - if MaxSkew is 1, incoming pod can only be scheduled to zone3 to become 2/2/2; scheduling it onto zone1(zone2) would make the ActualSkew(3-1) on zone1(zone2) violate MaxSkew(1). - if MaxSkew is 2, incoming pod can be scheduled onto any zone. When `whenUnsatisfiable=ScheduleAnyway`, it is used to give higher precedence to topologies that satisfy it. It's a required field. Default value is 1 and 0 is not allowed.
    *
    * @schema io.k8s.api.core.v1.TopologySpreadConstraint#maxSkew
    */
   readonly maxSkew: number;
 
   /**
-   * MinDomains indicates a minimum number of eligible domains. When the number of eligible domains with matching topology keys is less than minDomains, Pod Topology Spread treats "global minimum" as 0, and then the calculation of Skew is performed. And when the number of eligible domains with matching topology keys equals or greater than minDomains, this value has no effect on scheduling. As a result, when the number of eligible domains is less than minDomains, scheduler won't schedule more than maxSkew Pods to those domains. If value is nil, the constraint behaves as if MinDomains is equal to 1. Valid values are integers greater than 0. When value is not nil, WhenUnsatisfiable must be DoNotSchedule.
+   * minDomains indicates a minimum number of eligible domains. When the number of eligible domains with matching topology keys is less than minDomains, Pod Topology Spread treats "global minimum" as 0, and then the calculation of Skew is performed. And when the number of eligible domains with matching topology keys equals or greater than minDomains, this value has no effect on scheduling. As a result, when the number of eligible domains is less than minDomains, scheduler won't schedule more than maxSkew Pods to those domains. If value is nil, the constraint behaves as if MinDomains is equal to 1. Valid values are integers greater than 0. When value is not nil, WhenUnsatisfiable must be DoNotSchedule.
    *
    * For example, in a 3-zone cluster, MaxSkew is set to 2, MinDomains is set to 5 and pods with the same labelSelector spread as 2/2/2: | zone1 | zone2 | zone3 | |  P P  |  P P  |  P P  | The number of domains is less than 5(MinDomains), so "global minimum" is treated as 0. In this situation, new pod with the same labelSelector cannot be scheduled, because computed skew will be 3(3 - 0) if new Pod is scheduled to any of the three zones, it will violate MaxSkew.
    *
@@ -30160,7 +29604,7 @@ export interface TopologySpreadConstraint {
   readonly minDomains?: number;
 
   /**
-   * NodeAffinityPolicy indicates how we will treat Pod's nodeAffinity/nodeSelector when calculating pod topology spread skew. Options are: - Honor: only nodes matching nodeAffinity/nodeSelector are included in the calculations. - Ignore: nodeAffinity/nodeSelector are ignored. All nodes are included in the calculations.
+   * nodeAffinityPolicy indicates how we will treat Pod's nodeAffinity/nodeSelector when calculating pod topology spread skew. Options are: - Honor: only nodes matching nodeAffinity/nodeSelector are included in the calculations. - Ignore: nodeAffinity/nodeSelector are ignored. All nodes are included in the calculations.
    *
    * If this value is nil, the behavior is equivalent to the Honor policy.
    *
@@ -30169,7 +29613,7 @@ export interface TopologySpreadConstraint {
   readonly nodeAffinityPolicy?: string;
 
   /**
-   * NodeTaintsPolicy indicates how we will treat node taints when calculating pod topology spread skew. Options are: - Honor: nodes without taints, along with tainted nodes for which the incoming pod has a toleration, are included. - Ignore: node taints are ignored. All nodes are included.
+   * nodeTaintsPolicy indicates how we will treat node taints when calculating pod topology spread skew. Options are: - Honor: nodes without taints, along with tainted nodes for which the incoming pod has a toleration, are included. - Ignore: node taints are ignored. All nodes are included.
    *
    * If this value is nil, the behavior is equivalent to the Ignore policy.
    *
@@ -30178,14 +29622,14 @@ export interface TopologySpreadConstraint {
   readonly nodeTaintsPolicy?: string;
 
   /**
-   * TopologyKey is the key of node labels. Nodes that have a label with this key and identical values are considered to be in the same topology. We consider each <key, value> as a "bucket", and try to put balanced number of pods into each bucket. We define a domain as a particular instance of a topology. Also, we define an eligible domain as a domain whose nodes meet the requirements of nodeAffinityPolicy and nodeTaintsPolicy. e.g. If TopologyKey is "kubernetes.io/hostname", each Node is a domain of that topology. And, if TopologyKey is "topology.kubernetes.io/zone", each zone is a domain of that topology. It's a required field.
+   * topologyKey is the key of node labels. Nodes that have a label with this key and identical values are considered to be in the same topology. We consider each <key, value> as a "bucket", and try to put balanced number of pods into each bucket. We define a domain as a particular instance of a topology. Also, we define an eligible domain as a domain whose nodes meet the requirements of nodeAffinityPolicy and nodeTaintsPolicy. e.g. If TopologyKey is "kubernetes.io/hostname", each Node is a domain of that topology. And, if TopologyKey is "topology.kubernetes.io/zone", each zone is a domain of that topology. It's a required field.
    *
    * @schema io.k8s.api.core.v1.TopologySpreadConstraint#topologyKey
    */
   readonly topologyKey: string;
 
   /**
-   * WhenUnsatisfiable indicates how to deal with a pod if it doesn't satisfy the spread constraint. - DoNotSchedule (default) tells the scheduler not to schedule it. - ScheduleAnyway tells the scheduler to schedule the pod in any location,
+   * whenUnsatisfiable indicates how to deal with a pod if it doesn't satisfy the spread constraint. - DoNotSchedule (default) tells the scheduler not to schedule it. - ScheduleAnyway tells the scheduler to schedule the pod in any location,
    * but giving higher precedence to topologies that would help reduce the
    * skew.
    * A constraint is considered "Unsatisfiable" for an incoming pod if and only if every possible node assignment for that pod would violate "MaxSkew" on some topology. For example, in a 3-zone cluster, MaxSkew is set to 1, and pods with the same labelSelector spread as 3/1/1: | zone1 | zone2 | zone3 | | P P P |   P   |   P   | If WhenUnsatisfiable is set to DoNotSchedule, incoming pod can only be scheduled to zone2(zone3) to become 3/2/1(3/1/2) as ActualSkew(2-1) on zone2(zone3) satisfies MaxSkew(1). In other words, the cluster can still be imbalanced, but scheduler won't make it *more* imbalanced. It's a required field.
@@ -30223,35 +29667,45 @@ export function toJson_TopologySpreadConstraint(obj: TopologySpreadConstraint | 
  */
 export interface Volume {
   /**
-   * awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet's host machine and then exposed to the pod. Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
+   * awsElasticBlockStore represents an AWS Disk resource that is attached to a kubelet's host machine and then exposed to the pod.
+   *
+   * Deprecated: AWSElasticBlockStore is deprecated. All operations for the in-tree awsElasticBlockStore type are redirected to the ebs.csi.aws.com CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
    *
    * @schema io.k8s.api.core.v1.Volume#awsElasticBlockStore
    */
   readonly awsElasticBlockStore?: AwsElasticBlockStoreVolumeSource;
 
   /**
-   * azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod. Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type are redirected to the disk.csi.azure.com CSI driver.
+   * azureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.
+   *
+   * Deprecated: AzureDisk is deprecated. All operations for the in-tree azureDisk type are redirected to the disk.csi.azure.com CSI driver.
    *
    * @schema io.k8s.api.core.v1.Volume#azureDisk
    */
   readonly azureDisk?: AzureDiskVolumeSource;
 
   /**
-   * azureFile represents an Azure File Service mount on the host and bind mount to the pod. Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type are redirected to the file.csi.azure.com CSI driver.
+   * azureFile represents an Azure File Service mount on the host and bind mount to the pod.
+   *
+   * Deprecated: AzureFile is deprecated. All operations for the in-tree azureFile type are redirected to the file.csi.azure.com CSI driver.
    *
    * @schema io.k8s.api.core.v1.Volume#azureFile
    */
   readonly azureFile?: AzureFileVolumeSource;
 
   /**
-   * cephFS represents a Ceph FS mount on the host that shares a pod's lifetime. Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
+   * cephfs represents a Ceph FS mount on the host that shares a pod's lifetime.
+   *
+   * Deprecated: CephFS is deprecated and the in-tree cephfs type is no longer supported.
    *
    * @schema io.k8s.api.core.v1.Volume#cephfs
    */
   readonly cephfs?: CephFsVolumeSource;
 
   /**
-   * cinder represents a cinder volume attached and mounted on kubelets host machine. Deprecated: Cinder is deprecated. All operations for the in-tree cinder type are redirected to the cinder.csi.openstack.org CSI driver. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
+   * cinder represents a cinder volume attached and mounted on kubelets host machine.
+   *
+   * Deprecated: Cinder is deprecated. All operations for the in-tree cinder type are redirected to the cinder.csi.openstack.org CSI driver. More info: https://examples.k8s.io/mysql-cinder-pd/README.md
    *
    * @schema io.k8s.api.core.v1.Volume#cinder
    */
@@ -30313,35 +29767,45 @@ export interface Volume {
   readonly fc?: FcVolumeSource;
 
   /**
-   * flexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin. Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.
+   * flexVolume represents a generic volume resource that is provisioned/attached using an exec based plugin.
+   *
+   * Deprecated: FlexVolume is deprecated. Consider using a CSIDriver instead.
    *
    * @schema io.k8s.api.core.v1.Volume#flexVolume
    */
   readonly flexVolume?: FlexVolumeSource;
 
   /**
-   * flocker represents a Flocker volume attached to a kubelet's host machine. This depends on the Flocker control service being running. Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
+   * flocker represents a Flocker volume attached to a kubelet's host machine. This depends on the Flocker control service being running.
+   *
+   * Deprecated: Flocker is deprecated and the in-tree flocker type is no longer supported.
    *
    * @schema io.k8s.api.core.v1.Volume#flocker
    */
   readonly flocker?: FlockerVolumeSource;
 
   /**
-   * gcePersistentDisk represents a GCE Disk resource that is attached to a kubelet's host machine and then exposed to the pod. Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
+   * gcePersistentDisk represents a GCE Disk resource that is attached to a kubelet's host machine and then exposed to the pod.
+   *
+   * Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree gcePersistentDisk type are redirected to the pd.csi.storage.gke.io CSI driver. More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
    *
    * @schema io.k8s.api.core.v1.Volume#gcePersistentDisk
    */
   readonly gcePersistentDisk?: GcePersistentDiskVolumeSource;
 
   /**
-   * gitRepo represents a git repository at a particular revision. Deprecated: GitRepo is deprecated. To provision a container with a git repo, mount an EmptyDir into an InitContainer that clones the repo using git, then mount the EmptyDir into the Pod's container.
+   * gitRepo represents a git repository at a particular revision.
+   *
+   * Deprecated: GitRepo is deprecated. To provision a container with a git repo, mount an EmptyDir into an InitContainer that clones the repo using git, then mount the EmptyDir into the Pod's container.
    *
    * @schema io.k8s.api.core.v1.Volume#gitRepo
    */
   readonly gitRepo?: GitRepoVolumeSource;
 
   /**
-   * glusterfs represents a Glusterfs mount on the host that shares a pod's lifetime. Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported.
+   * glusterfs represents a Glusterfs mount on the host that shares a pod's lifetime.
+   *
+   * Deprecated: Glusterfs is deprecated and the in-tree glusterfs type is no longer supported.
    *
    * @schema io.k8s.api.core.v1.Volume#glusterfs
    */
@@ -30387,21 +29851,25 @@ export interface Volume {
   readonly nfs?: NfsVolumeSource;
 
   /**
-   * persistentVolumeClaimVolumeSource represents a reference to a PersistentVolumeClaim in the same namespace. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims
+   * persistentVolumeClaim represents a reference to a PersistentVolumeClaim in the same namespace. More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims
    *
    * @schema io.k8s.api.core.v1.Volume#persistentVolumeClaim
    */
   readonly persistentVolumeClaim?: PersistentVolumeClaimVolumeSource;
 
   /**
-   * photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine. Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.
+   * photonPersistentDisk represents a PhotonController persistent disk attached and mounted on kubelets host machine.
+   *
+   * Deprecated: PhotonPersistentDisk is deprecated and the in-tree photonPersistentDisk type is no longer supported.
    *
    * @schema io.k8s.api.core.v1.Volume#photonPersistentDisk
    */
   readonly photonPersistentDisk?: PhotonPersistentDiskVolumeSource;
 
   /**
-   * portworxVolume represents a portworx volume attached and mounted on kubelets host machine. Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver.
+   * portworxVolume represents a portworx volume attached and mounted on kubelets host machine.
+   *
+   * Deprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type are redirected to the pxd.portworx.com CSI driver.
    *
    * @schema io.k8s.api.core.v1.Volume#portworxVolume
    */
@@ -30415,21 +29883,27 @@ export interface Volume {
   readonly projected?: ProjectedVolumeSource;
 
   /**
-   * quobyte represents a Quobyte mount on the host that shares a pod's lifetime. Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
+   * quobyte represents a Quobyte mount on the host that shares a pod's lifetime.
+   *
+   * Deprecated: Quobyte is deprecated and the in-tree quobyte type is no longer supported.
    *
    * @schema io.k8s.api.core.v1.Volume#quobyte
    */
   readonly quobyte?: QuobyteVolumeSource;
 
   /**
-   * rbd represents a Rados Block Device mount on the host that shares a pod's lifetime. Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported.
+   * rbd represents a Rados Block Device mount on the host that shares a pod's lifetime.
+   *
+   * Deprecated: RBD is deprecated and the in-tree rbd type is no longer supported.
    *
    * @schema io.k8s.api.core.v1.Volume#rbd
    */
   readonly rbd?: RbdVolumeSource;
 
   /**
-   * scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes. Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.
+   * scaleIO represents a ScaleIO persistent volume attached and mounted on Kubernetes nodes.
+   *
+   * Deprecated: ScaleIO is deprecated and the in-tree scaleIO type is no longer supported.
    *
    * @schema io.k8s.api.core.v1.Volume#scaleIO
    */
@@ -30443,14 +29917,18 @@ export interface Volume {
   readonly secret?: SecretVolumeSource;
 
   /**
-   * storageOS represents a StorageOS volume attached and mounted on Kubernetes nodes. Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported.
+   * storageos represents a StorageOS volume attached and mounted on Kubernetes nodes.
+   *
+   * Deprecated: StorageOS is deprecated and the in-tree storageos type is no longer supported.
    *
    * @schema io.k8s.api.core.v1.Volume#storageos
    */
   readonly storageos?: StorageOsVolumeSource;
 
   /**
-   * vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine. Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type are redirected to the csi.vsphere.vmware.com CSI driver.
+   * vsphereVolume represents a vSphere volume attached and mounted on kubelets host machine.
+   *
+   * Deprecated: VsphereVolume is deprecated. All operations for the in-tree vsphereVolume type are redirected to the csi.vsphere.vmware.com CSI driver.
    *
    * @schema io.k8s.api.core.v1.Volume#vsphereVolume
    */
@@ -30508,7 +29986,7 @@ export function toJson_Volume(obj: Volume | undefined): Record<string, any> | un
  */
 export interface ScopeSelector {
   /**
-   * A list of scope selector requirements by scope of the resources.
+   * matchExpressions is a list of scope selector requirements by scope of the resources.
    *
    * @schema io.k8s.api.core.v1.ScopeSelector#matchExpressions
    */
@@ -30536,7 +30014,7 @@ export function toJson_ScopeSelector(obj: ScopeSelector | undefined): Record<str
  */
 export interface ServicePort {
   /**
-   * The application protocol for this port. This is used as a hint for implementations to offer richer behavior for protocols that they understand. This field follows standard Kubernetes label syntax. Valid values are either:
+   * appProtocol is the application protocol for this port. This is used as a hint for implementations to offer richer behavior for protocols that they understand. This field follows standard Kubernetes label syntax. Valid values are either:
    *
    * * Un-prefixed protocol names - reserved for IANA standard service names (as per RFC-6335 and https://www.iana.org/assignments/service-names).
    *
@@ -30552,28 +30030,28 @@ export interface ServicePort {
   readonly appProtocol?: string;
 
   /**
-   * The name of this port within the service. This must be a DNS_LABEL. All ports within a ServiceSpec must have unique names. When considering the endpoints for a Service, this must match the 'name' field in the EndpointPort. Optional if only one ServicePort is defined on this service.
+   * name is the name of this port within the service. This must be a DNS_LABEL. All ports within a ServiceSpec must have unique names. When considering the endpoints for a Service, this must match the 'name' field in the EndpointPort. Optional if only one ServicePort is defined on this service.
    *
    * @schema io.k8s.api.core.v1.ServicePort#name
    */
   readonly name?: string;
 
   /**
-   * The port on each node on which this service is exposed when type is NodePort or LoadBalancer.  Usually assigned by the system. If a value is specified, in-range, and not in use it will be used, otherwise the operation will fail.  If not specified, a port will be allocated if this Service requires one.  If this field is specified when creating a Service which does not need it, creation will fail. This field will be wiped when updating a Service to no longer need it (e.g. changing type from NodePort to ClusterIP). More info: https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport
+   * nodePort is the port on each node on which this service is exposed when type is NodePort or LoadBalancer.  Usually assigned by the system. If a value is specified, in-range, and not in use it will be used, otherwise the operation will fail.  If not specified, a port will be allocated if this Service requires one.  If this field is specified when creating a Service which does not need it, creation will fail. This field will be wiped when updating a Service to no longer need it (e.g. changing type from NodePort to ClusterIP). More info: https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport
    *
    * @schema io.k8s.api.core.v1.ServicePort#nodePort
    */
   readonly nodePort?: number;
 
   /**
-   * The port that will be exposed by this service.
+   * port is the port that will be exposed by this service.
    *
    * @schema io.k8s.api.core.v1.ServicePort#port
    */
   readonly port: number;
 
   /**
-   * The IP protocol for this port. Supports "TCP", "UDP", and "SCTP". Default is TCP.
+   * protocol is the IP protocol for this port. Supports "TCP", "UDP", and "SCTP". Default is TCP.
    *
    * @default TCP.
    * @schema io.k8s.api.core.v1.ServicePort#protocol
@@ -30581,7 +30059,7 @@ export interface ServicePort {
   readonly protocol?: string;
 
   /**
-   * Number or name of the port to access on the pods targeted by the service. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. If this is a string, it will be looked up as a named port in the target Pod's container ports. If this is not specified, the value of the 'port' field is used (an identity map). This field is ignored for services with clusterIP=None, and should be omitted or set equal to the 'port' field. More info: https://kubernetes.io/docs/concepts/services-networking/service/#defining-a-service
+   * targetPort is the number or name of the port to access on the pods targeted by the service. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME. If this is a string, it will be looked up as a named port in the target Pod's container ports. If this is not specified, the value of the 'port' field is used (an identity map). This field is ignored for services with clusterIP=None, and should be omitted or set equal to the 'port' field. More info: https://kubernetes.io/docs/concepts/services-networking/service/#defining-a-service
    *
    * @schema io.k8s.api.core.v1.ServicePort#targetPort
    */
@@ -30722,7 +30200,7 @@ export function toJson_EndpointHints(obj: EndpointHints | undefined): Record<str
  */
 export interface FlowDistinguisherMethod {
   /**
-   * `type` is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
+   * type is the type of flow distinguisher method The supported types are "ByUser" and "ByNamespace". Required.
    *
    * @schema io.k8s.api.flowcontrol.v1.FlowDistinguisherMethod#type
    */
@@ -30750,7 +30228,7 @@ export function toJson_FlowDistinguisherMethod(obj: FlowDistinguisherMethod | un
  */
 export interface PriorityLevelConfigurationReference {
   /**
-   * `name` is the name of the priority level configuration being referenced Required.
+   * name is the name of the priority level configuration being referenced Required.
    *
    * @schema io.k8s.api.flowcontrol.v1.PriorityLevelConfigurationReference#name
    */
@@ -30778,14 +30256,14 @@ export function toJson_PriorityLevelConfigurationReference(obj: PriorityLevelCon
  */
 export interface PolicyRulesWithSubjects {
   /**
-   * `nonResourceRules` is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
+   * nonResourceRules is a list of NonResourcePolicyRules that identify matching requests according to their verb and the target non-resource URL.
    *
    * @schema io.k8s.api.flowcontrol.v1.PolicyRulesWithSubjects#nonResourceRules
    */
   readonly nonResourceRules?: NonResourcePolicyRule[];
 
   /**
-   * `resourceRules` is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
+   * resourceRules is a slice of ResourcePolicyRules that identify matching requests according to their verb and the target resource. At least one of `resourceRules` and `nonResourceRules` has to be non-empty.
    *
    * @schema io.k8s.api.flowcontrol.v1.PolicyRulesWithSubjects#resourceRules
    */
@@ -30822,7 +30300,7 @@ export function toJson_PolicyRulesWithSubjects(obj: PolicyRulesWithSubjects | un
  */
 export interface ExemptPriorityLevelConfiguration {
   /**
-   * `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+   * lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels.  This value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
    *
    * LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
    *
@@ -30831,7 +30309,7 @@ export interface ExemptPriorityLevelConfiguration {
   readonly lendablePercent?: number;
 
   /**
-   * `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
+   * nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats nominally reserved for this priority level. This DOES NOT limit the dispatching from this priority level but affects the other priority levels through the borrowing mechanism. The server's concurrency limit (ServerCL) is divided among all the priority levels in proportion to their NCS values:
    *
    * NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
    *
@@ -30866,7 +30344,7 @@ export function toJson_ExemptPriorityLevelConfiguration(obj: ExemptPriorityLevel
  */
 export interface LimitedPriorityLevelConfiguration {
   /**
-   * `borrowingLimitPercent`, if present, configures a limit on how many seats this priority level can borrow from other priority levels. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
+   * borrowingLimitPercent configures a limit on how many seats this priority level can borrow from other priority levels, if present. The limit is known as this level's BorrowingConcurrencyLimit (BorrowingCL) and is a limit on the total number of seats that this level may borrow at any one time. This field holds the ratio of that limit to the level's nominal concurrency limit. When this field is non-nil, it must hold a non-negative integer and the limit is calculated as follows.
    *
    * BorrowingCL(i) = round( NominalCL(i) * borrowingLimitPercent(i)/100.0 )
    *
@@ -30877,7 +30355,7 @@ export interface LimitedPriorityLevelConfiguration {
   readonly borrowingLimitPercent?: number;
 
   /**
-   * `lendablePercent` prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
+   * lendablePercent prescribes the fraction of the level's NominalCL that can be borrowed by other priority levels. The value of this field must be between 0 and 100, inclusive, and it defaults to 0. The number of seats that other levels can borrow from this level, known as this level's LendableConcurrencyLimit (LendableCL), is defined as follows.
    *
    * LendableCL(i) = round( NominalCL(i) * lendablePercent(i)/100.0 )
    *
@@ -30886,14 +30364,14 @@ export interface LimitedPriorityLevelConfiguration {
   readonly lendablePercent?: number;
 
   /**
-   * `limitResponse` indicates what to do with requests that can not be executed right now
+   * limitResponse indicates what to do with requests that can not be executed right now
    *
    * @schema io.k8s.api.flowcontrol.v1.LimitedPriorityLevelConfiguration#limitResponse
    */
   readonly limitResponse: LimitResponse;
 
   /**
-   * `nominalConcurrencyShares` (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
+   * nominalConcurrencyShares (NCS) contributes to the computation of the NominalConcurrencyLimit (NominalCL) of this level. This is the number of execution seats available at this priority level. This is used both for requests dispatched from this priority level as well as requests dispatched from other priority levels borrowing seats from this level. The server's concurrency limit (ServerCL) is divided among the Limited priority levels in proportion to their NCS values:
    *
    * NominalCL(i)  = ceil( ServerCL * NCS(i) / sum_ncs ) sum_ncs = sum[priority level k] NCS(k)
    *
@@ -31348,7 +30826,7 @@ export class IntOrString {
  */
 export interface DeviceClassConfiguration {
   /**
-   * Opaque provides driver-specific configuration parameters.
+   * opaque provides driver-specific configuration parameters.
    *
    * @schema io.k8s.api.resource.v1.DeviceClassConfiguration#opaque
    */
@@ -31370,13 +30848,45 @@ export function toJson_DeviceClassConfiguration(obj: DeviceClassConfiguration | 
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
+ * ExtendedResourceRequest defines fields which the scheduler copies onto the device request it synthesizes for an extended resource.
+ *
+ * @schema io.k8s.api.resource.v1.ExtendedResourceRequest
+ */
+export interface ExtendedResourceRequest {
+  /**
+   * capacity defines the fixed capacity amounts that the scheduler requests on every ResourceClaim it synthesizes to satisfy the extended resource of this class.
+   *
+   * The value is copied, unmodified, onto the capacity of each device request synthesized for this class, so it has the same semantics as DeviceRequest.capacity: it applies to each device allocation. A pod requesting more than one device through the extended resource gets that capacity once per device, not once per pod.
+   *
+   * The devices selected by this class must advertise the referenced capacities. Otherwise the extended resource requests cannot be satisfied, the same way as with a selector that matches no devices.
+   *
+   * @schema io.k8s.api.resource.v1.ExtendedResourceRequest#capacity
+   */
+  readonly capacity?: CapacityRequirements;
+}
+
+/**
+ * Converts an object of type 'ExtendedResourceRequest' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_ExtendedResourceRequest(obj: ExtendedResourceRequest | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'capacity': toJson_CapacityRequirements(obj.capacity),
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
  * DeviceSelector must have exactly one field set.
  *
  * @schema io.k8s.api.resource.v1.DeviceSelector
  */
 export interface DeviceSelector {
   /**
-   * CEL contains a CEL expression for selecting a device.
+   * cel contains a CEL expression for selecting a device.
    *
    * @schema io.k8s.api.resource.v1.DeviceSelector#cel
    */
@@ -31404,7 +30914,16 @@ export function toJson_DeviceSelector(obj: DeviceSelector | undefined): Record<s
  */
 export interface DeviceTaintSelector {
   /**
-   * If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+   * all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+   *
+   * Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+   *
+   * @schema io.k8s.api.resource.v1.DeviceTaintSelector#all
+   */
+  readonly all?: boolean;
+
+  /**
+   * device represents the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
    *
    * Setting also driver and pool may be required to avoid ambiguity, but is not required.
    *
@@ -31413,14 +30932,14 @@ export interface DeviceTaintSelector {
   readonly device?: string;
 
   /**
-   * If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+   * driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
    *
    * @schema io.k8s.api.resource.v1.DeviceTaintSelector#driver
    */
   readonly driver?: string;
 
   /**
-   * If pool is set, only devices in that pool are selected.
+   * pool is the pool name. If pool is set, only devices in that pool are selected.
    *
    * Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
    *
@@ -31436,6 +30955,7 @@ export interface DeviceTaintSelector {
 export function toJson_DeviceTaintSelector(obj: DeviceTaintSelector | undefined): Record<string, any> | undefined {
   if (obj === undefined) { return undefined; }
   const result = {
+    'all': obj.all,
     'device': obj.device,
     'driver': obj.driver,
     'pool': obj.pool,
@@ -31452,7 +30972,7 @@ export function toJson_DeviceTaintSelector(obj: DeviceTaintSelector | undefined)
  */
 export interface DeviceTaint {
   /**
-   * The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+   * effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
    *
    * Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
    *
@@ -31461,14 +30981,14 @@ export interface DeviceTaint {
   readonly effect: string;
 
   /**
-   * The taint key to be applied to a device. Must be a label name.
+   * key is the taint key to be applied to a device. Must be a label name.
    *
    * @schema io.k8s.api.resource.v1.DeviceTaint#key
    */
   readonly key: string;
 
   /**
-   * TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+   * timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
    *
    * In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
    *
@@ -31477,7 +30997,7 @@ export interface DeviceTaint {
   readonly timeAdded?: Date;
 
   /**
-   * The taint value corresponding to the taint key. Must be a label value.
+   * value is the taint value corresponding to the taint key. Must be a label value.
    *
    * @schema io.k8s.api.resource.v1.DeviceTaint#value
    */
@@ -31508,21 +31028,21 @@ export function toJson_DeviceTaint(obj: DeviceTaint | undefined): Record<string,
  */
 export interface DeviceClaim {
   /**
-   * This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+   * config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
    *
    * @schema io.k8s.api.resource.v1.DeviceClaim#config
    */
   readonly config?: DeviceClaimConfiguration[];
 
   /**
-   * These constraints must be satisfied by the set of devices that get allocated for the claim.
+   * constraints must be satisfied by the set of devices that get allocated for the claim.
    *
    * @schema io.k8s.api.resource.v1.DeviceClaim#constraints
    */
   readonly constraints?: DeviceConstraint[];
 
   /**
-   * Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+   * requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
    *
    * @schema io.k8s.api.resource.v1.DeviceClaim#requests
    */
@@ -31552,7 +31072,7 @@ export function toJson_DeviceClaim(obj: DeviceClaim | undefined): Record<string,
  */
 export interface Device {
   /**
-   * AllNodes indicates that all nodes have access to the device.
+   * allNodes indicates that all nodes have access to the device.
    *
    * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
    *
@@ -31561,7 +31081,7 @@ export interface Device {
   readonly allNodes?: boolean;
 
   /**
-   * AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+   * allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
    *
    * If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
    *
@@ -31570,7 +31090,7 @@ export interface Device {
   readonly allowMultipleAllocations?: boolean;
 
   /**
-   * Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+   * attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
    *
    * The maximum number of attributes and capacities combined is 32.
    *
@@ -31579,42 +31099,36 @@ export interface Device {
   readonly attributes?: { [key: string]: DeviceAttribute };
 
   /**
-   * BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+   * bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
    *
    * The maximum number of binding conditions is 4.
    *
    * The conditions must be a valid condition type string.
-   *
-   * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
    *
    * @schema io.k8s.api.resource.v1.Device#bindingConditions
    */
   readonly bindingConditions?: string[];
 
   /**
-   * BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
+   * bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
    *
    * The maximum number of binding failure conditions is 4.
    *
    * The conditions must be a valid condition type string.
-   *
-   * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
    *
    * @schema io.k8s.api.resource.v1.Device#bindingFailureConditions
    */
   readonly bindingFailureConditions?: string[];
 
   /**
-   * BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-   *
-   * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+   * bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
    *
    * @schema io.k8s.api.resource.v1.Device#bindsToNode
    */
   readonly bindsToNode?: boolean;
 
   /**
-   * Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+   * capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
    *
    * The maximum number of attributes and capacities combined is 32.
    *
@@ -31623,7 +31137,7 @@ export interface Device {
   readonly capacity?: { [key: string]: DeviceCapacity };
 
   /**
-   * ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+   * consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
    *
    * There can only be a single entry per counterSet.
    *
@@ -31634,21 +31148,21 @@ export interface Device {
   readonly consumesCounters?: DeviceCounterConsumption[];
 
   /**
-   * Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+   * name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
    *
    * @schema io.k8s.api.resource.v1.Device#name
    */
   readonly name: string;
 
   /**
-   * NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
+   * nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod's claim, the scheduler records these resources in the pod's `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
    *
    * @schema io.k8s.api.resource.v1.Device#nodeAllocatableResources
    */
   readonly nodeAllocatableResources?: { [key: string]: NodeAllocatableResource };
 
   /**
-   * NodeName identifies the node where the device is available.
+   * nodeName identifies the node where the device is available.
    *
    * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
    *
@@ -31657,7 +31171,7 @@ export interface Device {
   readonly nodeName?: string;
 
   /**
-   * NodeSelector defines the nodes where the device is available.
+   * nodeSelector defines the nodes where the device is available.
    *
    * Must use exactly one term.
    *
@@ -31668,7 +31182,7 @@ export interface Device {
   readonly nodeSelector?: NodeSelector;
 
   /**
-   * If specified, these are the driver-defined taints.
+   * taints if specified, these are the driver-defined taints.
    *
    * The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
    *
@@ -31712,7 +31226,7 @@ export function toJson_Device(obj: Device | undefined): Record<string, any> | un
  */
 export interface NodeSelector {
   /**
-   * Required. A list of node selector terms. The terms are ORed.
+   * nodeSelectorTerms is a list of node selector terms. The terms are ORed. Required. A list of node selector terms. The terms are ORed.
    *
    * @schema io.k8s.api.core.v1.NodeSelector#nodeSelectorTerms
    */
@@ -31740,7 +31254,7 @@ export function toJson_NodeSelector(obj: NodeSelector | undefined): Record<strin
  */
 export interface ResourcePool {
   /**
-   * Generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
+   * generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
    *
    * Combined with ResourceSliceCount, this mechanism enables consumers to detect pools which are comprised of multiple ResourceSlices and are in an incomplete state.
    *
@@ -31749,7 +31263,7 @@ export interface ResourcePool {
   readonly generation: number;
 
   /**
-   * Name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
+   * name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
    *
    * It must not be longer than 253 characters and must consist of one or more DNS sub-domains separated by slashes. This field is immutable.
    *
@@ -31758,7 +31272,7 @@ export interface ResourcePool {
   readonly name: string;
 
   /**
-   * ResourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
+   * resourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
    *
    * Consumers can use this to check whether they have seen all ResourceSlices belonging to the same pool.
    *
@@ -31792,7 +31306,7 @@ export function toJson_ResourcePool(obj: ResourcePool | undefined): Record<strin
  */
 export interface CounterSet {
   /**
-   * Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+   * counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
    *
    * The maximum number of counters is 32.
    *
@@ -31801,7 +31315,7 @@ export interface CounterSet {
   readonly counters: { [key: string]: Counter };
 
   /**
-   * Name defines the name of the counter set. It must be a DNS label.
+   * name defines the name of the counter set. It must be a DNS label.
    *
    * @schema io.k8s.api.resource.v1.CounterSet#name
    */
@@ -31830,7 +31344,16 @@ export function toJson_CounterSet(obj: CounterSet | undefined): Record<string, a
  */
 export interface DeviceTaintSelectorV1Alpha3 {
   /**
-   * If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+   * all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+   *
+   * Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+   *
+   * @schema io.k8s.api.resource.v1alpha3.DeviceTaintSelector#all
+   */
+  readonly all?: boolean;
+
+  /**
+   * device is the name of the device. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
    *
    * Setting also driver and pool may be required to avoid ambiguity, but is not required.
    *
@@ -31839,14 +31362,14 @@ export interface DeviceTaintSelectorV1Alpha3 {
   readonly device?: string;
 
   /**
-   * If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+   * driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
    *
    * @schema io.k8s.api.resource.v1alpha3.DeviceTaintSelector#driver
    */
   readonly driver?: string;
 
   /**
-   * If pool is set, only devices in that pool are selected.
+   * pool is the pool name. If pool is set, only devices in that pool are selected.
    *
    * Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
    *
@@ -31862,6 +31385,7 @@ export interface DeviceTaintSelectorV1Alpha3 {
 export function toJson_DeviceTaintSelectorV1Alpha3(obj: DeviceTaintSelectorV1Alpha3 | undefined): Record<string, any> | undefined {
   if (obj === undefined) { return undefined; }
   const result = {
+    'all': obj.all,
     'device': obj.device,
     'driver': obj.driver,
     'pool': obj.pool,
@@ -31878,7 +31402,7 @@ export function toJson_DeviceTaintSelectorV1Alpha3(obj: DeviceTaintSelectorV1Alp
  */
 export interface DeviceTaintV1Alpha3 {
   /**
-   * The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+   * effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
    *
    * Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
    *
@@ -31887,14 +31411,14 @@ export interface DeviceTaintV1Alpha3 {
   readonly effect: string;
 
   /**
-   * The taint key to be applied to a device. Must be a label name.
+   * key is the taint key to be applied to a device. Must be a label name.
    *
    * @schema io.k8s.api.resource.v1alpha3.DeviceTaint#key
    */
   readonly key: string;
 
   /**
-   * TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+   * timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
    *
    * In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
    *
@@ -31903,7 +31427,7 @@ export interface DeviceTaintV1Alpha3 {
   readonly timeAdded?: Date;
 
   /**
-   * The taint value corresponding to the taint key. Must be a label value.
+   * value is the taint value corresponding to the taint key. Must be a label value.
    *
    * @schema io.k8s.api.resource.v1alpha3.DeviceTaint#value
    */
@@ -31930,237 +31454,11 @@ export function toJson_DeviceTaintV1Alpha3(obj: DeviceTaintV1Alpha3 | undefined)
 /**
  * DeviceClassConfiguration is used in DeviceClass.
  *
- * @schema io.k8s.api.resource.v1beta1.DeviceClassConfiguration
- */
-export interface DeviceClassConfigurationV1Beta1 {
-  /**
-   * Opaque provides driver-specific configuration parameters.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceClassConfiguration#opaque
-   */
-  readonly opaque?: OpaqueDeviceConfigurationV1Beta1;
-}
-
-/**
- * Converts an object of type 'DeviceClassConfigurationV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_DeviceClassConfigurationV1Beta1(obj: DeviceClassConfigurationV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'opaque': toJson_OpaqueDeviceConfigurationV1Beta1(obj.opaque),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * DeviceSelector must have exactly one field set.
- *
- * @schema io.k8s.api.resource.v1beta1.DeviceSelector
- */
-export interface DeviceSelectorV1Beta1 {
-  /**
-   * CEL contains a CEL expression for selecting a device.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceSelector#cel
-   */
-  readonly cel?: CelDeviceSelectorV1Beta1;
-}
-
-/**
- * Converts an object of type 'DeviceSelectorV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_DeviceSelectorV1Beta1(obj: DeviceSelectorV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'cel': toJson_CelDeviceSelectorV1Beta1(obj.cel),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * DeviceClaim defines how to request devices with a ResourceClaim.
- *
- * @schema io.k8s.api.resource.v1beta1.DeviceClaim
- */
-export interface DeviceClaimV1Beta1 {
-  /**
-   * This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceClaim#config
-   */
-  readonly config?: DeviceClaimConfigurationV1Beta1[];
-
-  /**
-   * These constraints must be satisfied by the set of devices that get allocated for the claim.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceClaim#constraints
-   */
-  readonly constraints?: DeviceConstraintV1Beta1[];
-
-  /**
-   * Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceClaim#requests
-   */
-  readonly requests?: DeviceRequestV1Beta1[];
-}
-
-/**
- * Converts an object of type 'DeviceClaimV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_DeviceClaimV1Beta1(obj: DeviceClaimV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'config': obj.config?.map(y => toJson_DeviceClaimConfigurationV1Beta1(y)),
-    'constraints': obj.constraints?.map(y => toJson_DeviceConstraintV1Beta1(y)),
-    'requests': obj.requests?.map(y => toJson_DeviceRequestV1Beta1(y)),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * Device represents one individual hardware instance that can be selected based on its attributes. Besides the name, exactly one field must be set.
- *
- * @schema io.k8s.api.resource.v1beta1.Device
- */
-export interface DeviceV1Beta1 {
-  /**
-   * Basic defines one device instance.
-   *
-   * @schema io.k8s.api.resource.v1beta1.Device#basic
-   */
-  readonly basic?: BasicDeviceV1Beta1;
-
-  /**
-   * Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
-   *
-   * @schema io.k8s.api.resource.v1beta1.Device#name
-   */
-  readonly name: string;
-}
-
-/**
- * Converts an object of type 'DeviceV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_DeviceV1Beta1(obj: DeviceV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'basic': toJson_BasicDeviceV1Beta1(obj.basic),
-    'name': obj.name,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * ResourcePool describes the pool that ResourceSlices belong to.
- *
- * @schema io.k8s.api.resource.v1beta1.ResourcePool
- */
-export interface ResourcePoolV1Beta1 {
-  /**
-   * Generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
-   *
-   * Combined with ResourceSliceCount, this mechanism enables consumers to detect pools which are comprised of multiple ResourceSlices and are in an incomplete state.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourcePool#generation
-   */
-  readonly generation: number;
-
-  /**
-   * Name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
-   *
-   * It must not be longer than 253 characters and must consist of one or more DNS sub-domains separated by slashes. This field is immutable.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourcePool#name
-   */
-  readonly name: string;
-
-  /**
-   * ResourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
-   *
-   * Consumers can use this to check whether they have seen all ResourceSlices belonging to the same pool.
-   *
-   * @schema io.k8s.api.resource.v1beta1.ResourcePool#resourceSliceCount
-   */
-  readonly resourceSliceCount: number;
-}
-
-/**
- * Converts an object of type 'ResourcePoolV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_ResourcePoolV1Beta1(obj: ResourcePoolV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'generation': obj.generation,
-    'name': obj.name,
-    'resourceSliceCount': obj.resourceSliceCount,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * CounterSet defines a named set of counters that are available to be used by devices defined in the ResourcePool.
- *
- * The counters are not allocatable by themselves, but can be referenced by devices. When a device is allocated, the portion of counters it uses will no longer be available for use by other devices.
- *
- * @schema io.k8s.api.resource.v1beta1.CounterSet
- */
-export interface CounterSetV1Beta1 {
-  /**
-   * Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
-   *
-   * The maximum number of counters is 32.
-   *
-   * @schema io.k8s.api.resource.v1beta1.CounterSet#counters
-   */
-  readonly counters: { [key: string]: CounterV1Beta1 };
-
-  /**
-   * Name defines the name of the counter set. It must be a DNS label.
-   *
-   * @schema io.k8s.api.resource.v1beta1.CounterSet#name
-   */
-  readonly name: string;
-}
-
-/**
- * Converts an object of type 'CounterSetV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_CounterSetV1Beta1(obj: CounterSetV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'counters': ((obj.counters) === undefined) ? undefined : (Object.entries(obj.counters).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: toJson_CounterV1Beta1(i[1]) }), {})),
-    'name': obj.name,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * DeviceClassConfiguration is used in DeviceClass.
- *
  * @schema io.k8s.api.resource.v1beta2.DeviceClassConfiguration
  */
 export interface DeviceClassConfigurationV1Beta2 {
   /**
-   * Opaque provides driver-specific configuration parameters.
+   * opaque provides driver-specific configuration parameters.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceClassConfiguration#opaque
    */
@@ -32182,13 +31480,45 @@ export function toJson_DeviceClassConfigurationV1Beta2(obj: DeviceClassConfigura
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
+ * ExtendedResourceRequest defines fields which the scheduler copies onto the device request it synthesizes for an extended resource.
+ *
+ * @schema io.k8s.api.resource.v1beta2.ExtendedResourceRequest
+ */
+export interface ExtendedResourceRequestV1Beta2 {
+  /**
+   * capacity defines the fixed capacity amounts that the scheduler requests on every ResourceClaim it synthesizes to satisfy the extended resource of this class.
+   *
+   * The value is copied, unmodified, onto the capacity of each device request synthesized for this class, so it has the same semantics as DeviceRequest.capacity: it applies to each device allocation. A pod requesting more than one device through the extended resource gets that capacity once per device, not once per pod.
+   *
+   * The devices selected by this class must advertise the referenced capacities. Otherwise the extended resource requests cannot be satisfied, the same way as with a selector that matches no devices.
+   *
+   * @schema io.k8s.api.resource.v1beta2.ExtendedResourceRequest#capacity
+   */
+  readonly capacity?: CapacityRequirementsV1Beta2;
+}
+
+/**
+ * Converts an object of type 'ExtendedResourceRequestV1Beta2' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_ExtendedResourceRequestV1Beta2(obj: ExtendedResourceRequestV1Beta2 | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'capacity': toJson_CapacityRequirementsV1Beta2(obj.capacity),
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
  * DeviceSelector must have exactly one field set.
  *
  * @schema io.k8s.api.resource.v1beta2.DeviceSelector
  */
 export interface DeviceSelectorV1Beta2 {
   /**
-   * CEL contains a CEL expression for selecting a device.
+   * cel contains a CEL expression for selecting a device.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceSelector#cel
    */
@@ -32216,7 +31546,16 @@ export function toJson_DeviceSelectorV1Beta2(obj: DeviceSelectorV1Beta2 | undefi
  */
 export interface DeviceTaintSelectorV1Beta2 {
   /**
-   * If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
+   * all explicitly selects every device from every driver in the cluster when set to true. It must not be combined with driver, pool, or device: those must all be unset when all is true.
+   *
+   * Leaving driver, pool, and device all unset also selects every device, for historical reasons, but doing so without setting all is deprecated and may be rejected in a future release. Set all explicitly instead.
+   *
+   * @schema io.k8s.api.resource.v1beta2.DeviceTaintSelector#all
+   */
+  readonly all?: boolean;
+
+  /**
+   * device is the device name. If device is set, only devices with that name are selected. This field corresponds to slice.spec.devices[].name.
    *
    * Setting also driver and pool may be required to avoid ambiguity, but is not required.
    *
@@ -32225,14 +31564,14 @@ export interface DeviceTaintSelectorV1Beta2 {
   readonly device?: string;
 
   /**
-   * If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
+   * driver is the driver name. If driver is set, only devices from that driver are selected. This fields corresponds to slice.spec.driver.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceTaintSelector#driver
    */
   readonly driver?: string;
 
   /**
-   * If pool is set, only devices in that pool are selected.
+   * pool is the pool name. If pool is set, only devices in that pool are selected.
    *
    * Also setting the driver name may be useful to avoid ambiguity when different drivers use the same pool name, but this is not required because selecting pools from different drivers may also be useful, for example when drivers with node-local devices use the node name as their pool name.
    *
@@ -32248,6 +31587,7 @@ export interface DeviceTaintSelectorV1Beta2 {
 export function toJson_DeviceTaintSelectorV1Beta2(obj: DeviceTaintSelectorV1Beta2 | undefined): Record<string, any> | undefined {
   if (obj === undefined) { return undefined; }
   const result = {
+    'all': obj.all,
     'device': obj.device,
     'driver': obj.driver,
     'pool': obj.pool,
@@ -32264,7 +31604,7 @@ export function toJson_DeviceTaintSelectorV1Beta2(obj: DeviceTaintSelectorV1Beta
  */
 export interface DeviceTaintV1Beta2 {
   /**
-   * The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
+   * effect is the effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
    *
    * Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
    *
@@ -32273,14 +31613,14 @@ export interface DeviceTaintV1Beta2 {
   readonly effect: string;
 
   /**
-   * The taint key to be applied to a device. Must be a label name.
+   * key is the taint key to be applied to a device. Must be a label name.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceTaint#key
    */
   readonly key: string;
 
   /**
-   * TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
+   * timeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
    *
    * In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
    *
@@ -32289,7 +31629,7 @@ export interface DeviceTaintV1Beta2 {
   readonly timeAdded?: Date;
 
   /**
-   * The taint value corresponding to the taint key. Must be a label value.
+   * value is the taint value corresponding to the taint key. Must be a label value.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceTaint#value
    */
@@ -32320,21 +31660,21 @@ export function toJson_DeviceTaintV1Beta2(obj: DeviceTaintV1Beta2 | undefined): 
  */
 export interface DeviceClaimV1Beta2 {
   /**
-   * This field holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
+   * config holds configuration for multiple potential drivers which could satisfy requests in this claim. It is ignored while allocating the claim.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceClaim#config
    */
   readonly config?: DeviceClaimConfigurationV1Beta2[];
 
   /**
-   * These constraints must be satisfied by the set of devices that get allocated for the claim.
+   * constraints must be satisfied by the set of devices that get allocated for the claim.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceClaim#constraints
    */
   readonly constraints?: DeviceConstraintV1Beta2[];
 
   /**
-   * Requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
+   * requests represent individual requests for distinct devices which must all be satisfied. If empty, nothing needs to be allocated.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceClaim#requests
    */
@@ -32364,7 +31704,7 @@ export function toJson_DeviceClaimV1Beta2(obj: DeviceClaimV1Beta2 | undefined): 
  */
 export interface DeviceV1Beta2 {
   /**
-   * AllNodes indicates that all nodes have access to the device.
+   * allNodes indicates that all nodes have access to the device.
    *
    * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
    *
@@ -32373,7 +31713,7 @@ export interface DeviceV1Beta2 {
   readonly allNodes?: boolean;
 
   /**
-   * AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
+   * allowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
    *
    * If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
    *
@@ -32382,7 +31722,7 @@ export interface DeviceV1Beta2 {
   readonly allowMultipleAllocations?: boolean;
 
   /**
-   * Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
+   * attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
    *
    * The maximum number of attributes and capacities combined is 32.
    *
@@ -32391,42 +31731,36 @@ export interface DeviceV1Beta2 {
   readonly attributes?: { [key: string]: DeviceAttributeV1Beta2 };
 
   /**
-   * BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
+   * bindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
    *
    * The maximum number of binding conditions is 4.
    *
    * The conditions must be a valid condition type string.
-   *
-   * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
    *
    * @schema io.k8s.api.resource.v1beta2.Device#bindingConditions
    */
   readonly bindingConditions?: string[];
 
   /**
-   * BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
+   * bindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is set to "True", a binding failure occurred.
    *
    * The maximum number of binding failure conditions is 4.
    *
    * The conditions must be a valid condition type string.
-   *
-   * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
    *
    * @schema io.k8s.api.resource.v1beta2.Device#bindingFailureConditions
    */
   readonly bindingFailureConditions?: string[];
 
   /**
-   * BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-   *
-   * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
+   * bindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
    *
    * @schema io.k8s.api.resource.v1beta2.Device#bindsToNode
    */
   readonly bindsToNode?: boolean;
 
   /**
-   * Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
+   * capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
    *
    * The maximum number of attributes and capacities combined is 32.
    *
@@ -32435,7 +31769,7 @@ export interface DeviceV1Beta2 {
   readonly capacity?: { [key: string]: DeviceCapacityV1Beta2 };
 
   /**
-   * ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
+   * consumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
    *
    * There can only be a single entry per counterSet.
    *
@@ -32446,21 +31780,21 @@ export interface DeviceV1Beta2 {
   readonly consumesCounters?: DeviceCounterConsumptionV1Beta2[];
 
   /**
-   * Name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
+   * name is unique identifier among all devices managed by the driver in the pool. It must be a DNS label.
    *
    * @schema io.k8s.api.resource.v1beta2.Device#name
    */
   readonly name: string;
 
   /**
-   * NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
+   * nodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. When the device is allocated for a pod's claim, the scheduler records these resources in the pod's `status.extraNodeAllocatableResources`, as described for mapping and overhead. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
    *
    * @schema io.k8s.api.resource.v1beta2.Device#nodeAllocatableResources
    */
   readonly nodeAllocatableResources?: { [key: string]: NodeAllocatableResourceV1Beta2 };
 
   /**
-   * NodeName identifies the node where the device is available.
+   * nodeName identifies the node where the device is available.
    *
    * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
    *
@@ -32469,7 +31803,7 @@ export interface DeviceV1Beta2 {
   readonly nodeName?: string;
 
   /**
-   * NodeSelector defines the nodes where the device is available.
+   * nodeSelector defines the nodes where the device is available.
    *
    * Must use exactly one term.
    *
@@ -32480,7 +31814,7 @@ export interface DeviceV1Beta2 {
   readonly nodeSelector?: NodeSelector;
 
   /**
-   * If specified, these are the driver-defined taints.
+   * taints if specified, these are the driver-defined taints.
    *
    * The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
    *
@@ -32524,7 +31858,7 @@ export function toJson_DeviceV1Beta2(obj: DeviceV1Beta2 | undefined): Record<str
  */
 export interface ResourcePoolV1Beta2 {
   /**
-   * Generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
+   * generation tracks the change in a pool over time. Whenever a driver changes something about one or more of the resources in a pool, it must change the generation in all ResourceSlices which are part of that pool. Consumers of ResourceSlices should only consider resources from the pool with the highest generation number. The generation may be reset by drivers, which should be fine for consumers, assuming that all ResourceSlices in a pool are updated to match or deleted.
    *
    * Combined with ResourceSliceCount, this mechanism enables consumers to detect pools which are comprised of multiple ResourceSlices and are in an incomplete state.
    *
@@ -32533,7 +31867,7 @@ export interface ResourcePoolV1Beta2 {
   readonly generation: number;
 
   /**
-   * Name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
+   * name is used to identify the pool. For node-local devices, this is often the node name, but this is not required. A field selector can be used to list only ResourceSlice objects belonging to a certain pool.
    *
    * It must not be longer than 253 characters and must consist of one or more DNS sub-domains separated by slashes. This field is immutable.
    *
@@ -32542,7 +31876,7 @@ export interface ResourcePoolV1Beta2 {
   readonly name: string;
 
   /**
-   * ResourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
+   * resourceSliceCount is the total number of ResourceSlices in the pool at this generation number. Must be greater than zero.
    *
    * Consumers can use this to check whether they have seen all ResourceSlices belonging to the same pool.
    *
@@ -32576,7 +31910,7 @@ export function toJson_ResourcePoolV1Beta2(obj: ResourcePoolV1Beta2 | undefined)
  */
 export interface CounterSetV1Beta2 {
   /**
-   * Counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
+   * counters defines the set of counters for this CounterSet The name of each counter must be unique in that set and must be a DNS label.
    *
    * The maximum number of counters is 32.
    *
@@ -32585,7 +31919,7 @@ export interface CounterSetV1Beta2 {
   readonly counters: { [key: string]: CounterV1Beta2 };
 
   /**
-   * Name defines the name of the counter set. It must be a DNS label.
+   * name defines the name of the counter set. It must be a DNS label.
    *
    * @schema io.k8s.api.resource.v1beta2.CounterSet#name
    */
@@ -32672,20 +32006,20 @@ export function toJson_CompositePodGroupSchedulingConstraintsV1Alpha3(obj: Compo
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set.
+ * CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set. The policy is chosen at creation time by setting either the Basic or Gang field. The CompositePodGroup may not change policy after creation. Fields within chosen policy may be updated after creation when their individual fields allow it.
  *
  * @schema io.k8s.api.scheduling.v1alpha3.CompositePodGroupSchedulingPolicy
  */
 export interface CompositePodGroupSchedulingPolicyV1Alpha3 {
   /**
-   * basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
+   * basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
    *
    * @schema io.k8s.api.scheduling.v1alpha3.CompositePodGroupSchedulingPolicy#basic
    */
   readonly basic?: any;
 
   /**
-   * gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
+   * gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
    *
    * @schema io.k8s.api.scheduling.v1alpha3.CompositePodGroupSchedulingPolicy#gang
    */
@@ -32932,21 +32266,21 @@ export interface CompositePodGroupTemplateV1Alpha3 {
   readonly podGroupTemplates?: PodGroupTemplateV1Alpha3[];
 
   /**
-   * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+   * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
    *
    * @schema io.k8s.api.scheduling.v1alpha3.CompositePodGroupTemplate#preemptionPolicy
    */
   readonly preemptionPolicy?: string;
 
   /**
-   * priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
+   * priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
    *
    * @schema io.k8s.api.scheduling.v1alpha3.CompositePodGroupTemplate#priority
    */
   readonly priority?: number;
 
   /**
-   * priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+   * priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
    *
    * @schema io.k8s.api.scheduling.v1alpha3.CompositePodGroupTemplate#priorityClassName
    */
@@ -33054,7 +32388,7 @@ export interface PodGroupTemplateV1Alpha3 {
   readonly name: string;
 
   /**
-   * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+   * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
    *
    * @schema io.k8s.api.scheduling.v1alpha3.PodGroupTemplate#preemptionPolicy
    */
@@ -33115,6 +32449,142 @@ export function toJson_PodGroupTemplateV1Alpha3(obj: PodGroupTemplateV1Alpha3 | 
     'resourceClaims': obj.resourceClaims?.map(y => toJson_PodGroupResourceClaimV1Alpha3(y)),
     'schedulingConstraints': toJson_PodGroupSchedulingConstraintsV1Alpha3(obj.schedulingConstraints),
     'schedulingPolicy': toJson_PodGroupSchedulingPolicyV1Alpha3(obj.schedulingPolicy),
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * CompositeDisruptionMode defines how individual entities within a composite pod group can be disrupted. Exactly one mode must be set.
+ *
+ * @schema io.k8s.api.scheduling.v1beta1.CompositeDisruptionMode
+ */
+export interface CompositeDisruptionModeV1Beta1 {
+  /**
+   * all specifies that all children groups can only be disrupted together.
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.CompositeDisruptionMode#all
+   */
+  readonly all?: any;
+
+  /**
+   * single specifies that children groups can be disrupted independently from each other.
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.CompositeDisruptionMode#single
+   */
+  readonly single?: any;
+}
+
+/**
+ * Converts an object of type 'CompositeDisruptionModeV1Beta1' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_CompositeDisruptionModeV1Beta1(obj: CompositeDisruptionModeV1Beta1 | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'all': obj.all,
+    'single': obj.single,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * CompositePodGroupSchedulingConstraints defines scheduling constraints (e.g. topology) for a CompositePodGroup.
+ *
+ * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSchedulingConstraints
+ */
+export interface CompositePodGroupSchedulingConstraintsV1Beta1 {
+  /**
+   * topology defines the topology constraints for the composite pod group. Currently only a single topology constraint can be specified. This may change in the future.
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSchedulingConstraints#topology
+   */
+  readonly topology?: TopologyConstraintV1Beta1[];
+}
+
+/**
+ * Converts an object of type 'CompositePodGroupSchedulingConstraintsV1Beta1' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_CompositePodGroupSchedulingConstraintsV1Beta1(obj: CompositePodGroupSchedulingConstraintsV1Beta1 | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'topology': obj.topology?.map(y => toJson_TopologyConstraintV1Beta1(y)),
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set. The policy is chosen at creation time by setting either the Basic or Gang field. The CompositePodGroup may not change policy after creation. Fields within chosen policy may be updated after creation when their individual fields allow it.
+ *
+ * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSchedulingPolicy
+ */
+export interface CompositePodGroupSchedulingPolicyV1Beta1 {
+  /**
+   * basic specifies that the groups of this composite group should be scheduled independently. Setting this field at group creation time opts this group to basic scheduling; this field cannot be changed afterward.
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSchedulingPolicy#basic
+   */
+  readonly basic?: any;
+
+  /**
+   * gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics. Setting this field at group creation time opts this group to gang scheduling; this field cannot be set or unset afterward. The minGroupCount field within Gang scheduling policy remains mutable after group creation.
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSchedulingPolicy#gang
+   */
+  readonly gang?: CompositeGangSchedulingPolicyV1Beta1;
+}
+
+/**
+ * Converts an object of type 'CompositePodGroupSchedulingPolicyV1Beta1' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_CompositePodGroupSchedulingPolicyV1Beta1(obj: CompositePodGroupSchedulingPolicyV1Beta1 | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'basic': obj.basic,
+    'gang': toJson_CompositeGangSchedulingPolicyV1Beta1(obj.gang),
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * WorkloadReference references the Workload object together with the template that was used to create a particular PodGroup.
+ *
+ * @schema io.k8s.api.scheduling.v1beta1.WorkloadReference
+ */
+export interface WorkloadReferenceV1Beta1 {
+  /**
+   * templateName is the name of a template within the Workload object that was used to create a pod group. It must be a DNS label. This field is required.
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.WorkloadReference#templateName
+   */
+  readonly templateName: string;
+
+  /**
+   * workloadName is the name of the Workload object that contains a template that was used when creating a pod group. It must be a DNS name. This field is required.
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.WorkloadReference#workloadName
+   */
+  readonly workloadName: string;
+}
+
+/**
+ * Converts an object of type 'WorkloadReferenceV1Beta1' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_WorkloadReferenceV1Beta1(obj: WorkloadReferenceV1Beta1 | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'templateName': obj.templateName,
+    'workloadName': obj.workloadName,
   };
   // filter undefined values
   return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
@@ -33276,42 +32746,6 @@ export function toJson_PodGroupSchedulingPolicyV1Beta1(obj: PodGroupSchedulingPo
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * WorkloadReference references the Workload object together with the template that was used to create a particular PodGroup.
- *
- * @schema io.k8s.api.scheduling.v1beta1.WorkloadReference
- */
-export interface WorkloadReferenceV1Beta1 {
-  /**
-   * templateName is the name of a template within the Workload object that was used to create a pod group. It must be a DNS label. This field is required.
-   *
-   * @schema io.k8s.api.scheduling.v1beta1.WorkloadReference#templateName
-   */
-  readonly templateName: string;
-
-  /**
-   * workloadName is the name of the Workload object that contains a template that was used when creating a pod group. It must be a DNS name. This field is required.
-   *
-   * @schema io.k8s.api.scheduling.v1beta1.WorkloadReference#workloadName
-   */
-  readonly workloadName: string;
-}
-
-/**
- * Converts an object of type 'WorkloadReferenceV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_WorkloadReferenceV1Beta1(obj: WorkloadReferenceV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'templateName': obj.templateName,
-    'workloadName': obj.workloadName,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
  * CompositePodGroupTemplate represents a template for a CompositePodGroup with a scheduling policy.
  *
  * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupTemplate
@@ -33346,21 +32780,21 @@ export interface CompositePodGroupTemplateV1Beta1 {
   readonly podGroupTemplates?: PodGroupTemplateV1Beta1[];
 
   /**
-   * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+   * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
    *
    * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupTemplate#preemptionPolicy
    */
   readonly preemptionPolicy?: string;
 
   /**
-   * priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. When Priority Admission Controller is enabled, it prevents users from setting this field. The admission controller populates this field from PriorityClassName. The higher the value, the higher the priority. This field is immutable.
+   * priority is the value of priority of composite pod groups created from this template. Various system components use this field to find the priority of the composite pod group. The higher the value, the higher the priority. This field is immutable.
    *
    * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupTemplate#priority
    */
   readonly priority?: number;
 
   /**
-   * priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. If no priority class is specified, admission control can set this to the global default priority class if it exists. Otherwise, composite pod groups created from this template will have the priority set to zero. This field is immutable.
+   * priorityClassName indicates the priority that should be considered when scheduling a composite pod group created from this template. This field is immutable.
    *
    * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupTemplate#priorityClassName
    */
@@ -33468,7 +32902,7 @@ export interface PodGroupTemplateV1Beta1 {
   readonly name: string;
 
   /**
-   * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable. This field is available only when the PodGroupPreemptionPolicy feature gate is enabled.
+   * preemptionPolicy is the Policy for preempting pods/podgroups with lower priority. One of Never, PreemptLowerPriority. This field is immutable.
    *
    * @schema io.k8s.api.scheduling.v1beta1.PodGroupTemplate#preemptionPolicy
    */
@@ -33546,7 +32980,7 @@ export interface TokenRequest {
    *
    * @schema io.k8s.api.storage.v1.TokenRequest#audience
    */
-  readonly audience: string;
+  readonly audience?: string;
 
   /**
    * expirationSeconds is the duration of validity of the token in "TokenRequestSpec". It has the same default value of "ExpirationSeconds" in "TokenRequestSpec".
@@ -33565,6 +32999,42 @@ export function toJson_TokenRequest(obj: TokenRequest | undefined): Record<strin
   const result = {
     'audience': obj.audience,
     'expirationSeconds': obj.expirationSeconds,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * CSINodeDriverRegistration holds the node ID of a CSI driver whose topology and volume attachment limit are reported by the CSI controller.
+ *
+ * @schema io.k8s.api.storage.v1.CSINodeDriverRegistration
+ */
+export interface CsiNodeDriverRegistration {
+  /**
+   * name is the name of the CSI driver. This MUST be the same name returned by the CSI GetPluginInfo() call for that driver. This field is required.
+   *
+   * @schema io.k8s.api.storage.v1.CSINodeDriverRegistration#name
+   */
+  readonly name: string;
+
+  /**
+   * nodeID is the ID of the node from the driver's point of view, as returned by the driver's NodeGetInfo call. This field is required.
+   *
+   * @schema io.k8s.api.storage.v1.CSINodeDriverRegistration#nodeID
+   */
+  readonly nodeId: string;
+}
+
+/**
+ * Converts an object of type 'CsiNodeDriverRegistration' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_CsiNodeDriverRegistration(obj: CsiNodeDriverRegistration | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'name': obj.name,
+    'nodeID': obj.nodeId,
   };
   // filter undefined values
   return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
@@ -33599,7 +33069,7 @@ export interface CsiNodeDriver {
   readonly nodeId: string;
 
   /**
-   * topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
+   * topologyKeys is the list of keys supported by the driver. When a driver is initialized on a cluster, it provides a set of topology keys that it understands (e.g. "company.com/zone", "company.com/region"). When a driver is initialized on a node, it provides the same topology keys along with values. Kubelet will expose these topology keys as labels on its own node object. For a driver in spec.driverRegistrations, external-attacher adds these labels instead. When Kubernetes does topology aware provisioning, it can use this list to determine which labels it should retrieve from the node object and pass back to the driver. It is possible for different nodes to use different topology keys. This can be empty if driver does not support topology.
    *
    * @schema io.k8s.api.storage.v1.CSINodeDriver#topologyKeys
    */
@@ -33674,14 +33144,14 @@ export function toJson_LabelSelectorRequirement(obj: LabelSelectorRequirement | 
  */
 export interface TopologySelectorLabelRequirement {
   /**
-   * The label key that the selector applies to.
+   * key is the label key that the selector applies to.
    *
    * @schema io.k8s.api.core.v1.TopologySelectorLabelRequirement#key
    */
   readonly key: string;
 
   /**
-   * An array of string values. One value must match the label to be selected. Each entry in Values is ORed.
+   * values is an array of string values. One value must match the label to be selected. Each entry in values is ORed.
    *
    * @schema io.k8s.api.core.v1.TopologySelectorLabelRequirement#values
    */
@@ -34712,14 +34182,14 @@ export function toJson_JsonPatchV1Beta1(obj: JsonPatchV1Beta1 | undefined): Reco
  */
 export interface RollingUpdateDaemonSet {
   /**
-   * The maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
+   * maxSurge is the maximum number of nodes with an existing available DaemonSet pod that can have an updated DaemonSet pod during an update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up to a minimum of 1. Default value is 0. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their a new pod created before the old pod is marked as deleted. The update starts by launching new pods on 30% of nodes. Once an updated pod is available (Ready for at least minReadySeconds) the old DaemonSet pod on that node is marked deleted. If the old pod becomes unavailable for any reason (Ready transitions to false, is evicted, or is drained) an updated pod is immediately created on that node without considering surge limits. Allowing surge implies the possibility that the resources consumed by the daemonset on any given node can double if the readiness check fails, and so resource intensive daemonsets should take into account that they may cause evictions during disruption.
    *
    * @schema io.k8s.api.apps.v1.RollingUpdateDaemonSet#maxSurge
    */
   readonly maxSurge?: IntOrString;
 
   /**
-   * The maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
+   * maxUnavailable is the maximum number of DaemonSet pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of total number of DaemonSet pods at the start of the update (ex: 10%). Absolute number is calculated from percentage by rounding up. This cannot be 0 if MaxSurge is 0 Default value is 1. Example: when this is set to 30%, at most 30% of the total number of nodes that should be running the daemon pod (i.e. status.desiredNumberScheduled) can have their pods stopped for an update at any given time. The update starts by stopping at most 30% of those DaemonSet pods and then brings up new DaemonSet pods in their place. Once the new pods are available, it then proceeds onto other DaemonSet pods, thus ensuring that at least 70% of original number of DaemonSet pods are available at all times during the update.
    *
    * @schema io.k8s.api.apps.v1.RollingUpdateDaemonSet#maxUnavailable
    */
@@ -34742,13 +34212,157 @@ export function toJson_RollingUpdateDaemonSet(obj: RollingUpdateDaemonSet | unde
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
+ * WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
+ *
+ * @schema io.k8s.api.scheduling.v1.WorkloadPodGroupDisruptionMode
+ */
+export interface WorkloadPodGroupDisruptionMode {
+  /**
+   * all specifies that all pods in the group must be disrupted together.
+   *
+   * @schema io.k8s.api.scheduling.v1.WorkloadPodGroupDisruptionMode#all
+   */
+  readonly all?: any;
+
+  /**
+   * single specifies that pods can be disrupted independently from each other.
+   *
+   * @schema io.k8s.api.scheduling.v1.WorkloadPodGroupDisruptionMode#single
+   */
+  readonly single?: any;
+}
+
+/**
+ * Converts an object of type 'WorkloadPodGroupDisruptionMode' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_WorkloadPodGroupDisruptionMode(obj: WorkloadPodGroupDisruptionMode | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'all': obj.all,
+    'single': obj.single,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
+ *
+ * @schema io.k8s.api.scheduling.v1.WorkloadPodGroupResourceClaim
+ */
+export interface WorkloadPodGroupResourceClaim {
+  /**
+   * name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
+   *
+   * @schema io.k8s.api.scheduling.v1.WorkloadPodGroupResourceClaim#name
+   */
+  readonly name: string;
+
+  /**
+   * resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
+   *
+   * @schema io.k8s.api.scheduling.v1.WorkloadPodGroupResourceClaim#resourceClaimName
+   */
+  readonly resourceClaimName?: string;
+
+  /**
+   * resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
+   *
+   * @schema io.k8s.api.scheduling.v1.WorkloadPodGroupResourceClaim#resourceClaimTemplateName
+   */
+  readonly resourceClaimTemplateName?: string;
+}
+
+/**
+ * Converts an object of type 'WorkloadPodGroupResourceClaim' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_WorkloadPodGroupResourceClaim(obj: WorkloadPodGroupResourceClaim | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'name': obj.name,
+    'resourceClaimName': obj.resourceClaimName,
+    'resourceClaimTemplateName': obj.resourceClaimTemplateName,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
+ *
+ * @schema io.k8s.api.scheduling.v1.WorkloadPodGroupSchedulingConstraints
+ */
+export interface WorkloadPodGroupSchedulingConstraints {
+  /**
+   * topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
+   *
+   * @schema io.k8s.api.scheduling.v1.WorkloadPodGroupSchedulingConstraints#topology
+   */
+  readonly topology?: WorkloadTopologyConstraint[];
+}
+
+/**
+ * Converts an object of type 'WorkloadPodGroupSchedulingConstraints' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_WorkloadPodGroupSchedulingConstraints(obj: WorkloadPodGroupSchedulingConstraints | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'topology': obj.topology?.map(y => toJson_WorkloadTopologyConstraint(y)),
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
+ *
+ * @schema io.k8s.api.scheduling.v1.WorkloadPodGroupSchedulingPolicy
+ */
+export interface WorkloadPodGroupSchedulingPolicy {
+  /**
+   * basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
+   *
+   * @schema io.k8s.api.scheduling.v1.WorkloadPodGroupSchedulingPolicy#basic
+   */
+  readonly basic?: any;
+
+  /**
+   * gang specifies all-or-nothing scheduling semantics.
+   *
+   * @schema io.k8s.api.scheduling.v1.WorkloadPodGroupSchedulingPolicy#gang
+   */
+  readonly gang?: WorkloadPodGroupGangSchedulingPolicy;
+}
+
+/**
+ * Converts an object of type 'WorkloadPodGroupSchedulingPolicy' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_WorkloadPodGroupSchedulingPolicy(obj: WorkloadPodGroupSchedulingPolicy | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'basic': obj.basic,
+    'gang': toJson_WorkloadPodGroupGangSchedulingPolicy(obj.gang),
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
  * Spec to control the desired behavior of rolling update.
  *
  * @schema io.k8s.api.apps.v1.RollingUpdateDeployment
  */
 export interface RollingUpdateDeployment {
   /**
-   * The maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
+   * maxSurge is the maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
    *
    * @default 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.
    * @schema io.k8s.api.apps.v1.RollingUpdateDeployment#maxSurge
@@ -34756,7 +34370,7 @@ export interface RollingUpdateDeployment {
   readonly maxSurge?: IntOrString;
 
   /**
-   * The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
+   * maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
    *
    * @default 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.
    * @schema io.k8s.api.apps.v1.RollingUpdateDeployment#maxUnavailable
@@ -34786,15 +34400,15 @@ export function toJson_RollingUpdateDeployment(obj: RollingUpdateDeployment | un
  */
 export interface RollingUpdateStatefulSetStrategy {
   /**
-   * The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding up. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies to all pods in the range 0 to Replicas-1. That means if there is any unavailable pod in the range 0 to Replicas-1, it will be counted towards MaxUnavailable. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
+   * maxUnavailable is the maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of pods in the update range (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0. Defaults to 1. This field is beta-level and is enabled by default. The field applies only to pods in the update range (ordinals greater than or equal to Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of pods in that update range (Replicas - Partition), not from all replicas. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
    *
-   * @default 1. This field is beta-level and is enabled by default. The field applies to all pods in the range 0 to Replicas-1. That means if there is any unavailable pod in the range 0 to Replicas-1, it will be counted towards MaxUnavailable. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
+   * @default 1. This field is beta-level and is enabled by default. The field applies only to pods in the update range (ordinals greater than or equal to Partition, up to Replicas-1). Unavailable pods below Partition are not counted towards MaxUnavailable. When MaxUnavailable is a percentage, it is calculated from the number of pods in that update range (Replicas - Partition), not from all replicas. This setting might not be effective for the OrderedReady podManagementPolicy. That policy ensures pods are created and become ready one at a time.
    * @schema io.k8s.api.apps.v1.RollingUpdateStatefulSetStrategy#maxUnavailable
    */
   readonly maxUnavailable?: IntOrString;
 
   /**
-   * Partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
+   * partition indicates the ordinal at which the StatefulSet should be partitioned for updates. During a rolling update, all pods from ordinal Replicas-1 to Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched. This is helpful in being able to do a canary based deployment. The default value is 0.
    *
    * @schema io.k8s.api.apps.v1.RollingUpdateStatefulSetStrategy#partition
    */
@@ -35149,7 +34763,7 @@ export function toJson_ResourceMetricSourceV2(obj: ResourceMetricSourceV2 | unde
  */
 export interface PodFailurePolicyRule {
   /**
-   * Specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
+   * action specifies the action taken on a pod failure when the requirements are satisfied. Possible values are:
    *
    * - FailJob: indicates that the pod's job is marked as Failed and all
    * running pods are terminated.
@@ -35166,14 +34780,21 @@ export interface PodFailurePolicyRule {
   readonly action: string;
 
   /**
-   * Represents the requirement on the container exit codes.
+   * name of the pod failure policy rule. When a rule with the FailJob action fails the Job, its name is included in the Job failure condition message. The condition reason remains PodFailurePolicy. Unnamed rules are identified by their zero-based index in the message. The name must be a non-empty DNS label of at most 63 characters, containing only lowercase alphanumeric characters or hyphens, starting and ending with an alphanumeric character, and must be unique within the Job. This field is alpha-level and is only honored by servers that enable the PodFailurePolicyName feature gate.
+   *
+   * @schema io.k8s.api.batch.v1.PodFailurePolicyRule#name
+   */
+  readonly name?: string;
+
+  /**
+   * onExitCodes represents the requirement on the container exit codes.
    *
    * @schema io.k8s.api.batch.v1.PodFailurePolicyRule#onExitCodes
    */
   readonly onExitCodes?: PodFailurePolicyOnExitCodesRequirement;
 
   /**
-   * Represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
+   * onPodConditions represents the requirement on the pod conditions. The requirement is represented as a list of pod condition patterns. The requirement is satisfied if at least one pattern matches an actual pod condition. At most 20 elements are allowed.
    *
    * @schema io.k8s.api.batch.v1.PodFailurePolicyRule#onPodConditions
    */
@@ -35188,152 +34809,9 @@ export function toJson_PodFailurePolicyRule(obj: PodFailurePolicyRule | undefine
   if (obj === undefined) { return undefined; }
   const result = {
     'action': obj.action,
+    'name': obj.name,
     'onExitCodes': toJson_PodFailurePolicyOnExitCodesRequirement(obj.onExitCodes),
     'onPodConditions': obj.onPodConditions?.map(y => toJson_PodFailurePolicyOnPodConditionsPattern(y)),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * WorkloadPodGroupDisruptionMode defines how individual pods within a group can be disrupted. Exactly one mode must be set.
- *
- * @schema io.k8s.api.scheduling.v1alpha3.WorkloadPodGroupDisruptionMode
- */
-export interface WorkloadPodGroupDisruptionModeV1Alpha3 {
-  /**
-   * all specifies that all pods in the group must be disrupted together.
-   *
-   * @schema io.k8s.api.scheduling.v1alpha3.WorkloadPodGroupDisruptionMode#all
-   */
-  readonly all?: any;
-
-  /**
-   * single specifies that pods can be disrupted independently from each other.
-   *
-   * @schema io.k8s.api.scheduling.v1alpha3.WorkloadPodGroupDisruptionMode#single
-   */
-  readonly single?: any;
-}
-
-/**
- * Converts an object of type 'WorkloadPodGroupDisruptionModeV1Alpha3' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_WorkloadPodGroupDisruptionModeV1Alpha3(obj: WorkloadPodGroupDisruptionModeV1Alpha3 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'all': obj.all,
-    'single': obj.single,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * WorkloadPodGroupResourceClaim references a dynamic resource claim that is shared across pods in the group.
- *
- * @schema io.k8s.api.scheduling.v1alpha3.WorkloadPodGroupResourceClaim
- */
-export interface WorkloadPodGroupResourceClaimV1Alpha3 {
-  /**
-   * name uniquely identifies this resource claim inside the group. This field is required. It must be a DNS_LABEL.
-   *
-   * @schema io.k8s.api.scheduling.v1alpha3.WorkloadPodGroupResourceClaim#name
-   */
-  readonly name: string;
-
-  /**
-   * resourceClaimName is the name of a ResourceClaim object in the same namespace. This field is optional. If it is not specified, no resource claim is used. If set, it must be a DNS subdomain.
-   *
-   * @schema io.k8s.api.scheduling.v1alpha3.WorkloadPodGroupResourceClaim#resourceClaimName
-   */
-  readonly resourceClaimName?: string;
-
-  /**
-   * resourceClaimTemplateName is the name of a ResourceClaimTemplate object in the same namespace. This field is optional. If it is not specified, no resource claim template is used. If set, it must be a DNS subdomain.
-   *
-   * @schema io.k8s.api.scheduling.v1alpha3.WorkloadPodGroupResourceClaim#resourceClaimTemplateName
-   */
-  readonly resourceClaimTemplateName?: string;
-}
-
-/**
- * Converts an object of type 'WorkloadPodGroupResourceClaimV1Alpha3' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_WorkloadPodGroupResourceClaimV1Alpha3(obj: WorkloadPodGroupResourceClaimV1Alpha3 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'name': obj.name,
-    'resourceClaimName': obj.resourceClaimName,
-    'resourceClaimTemplateName': obj.resourceClaimTemplateName,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * WorkloadPodGroupSchedulingConstraints defines leaf-level scheduling constraints, such as topology.
- *
- * @schema io.k8s.api.scheduling.v1alpha3.WorkloadPodGroupSchedulingConstraints
- */
-export interface WorkloadPodGroupSchedulingConstraintsV1Alpha3 {
-  /**
-   * topology specifies desired topological placements for all pods within the pod group. If unset, no topology placement is requested.
-   *
-   * @schema io.k8s.api.scheduling.v1alpha3.WorkloadPodGroupSchedulingConstraints#topology
-   */
-  readonly topology?: TopologyConstraintV1Alpha3[];
-}
-
-/**
- * Converts an object of type 'WorkloadPodGroupSchedulingConstraintsV1Alpha3' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_WorkloadPodGroupSchedulingConstraintsV1Alpha3(obj: WorkloadPodGroupSchedulingConstraintsV1Alpha3 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'topology': obj.topology?.map(y => toJson_TopologyConstraintV1Alpha3(y)),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * WorkloadPodGroupSchedulingPolicy defines the scheduling policy for a group of pods managed by a workload controller. Exactly one policy must be set.
- *
- * @schema io.k8s.api.scheduling.v1alpha3.WorkloadPodGroupSchedulingPolicy
- */
-export interface WorkloadPodGroupSchedulingPolicyV1Alpha3 {
-  /**
-   * basic specifies that standard, pod-by-pod Kubernetes scheduling behavior should be used.
-   *
-   * @schema io.k8s.api.scheduling.v1alpha3.WorkloadPodGroupSchedulingPolicy#basic
-   */
-  readonly basic?: any;
-
-  /**
-   * gang specifies all-or-nothing scheduling semantics.
-   *
-   * @schema io.k8s.api.scheduling.v1alpha3.WorkloadPodGroupSchedulingPolicy#gang
-   */
-  readonly gang?: WorkloadPodGroupGangSchedulingPolicyV1Alpha3;
-}
-
-/**
- * Converts an object of type 'WorkloadPodGroupSchedulingPolicyV1Alpha3' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_WorkloadPodGroupSchedulingPolicyV1Alpha3(obj: WorkloadPodGroupSchedulingPolicyV1Alpha3 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'basic': obj.basic,
-    'gang': toJson_WorkloadPodGroupGangSchedulingPolicyV1Alpha3(obj.gang),
   };
   // filter undefined values
   return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
@@ -35383,35 +34861,35 @@ export function toJson_SuccessPolicyRule(obj: SuccessPolicyRule | undefined): Re
  */
 export interface ConfigMapNodeConfigSource {
   /**
-   * KubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
+   * kubeletConfigKey declares which key of the referenced ConfigMap corresponds to the KubeletConfiguration structure This field is required in all cases.
    *
    * @schema io.k8s.api.core.v1.ConfigMapNodeConfigSource#kubeletConfigKey
    */
   readonly kubeletConfigKey: string;
 
   /**
-   * Name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
+   * name is the metadata.name of the referenced ConfigMap. This field is required in all cases.
    *
    * @schema io.k8s.api.core.v1.ConfigMapNodeConfigSource#name
    */
   readonly name: string;
 
   /**
-   * Namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
+   * namespace is the metadata.namespace of the referenced ConfigMap. This field is required in all cases.
    *
    * @schema io.k8s.api.core.v1.ConfigMapNodeConfigSource#namespace
    */
   readonly namespace: string;
 
   /**
-   * ResourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+   * resourceVersion is the metadata.ResourceVersion of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
    *
    * @schema io.k8s.api.core.v1.ConfigMapNodeConfigSource#resourceVersion
    */
   readonly resourceVersion?: string;
 
   /**
-   * UID is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
+   * uid is the metadata.UID of the referenced ConfigMap. This field is forbidden in Node.Spec, and required in Node.Status.
    *
    * @schema io.k8s.api.core.v1.ConfigMapNodeConfigSource#uid
    */
@@ -35479,14 +34957,14 @@ export function toJson_SecretReference(obj: SecretReference | undefined): Record
  */
 export interface NodeAffinity {
   /**
-   * The scheduler will prefer to schedule pods to nodes that satisfy the affinity expressions specified by this field, but it may choose a node that violates one or more of the expressions. The node that is most preferred is the one with the greatest sum of weights, i.e. for each node that meets all of the scheduling requirements (resource request, requiredDuringScheduling affinity expressions, etc.), compute a sum by iterating through the elements of this field and adding "weight" to the sum if the node matches the corresponding matchExpressions; the node(s) with the highest sum are the most preferred.
+   * preferredDuringSchedulingIgnoredDuringExecution specifies that the scheduler will prefer to schedule pods to nodes that satisfy the affinity expressions specified by this field, but it may choose a node that violates one or more of the expressions. The node that is most preferred is the one with the greatest sum of weights, i.e. for each node that meets all of the scheduling requirements (resource request, requiredDuringScheduling affinity expressions, etc.), compute a sum by iterating through the elements of this field and adding "weight" to the sum if the node matches the corresponding matchExpressions; the node(s) with the highest sum are the most preferred.
    *
    * @schema io.k8s.api.core.v1.NodeAffinity#preferredDuringSchedulingIgnoredDuringExecution
    */
   readonly preferredDuringSchedulingIgnoredDuringExecution?: PreferredSchedulingTerm[];
 
   /**
-   * If the affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to an update), the system may or may not try to eventually evict the pod from its node.
+   * requiredDuringSchedulingIgnoredDuringExecution specifies that if the affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to an update), the system may or may not try to eventually evict the pod from its node.
    *
    * @schema io.k8s.api.core.v1.NodeAffinity#requiredDuringSchedulingIgnoredDuringExecution
    */
@@ -35515,14 +34993,14 @@ export function toJson_NodeAffinity(obj: NodeAffinity | undefined): Record<strin
  */
 export interface PodAffinity {
   /**
-   * The scheduler will prefer to schedule pods to nodes that satisfy the affinity expressions specified by this field, but it may choose a node that violates one or more of the expressions. The node that is most preferred is the one with the greatest sum of weights, i.e. for each node that meets all of the scheduling requirements (resource request, requiredDuringScheduling affinity expressions, etc.), compute a sum by iterating through the elements of this field and adding "weight" to the sum if the node has pods which matches the corresponding podAffinityTerm; the node(s) with the highest sum are the most preferred.
+   * preferredDuringSchedulingIgnoredDuringExecution specifies that the scheduler will prefer to schedule pods to nodes that satisfy the affinity expressions specified by this field, but it may choose a node that violates one or more of the expressions. The node that is most preferred is the one with the greatest sum of weights, i.e. for each node that meets all of the scheduling requirements (resource request, requiredDuringScheduling affinity expressions, etc.), compute a sum by iterating through the elements of this field and adding "weight" to the sum if the node has pods which matches the corresponding podAffinityTerm; the node(s) with the highest sum are the most preferred.
    *
    * @schema io.k8s.api.core.v1.PodAffinity#preferredDuringSchedulingIgnoredDuringExecution
    */
   readonly preferredDuringSchedulingIgnoredDuringExecution?: WeightedPodAffinityTerm[];
 
   /**
-   * If the affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to a pod label update), the system may or may not try to eventually evict the pod from its node. When there are multiple elements, the lists of nodes corresponding to each podAffinityTerm are intersected, i.e. all terms must be satisfied.
+   * requiredDuringSchedulingIgnoredDuringExecution specifies that if the affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to a pod label update), the system may or may not try to eventually evict the pod from its node. When there are multiple elements, the lists of nodes corresponding to each podAffinityTerm are intersected, i.e. all terms must be satisfied.
    *
    * @schema io.k8s.api.core.v1.PodAffinity#requiredDuringSchedulingIgnoredDuringExecution
    */
@@ -35551,14 +35029,14 @@ export function toJson_PodAffinity(obj: PodAffinity | undefined): Record<string,
  */
 export interface PodAntiAffinity {
   /**
-   * The scheduler will prefer to schedule pods to nodes that satisfy the anti-affinity expressions specified by this field, but it may choose a node that violates one or more of the expressions. The node that is most preferred is the one with the greatest sum of weights, i.e. for each node that meets all of the scheduling requirements (resource request, requiredDuringScheduling anti-affinity expressions, etc.), compute a sum by iterating through the elements of this field and subtracting "weight" from the sum if the node has pods which matches the corresponding podAffinityTerm; the node(s) with the highest sum are the most preferred.
+   * preferredDuringSchedulingIgnoredDuringExecution specifies that the scheduler will prefer to schedule pods to nodes that satisfy the anti-affinity expressions specified by this field, but it may choose a node that violates one or more of the expressions. The node that is most preferred is the one with the greatest sum of weights, i.e. for each node that meets all of the scheduling requirements (resource request, requiredDuringScheduling anti-affinity expressions, etc.), compute a sum by iterating through the elements of this field and subtracting "weight" from the sum if the node has pods which matches the corresponding podAffinityTerm; the node(s) with the highest sum are the most preferred.
    *
    * @schema io.k8s.api.core.v1.PodAntiAffinity#preferredDuringSchedulingIgnoredDuringExecution
    */
   readonly preferredDuringSchedulingIgnoredDuringExecution?: WeightedPodAffinityTerm[];
 
   /**
-   * If the anti-affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the anti-affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to a pod label update), the system may or may not try to eventually evict the pod from its node. When there are multiple elements, the lists of nodes corresponding to each podAffinityTerm are intersected, i.e. all terms must be satisfied.
+   * requiredDuringSchedulingIgnoredDuringExecution specifies that if the anti-affinity requirements specified by this field are not met at scheduling time, the pod will not be scheduled onto the node. If the anti-affinity requirements specified by this field cease to be met at some point during pod execution (e.g. due to a pod label update), the system may or may not try to eventually evict the pod from its node. When there are multiple elements, the lists of nodes corresponding to each podAffinityTerm are intersected, i.e. all terms must be satisfied.
    *
    * @schema io.k8s.api.core.v1.PodAntiAffinity#requiredDuringSchedulingIgnoredDuringExecution
    */
@@ -35587,14 +35065,14 @@ export function toJson_PodAntiAffinity(obj: PodAntiAffinity | undefined): Record
  */
 export interface EnvVar {
   /**
-   * Name of the environment variable. May consist of any printable ASCII characters except '='.
+   * name is the name of the environment variable. May consist of any printable ASCII characters except '='.
    *
    * @schema io.k8s.api.core.v1.EnvVar#name
    */
   readonly name: string;
 
   /**
-   * Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to "".
+   * value is the value of the environment variable. Variable references $(VAR_NAME) are expanded using the previously defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. Double $$ are reduced to a single $, which allows for escaping the $(VAR_NAME) syntax: i.e. "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)". Escaped references will never be expanded, regardless of whether the variable exists or not. Defaults to "".
    *
    * @default .
    * @schema io.k8s.api.core.v1.EnvVar#value
@@ -35602,7 +35080,7 @@ export interface EnvVar {
   readonly value?: string;
 
   /**
-   * Source for the environment variable's value. Cannot be used if value is not empty.
+   * valueFrom is the source for the environment variable's value. Cannot be used if value is not empty.
    *
    * @schema io.k8s.api.core.v1.EnvVar#valueFrom
    */
@@ -35632,21 +35110,21 @@ export function toJson_EnvVar(obj: EnvVar | undefined): Record<string, any> | un
  */
 export interface EnvFromSource {
   /**
-   * The ConfigMap to select from
+   * configMapRef is the ConfigMap to select from
    *
    * @schema io.k8s.api.core.v1.EnvFromSource#configMapRef
    */
   readonly configMapRef?: ConfigMapEnvSource;
 
   /**
-   * Optional text to prepend to the name of each environment variable. May consist of any printable ASCII characters except '='.
+   * prefix is the text to prepend to the name of each environment variable. May consist of any printable ASCII characters except '='.
    *
    * @schema io.k8s.api.core.v1.EnvFromSource#prefix
    */
   readonly prefix?: string;
 
   /**
-   * The Secret to select from
+   * secretRef is the Secret to select from
    *
    * @schema io.k8s.api.core.v1.EnvFromSource#secretRef
    */
@@ -35676,21 +35154,21 @@ export function toJson_EnvFromSource(obj: EnvFromSource | undefined): Record<str
  */
 export interface Lifecycle {
   /**
-   * PostStart is called immediately after a container is created. If the handler fails, the container is terminated and restarted according to its restart policy. Other management of the container blocks until the hook completes. More info: https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/#container-hooks
+   * postStart is called immediately after a container is created. If the handler fails, the container is terminated and restarted according to its restart policy. Other management of the container blocks until the hook completes. More info: https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/#container-hooks
    *
    * @schema io.k8s.api.core.v1.Lifecycle#postStart
    */
   readonly postStart?: LifecycleHandler;
 
   /**
-   * PreStop is called immediately before a container is terminated due to an API request or management event such as liveness/startup probe failure, preemption, resource contention, etc. The handler is not called if the container crashes or exits. The Pod's termination grace period countdown begins before the PreStop hook is executed. Regardless of the outcome of the handler, the container will eventually terminate within the Pod's termination grace period (unless delayed by finalizers). Other management of the container blocks until the hook completes or until the termination grace period is reached. More info: https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/#container-hooks
+   * preStop is called immediately before a container is terminated due to an API request or management event such as liveness/startup probe failure, preemption, resource contention, etc. The handler is not called if the container crashes or exits. The Pod's termination grace period countdown begins before the PreStop hook is executed. Regardless of the outcome of the handler, the container will eventually terminate within the Pod's termination grace period (unless delayed by finalizers). Other management of the container blocks until the hook completes or until the termination grace period is reached. More info: https://kubernetes.io/docs/concepts/containers/container-lifecycle-hooks/#container-hooks
    *
    * @schema io.k8s.api.core.v1.Lifecycle#preStop
    */
   readonly preStop?: LifecycleHandler;
 
   /**
-   * StopSignal defines which signal will be sent to a container when it is being stopped. If not specified, the default is defined by the container runtime in use. StopSignal can only be set for Pods with a non-empty .spec.os.name
+   * stopSignal defines which signal will be sent to a container when it is being stopped. If not specified, the default is defined by the container runtime in use. StopSignal can only be set for Pods with a non-empty .spec.os.name
    *
    * @schema io.k8s.api.core.v1.Lifecycle#stopSignal
    */
@@ -35720,14 +35198,14 @@ export function toJson_Lifecycle(obj: Lifecycle | undefined): Record<string, any
  */
 export interface Probe {
   /**
-   * Exec specifies a command to execute in the container.
+   * exec specifies a command to execute in the container.
    *
    * @schema io.k8s.api.core.v1.Probe#exec
    */
   readonly exec?: ExecAction;
 
   /**
-   * Minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1.
+   * failureThreshold is the minimum consecutive failures for the probe to be considered failed after having succeeded. Defaults to 3. Minimum value is 1.
    *
    * @default 3. Minimum value is 1.
    * @schema io.k8s.api.core.v1.Probe#failureThreshold
@@ -35735,28 +35213,28 @@ export interface Probe {
   readonly failureThreshold?: number;
 
   /**
-   * GRPC specifies a GRPC HealthCheckRequest.
+   * grpc specifies a GRPC HealthCheckRequest.
    *
    * @schema io.k8s.api.core.v1.Probe#grpc
    */
   readonly grpc?: GrpcAction;
 
   /**
-   * HTTPGet specifies an HTTP GET request to perform.
+   * httpGet specifies an HTTP GET request to perform.
    *
    * @schema io.k8s.api.core.v1.Probe#httpGet
    */
   readonly httpGet?: HttpGetAction;
 
   /**
-   * Number of seconds after the container has started before liveness probes are initiated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+   * initialDelaySeconds is the number of seconds after the container has started before liveness probes are initiated. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
    *
    * @schema io.k8s.api.core.v1.Probe#initialDelaySeconds
    */
   readonly initialDelaySeconds?: number;
 
   /**
-   * How often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1.
+   * periodSeconds is how often (in seconds) to perform the probe. Default to 10 seconds. Minimum value is 1.
    *
    * @default 10 seconds. Minimum value is 1.
    * @schema io.k8s.api.core.v1.Probe#periodSeconds
@@ -35764,7 +35242,7 @@ export interface Probe {
   readonly periodSeconds?: number;
 
   /**
-   * Minimum consecutive successes for the probe to be considered successful after having failed. Defaults to 1. Must be 1 for liveness and startup. Minimum value is 1.
+   * successThreshold is the minimum consecutive successes for the probe to be considered successful after having failed. Defaults to 1. Must be 1 for liveness and startup. Minimum value is 1.
    *
    * @default 1. Must be 1 for liveness and startup. Minimum value is 1.
    * @schema io.k8s.api.core.v1.Probe#successThreshold
@@ -35772,21 +35250,21 @@ export interface Probe {
   readonly successThreshold?: number;
 
   /**
-   * TCPSocket specifies a connection to a TCP port.
+   * tcpSocket specifies a connection to a TCP port.
    *
    * @schema io.k8s.api.core.v1.Probe#tcpSocket
    */
   readonly tcpSocket?: TcpSocketAction;
 
   /**
-   * Optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod's terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset.
+   * terminationGracePeriodSeconds is the optional duration in seconds the pod needs to terminate gracefully upon probe failure. The grace period is the duration in seconds after the processes running in the pod are sent a termination signal and the time when the processes are forcibly halted with a kill signal. Set this value longer than the expected cleanup time for your process. If this value is nil, the pod's terminationGracePeriodSeconds will be used. Otherwise, this value overrides the value provided by the pod spec. Value must be non-negative integer. The value zero indicates stop immediately via the kill signal (no opportunity to shut down). This is a beta field and requires enabling ProbeTerminationGracePeriod feature gate. Minimum value is 1. spec.terminationGracePeriodSeconds is used if unset.
    *
    * @schema io.k8s.api.core.v1.Probe#terminationGracePeriodSeconds
    */
   readonly terminationGracePeriodSeconds?: number;
 
   /**
-   * Number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
+   * timeoutSeconds is the number of seconds after which the probe times out. Defaults to 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
    *
    * @default 1 second. Minimum value is 1. More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
    * @schema io.k8s.api.core.v1.Probe#timeoutSeconds
@@ -35824,35 +35302,35 @@ export function toJson_Probe(obj: Probe | undefined): Record<string, any> | unde
  */
 export interface ContainerPort {
   /**
-   * Number of port to expose on the pod's IP address. This must be a valid port number, 0 < x < 65536.
+   * containerPort is the number of port to expose on the pod's IP address. This must be a valid port number, 0 < x < 65536.
    *
    * @schema io.k8s.api.core.v1.ContainerPort#containerPort
    */
   readonly containerPort: number;
 
   /**
-   * What host IP to bind the external port to.
+   * hostIP is the host IP to bind the external port to.
    *
    * @schema io.k8s.api.core.v1.ContainerPort#hostIP
    */
   readonly hostIp?: string;
 
   /**
-   * Number of port to expose on the host. If specified, this must be a valid port number, 0 < x < 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
+   * hostPort is the number of port to expose on the host. If specified, this must be a valid port number, 0 < x < 65536. If HostNetwork is specified, this must match ContainerPort. Most containers do not need this.
    *
    * @schema io.k8s.api.core.v1.ContainerPort#hostPort
    */
   readonly hostPort?: number;
 
   /**
-   * If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
+   * name is the name of the port. If specified, this must be an IANA_SVC_NAME and unique within the pod. Each named port in a pod must have a unique name. Name for the port that can be referred to by services.
    *
    * @schema io.k8s.api.core.v1.ContainerPort#name
    */
   readonly name?: string;
 
   /**
-   * Protocol for port. Must be UDP, TCP, or SCTP. Defaults to "TCP".
+   * protocol is the protocol for port. Must be UDP, TCP, or SCTP. Defaults to "TCP".
    *
    * @default TCP".
    * @schema io.k8s.api.core.v1.ContainerPort#protocol
@@ -35885,14 +35363,14 @@ export function toJson_ContainerPort(obj: ContainerPort | undefined): Record<str
  */
 export interface ContainerResizePolicy {
   /**
-   * Name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
+   * resourceName is the name of the resource to which this resource resize policy applies. Supported values: cpu, memory.
    *
    * @schema io.k8s.api.core.v1.ContainerResizePolicy#resourceName
    */
   readonly resourceName: string;
 
   /**
-   * Restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
+   * restartPolicy is the restart policy to apply when specified resource is resized. If not specified, it defaults to NotRequired.
    *
    * @schema io.k8s.api.core.v1.ContainerResizePolicy#restartPolicy
    */
@@ -35921,14 +35399,14 @@ export function toJson_ContainerResizePolicy(obj: ContainerResizePolicy | undefi
  */
 export interface ContainerRestartRule {
   /**
-   * Specifies the action taken on a container exit if the requirements are satisfied. The only possible value is "Restart" to restart the container.
+   * action specifies the action taken on a container exit if the requirements are satisfied. The only possible value is "Restart" to restart the container.
    *
    * @schema io.k8s.api.core.v1.ContainerRestartRule#action
    */
   readonly action: string;
 
   /**
-   * Represents the exit codes to check on container exits.
+   * exitCodes represents the exit codes to check on container exits.
    *
    * @schema io.k8s.api.core.v1.ContainerRestartRule#exitCodes
    */
@@ -35957,7 +35435,7 @@ export function toJson_ContainerRestartRule(obj: ContainerRestartRule | undefine
  */
 export interface SecurityContext {
   /**
-   * AllowPrivilegeEscalation controls whether a process can gain more privileges than its parent process. This bool directly controls if the no_new_privs flag will be set on the container process. AllowPrivilegeEscalation is true always when the container is: 1) run as Privileged 2) has CAP_SYS_ADMIN Note that this field cannot be set when spec.os.name is windows.
+   * allowPrivilegeEscalation controls whether a process can gain more privileges than its parent process. This bool directly controls if the no_new_privs flag will be set on the container process. AllowPrivilegeEscalation is true always when the container is: 1) run as Privileged 2) has CAP_SYS_ADMIN Note that this field cannot be set when spec.os.name is windows.
    *
    * @schema io.k8s.api.core.v1.SecurityContext#allowPrivilegeEscalation
    */
@@ -35971,7 +35449,7 @@ export interface SecurityContext {
   readonly appArmorProfile?: AppArmorProfile;
 
   /**
-   * The capabilities to add/drop when running containers. Defaults to the default set of capabilities granted by the container runtime. Note that this field cannot be set when spec.os.name is windows.
+   * capabilities is the capabilities to add/drop when running containers. Defaults to the default set of capabilities granted by the container runtime. Note that this field cannot be set when spec.os.name is windows.
    *
    * @default the default set of capabilities granted by the container runtime. Note that this field cannot be set when spec.os.name is windows.
    * @schema io.k8s.api.core.v1.SecurityContext#capabilities
@@ -35979,7 +35457,14 @@ export interface SecurityContext {
   readonly capabilities?: Capabilities;
 
   /**
-   * Run container in privileged mode. Processes in privileged containers are essentially equivalent to root on the host. Defaults to false. Note that this field cannot be set when spec.os.name is windows.
+   * cgroupOptions holds the cgroup options for this container. If mountMode is specified, the scheduler only places the pod on a node whose status.declaredFeatures includes CgroupOptions. (Alpha) This field requires the CgroupOptions feature gate to be enabled. This field cannot be set for ephemeral containers or when spec.os.name is windows.
+   *
+   * @schema io.k8s.api.core.v1.SecurityContext#cgroupOptions
+   */
+  readonly cgroupOptions?: CgroupOptions;
+
+  /**
+   * privileged indicates whether to run container in privileged mode. Processes in privileged containers are essentially equivalent to root on the host. Defaults to false. Note that this field cannot be set when spec.os.name is windows.
    *
    * @default false. Note that this field cannot be set when spec.os.name is windows.
    * @schema io.k8s.api.core.v1.SecurityContext#privileged
@@ -35994,7 +35479,7 @@ export interface SecurityContext {
   readonly procMount?: string;
 
   /**
-   * Whether this container has a read-only root filesystem. Default is false. Note that this field cannot be set when spec.os.name is windows.
+   * readOnlyRootFilesystem indicates whether this container has a read-only root filesystem. Default is false. Note that this field cannot be set when spec.os.name is windows.
    *
    * @default false. Note that this field cannot be set when spec.os.name is windows.
    * @schema io.k8s.api.core.v1.SecurityContext#readOnlyRootFilesystem
@@ -36002,21 +35487,21 @@ export interface SecurityContext {
   readonly readOnlyRootFilesystem?: boolean;
 
   /**
-   * The GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+   * runAsGroup is the GID to run the entrypoint of the container process. Uses runtime default if unset. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
    *
    * @schema io.k8s.api.core.v1.SecurityContext#runAsGroup
    */
   readonly runAsGroup?: number;
 
   /**
-   * Indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
+   * runAsNonRoot indicates that the container must run as a non-root user. If true, the Kubelet will validate the image at runtime to ensure that it does not run as UID 0 (root) and fail to start the container if it does. If unset or false, no such validation will be performed. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
    *
    * @schema io.k8s.api.core.v1.SecurityContext#runAsNonRoot
    */
   readonly runAsNonRoot?: boolean;
 
   /**
-   * The UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+   * runAsUser is the UID to run the entrypoint of the container process. Defaults to user specified in image metadata if unspecified. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
    *
    * @default user specified in image metadata if unspecified. May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
    * @schema io.k8s.api.core.v1.SecurityContext#runAsUser
@@ -36024,21 +35509,21 @@ export interface SecurityContext {
   readonly runAsUser?: number;
 
   /**
-   * The SELinux context to be applied to the container. If unspecified, the container runtime will allocate a random SELinux context for each container.  May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
+   * seLinuxOptions is the SELinux context to be applied to the container. If unspecified, the container runtime will allocate a random SELinux context for each container.  May also be set in PodSecurityContext.  If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is windows.
    *
    * @schema io.k8s.api.core.v1.SecurityContext#seLinuxOptions
    */
   readonly seLinuxOptions?: SeLinuxOptions;
 
   /**
-   * The seccomp options to use by this container. If seccomp options are provided at both the pod & container level, the container options override the pod options. Note that this field cannot be set when spec.os.name is windows.
+   * seccompProfile is the seccomp options to use by this container. If seccomp options are provided at both the pod & container level, the container options override the pod options. Note that this field cannot be set when spec.os.name is windows.
    *
    * @schema io.k8s.api.core.v1.SecurityContext#seccompProfile
    */
   readonly seccompProfile?: SeccompProfile;
 
   /**
-   * The Windows specific settings applied to all containers. If unspecified, the options from the PodSecurityContext will be used. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is linux.
+   * windowsOptions is the Windows specific settings applied to all containers. If unspecified, the options from the PodSecurityContext will be used. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence. Note that this field cannot be set when spec.os.name is linux.
    *
    * @schema io.k8s.api.core.v1.SecurityContext#windowsOptions
    */
@@ -36055,6 +35540,7 @@ export function toJson_SecurityContext(obj: SecurityContext | undefined): Record
     'allowPrivilegeEscalation': obj.allowPrivilegeEscalation,
     'appArmorProfile': toJson_AppArmorProfile(obj.appArmorProfile),
     'capabilities': toJson_Capabilities(obj.capabilities),
+    'cgroupOptions': toJson_CgroupOptions(obj.cgroupOptions),
     'privileged': obj.privileged,
     'procMount': obj.procMount,
     'readOnlyRootFilesystem': obj.readOnlyRootFilesystem,
@@ -36120,7 +35606,7 @@ export interface VolumeMount {
   readonly bindMountOptions?: string[];
 
   /**
-   * Path within the container at which the volume should be mounted.
+   * mountPath is the path within the container at which the volume should be mounted.
    *
    * @schema io.k8s.api.core.v1.VolumeMount#mountPath
    */
@@ -36134,14 +35620,14 @@ export interface VolumeMount {
   readonly mountPropagation?: string;
 
   /**
-   * This must match the Name of a Volume.
+   * name must match the Name of a Volume.
    *
    * @schema io.k8s.api.core.v1.VolumeMount#name
    */
   readonly name: string;
 
   /**
-   * Mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
+   * readOnly mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
    *
    * @default false.
    * @schema io.k8s.api.core.v1.VolumeMount#readOnly
@@ -36149,7 +35635,7 @@ export interface VolumeMount {
   readonly readOnly?: boolean;
 
   /**
-   * RecursiveReadOnly specifies whether read-only mounts should be handled recursively.
+   * recursiveReadOnly specifies whether read-only mounts should be handled recursively.
    *
    * If ReadOnly is false, this field has no meaning and must be unspecified.
    *
@@ -36164,7 +35650,7 @@ export interface VolumeMount {
   readonly recursiveReadOnly?: string;
 
   /**
-   * Path within the volume from which the container's volume should be mounted. Defaults to "" (volume's root).
+   * subPath is the path within the volume from which the container's volume should be mounted. Defaults to "" (volume's root).
    *
    * @default volume's root).
    * @schema io.k8s.api.core.v1.VolumeMount#subPath
@@ -36172,7 +35658,7 @@ export interface VolumeMount {
   readonly subPath?: string;
 
   /**
-   * Expanded path within the volume from which the container's volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container's environment. Defaults to "" (volume's root). SubPathExpr and SubPath are mutually exclusive.
+   * subPathExpr is the expanded path within the volume from which the container's volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container's environment. Defaults to "" (volume's root). SubPathExpr and SubPath are mutually exclusive.
    *
    * @default volume's root). SubPathExpr and SubPath are mutually exclusive.
    * @schema io.k8s.api.core.v1.VolumeMount#subPathExpr
@@ -36208,14 +35694,14 @@ export function toJson_VolumeMount(obj: VolumeMount | undefined): Record<string,
  */
 export interface PodDnsConfigOption {
   /**
-   * Name is this DNS resolver option's name. Required.
+   * name is this DNS resolver option's name. Required.
    *
    * @schema io.k8s.api.core.v1.PodDNSConfigOption#name
    */
   readonly name?: string;
 
   /**
-   * Value is this DNS resolver option's value.
+   * value is this DNS resolver option's value.
    *
    * @schema io.k8s.api.core.v1.PodDNSConfigOption#value
    */
@@ -36244,14 +35730,14 @@ export function toJson_PodDnsConfigOption(obj: PodDnsConfigOption | undefined): 
  */
 export interface ResourceClaim {
   /**
-   * Name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container.
+   * name must match the name of one entry in pod.spec.resourceClaims of the Pod where this field is used. It makes that resource available inside a container.
    *
    * @schema io.k8s.api.core.v1.ResourceClaim#name
    */
   readonly name: string;
 
   /**
-   * Request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.
+   * request is the name chosen for a request in the referenced claim. If empty, everything from the claim is made available, otherwise only the result of this request.
    *
    * @schema io.k8s.api.core.v1.ResourceClaim#request
    */
@@ -36319,28 +35805,28 @@ export function toJson_AppArmorProfile(obj: AppArmorProfile | undefined): Record
  */
 export interface SeLinuxOptions {
   /**
-   * Level is SELinux level label that applies to the container.
+   * level is SELinux level label that applies to the container.
    *
    * @schema io.k8s.api.core.v1.SELinuxOptions#level
    */
   readonly level?: string;
 
   /**
-   * Role is a SELinux role label that applies to the container.
+   * role is a SELinux role label that applies to the container.
    *
    * @schema io.k8s.api.core.v1.SELinuxOptions#role
    */
   readonly role?: string;
 
   /**
-   * Type is a SELinux type label that applies to the container.
+   * type is a SELinux type label that applies to the container.
    *
    * @schema io.k8s.api.core.v1.SELinuxOptions#type
    */
   readonly type?: string;
 
   /**
-   * User is a SELinux user label that applies to the container.
+   * user is a SELinux user label that applies to the container.
    *
    * @schema io.k8s.api.core.v1.SELinuxOptions#user
    */
@@ -36378,9 +35864,16 @@ export interface SeccompProfile {
   readonly localhostProfile?: string;
 
   /**
+   * oci specifies a seccomp profile stored as an artifact in an OCI registry. The container runtime merges the profile with a base profile, so the effective profile permits an operation only if both permit it. Must be set if type is "OCI". Must NOT be set for any other type. This is an alpha field and requires enabling the SecurityProfileOCI feature gate.
+   *
+   * @schema io.k8s.api.core.v1.SeccompProfile#oci
+   */
+  readonly oci?: SecurityProfileOci;
+
+  /**
    * type indicates which kind of seccomp profile will be applied. Valid options are:
    *
-   * Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied.
+   * Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used. Unconfined - no profile should be applied. OCI - a profile pulled from an OCI registry should be used, merged with a base profile (see oci.baseProfile). Privileged containers cannot use it, whether it is set on the container or inherited from the pod. This is an alpha value and requires enabling the SecurityProfileOCI feature gate.
    *
    * @schema io.k8s.api.core.v1.SeccompProfile#type
    */
@@ -36395,6 +35888,7 @@ export function toJson_SeccompProfile(obj: SeccompProfile | undefined): Record<s
   if (obj === undefined) { return undefined; }
   const result = {
     'localhostProfile': obj.localhostProfile,
+    'oci': toJson_SecurityProfileOci(obj.oci),
     'type': obj.type,
   };
   // filter undefined values
@@ -36409,14 +35903,14 @@ export function toJson_SeccompProfile(obj: SeccompProfile | undefined): Record<s
  */
 export interface Sysctl {
   /**
-   * Name of a property to set
+   * name of a property to set
    *
    * @schema io.k8s.api.core.v1.Sysctl#name
    */
   readonly name: string;
 
   /**
-   * Value of a property to set
+   * value of a property to set
    *
    * @schema io.k8s.api.core.v1.Sysctl#value
    */
@@ -36445,28 +35939,28 @@ export function toJson_Sysctl(obj: Sysctl | undefined): Record<string, any> | un
  */
 export interface WindowsSecurityContextOptions {
   /**
-   * GMSACredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
+   * gmsaCredentialSpec is where the GMSA admission webhook (https://github.com/kubernetes-sigs/windows-gmsa) inlines the contents of the GMSA credential spec named by the GMSACredentialSpecName field.
    *
    * @schema io.k8s.api.core.v1.WindowsSecurityContextOptions#gmsaCredentialSpec
    */
   readonly gmsaCredentialSpec?: string;
 
   /**
-   * GMSACredentialSpecName is the name of the GMSA credential spec to use.
+   * gmsaCredentialSpecName is the name of the GMSA credential spec to use.
    *
    * @schema io.k8s.api.core.v1.WindowsSecurityContextOptions#gmsaCredentialSpecName
    */
   readonly gmsaCredentialSpecName?: string;
 
   /**
-   * HostProcess determines if a container should be run as a 'Host Process' container. All of a Pod's containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
+   * hostProcess determines if a container should be run as a 'Host Process' container. All of a Pod's containers must have the same effective HostProcess value (it is not allowed to have a mix of HostProcess containers and non-HostProcess containers). In addition, if HostProcess is true then HostNetwork must also be set to true.
    *
    * @schema io.k8s.api.core.v1.WindowsSecurityContextOptions#hostProcess
    */
   readonly hostProcess?: boolean;
 
   /**
-   * The UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
+   * runAsUserName is the UserName in Windows to run the entrypoint of the container process. Defaults to the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
    *
    * @default the user specified in image metadata if unspecified. May also be set in PodSecurityContext. If set in both SecurityContext and PodSecurityContext, the value specified in SecurityContext takes precedence.
    * @schema io.k8s.api.core.v1.WindowsSecurityContextOptions#runAsUserName
@@ -36673,7 +36167,7 @@ export interface ConfigMapVolumeSource {
   readonly defaultMode?: number;
 
   /**
-   * defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+   * defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
    *
    * @schema io.k8s.api.core.v1.ConfigMapVolumeSource#defaultUser
    */
@@ -36687,7 +36181,7 @@ export interface ConfigMapVolumeSource {
   readonly items?: KeyToPath[];
 
   /**
-   * Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+   * name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
    *
    * @schema io.k8s.api.core.v1.ConfigMapVolumeSource#name
    */
@@ -36787,7 +36281,7 @@ export function toJson_CsiVolumeSource(obj: CsiVolumeSource | undefined): Record
  */
 export interface DownwardApiVolumeSource {
   /**
-   * Optional: mode bits to use on created files by default. Must be a Optional: mode bits used to set permissions on created files by default. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. Defaults to 0644. Directories within the path are not affected by this setting. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
+   * defaultMode is mode bits to use on created files by default. Must be a Optional: mode bits used to set permissions on created files by default. Must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. Defaults to 0644. Directories within the path are not affected by this setting. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
    *
    * @default 0644. Directories within the path are not affected by this setting. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
    * @schema io.k8s.api.core.v1.DownwardAPIVolumeSource#defaultMode
@@ -36795,14 +36289,14 @@ export interface DownwardApiVolumeSource {
   readonly defaultMode?: number;
 
   /**
-   * defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+   * defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
    *
    * @schema io.k8s.api.core.v1.DownwardAPIVolumeSource#defaultUser
    */
   readonly defaultUser?: number;
 
   /**
-   * Items is a list of downward API volume file
+   * items is a list of downward API volume file
    *
    * @schema io.k8s.api.core.v1.DownwardAPIVolumeSource#items
    */
@@ -36876,7 +36370,7 @@ export function toJson_EmptyDirVolumeSource(obj: EmptyDirVolumeSource | undefine
  */
 export interface EphemeralVolumeSource {
   /**
-   * Will be used to create a stand-alone PVC to provision the volume. The pod in which this EphemeralVolumeSource is embedded will be the owner of the PVC, i.e. the PVC will be deleted together with the pod.  The name of the PVC will be `<pod name>-<volume name>` where `<volume name>` is the name from the `PodSpec.Volumes` array entry. Pod validation will reject the pod if the concatenated name is not valid for a PVC (for example, too long).
+   * volumeClaimTemplate will be used to create a stand-alone PVC to provision the volume. The pod in which this EphemeralVolumeSource is embedded will be the owner of the PVC, i.e. the PVC will be deleted together with the pod.  The name of the PVC will be `<pod name>-<volume name>` where `<volume name>` is the name from the `PodSpec.Volumes` array entry. Pod validation will reject the pod if the concatenated name is not valid for a PVC (for example, too long).
    *
    * An existing PVC with that name that is not owned by the pod will *not* be used for the pod to avoid using an unrelated volume by mistake. Starting the pod is then blocked until the unrelated PVC is removed. If such a pre-created PVC is meant to be used by the pod, the PVC has to updated with an owner reference to the pod once the pod exists. Normally this should not be necessary, but it may be useful when manually reconstructing a broken cluster.
    *
@@ -36886,7 +36380,7 @@ export interface EphemeralVolumeSource {
    *
    * @schema io.k8s.api.core.v1.EphemeralVolumeSource#volumeClaimTemplate
    */
-  readonly volumeClaimTemplate?: PersistentVolumeClaimTemplate;
+  readonly volumeClaimTemplate: PersistentVolumeClaimTemplate;
 }
 
 /**
@@ -36966,7 +36460,7 @@ export function toJson_FlexVolumeSource(obj: FlexVolumeSource | undefined): Reco
 /**
  * Represents a volume that is populated with the contents of a git repository. Git repo volumes do not support ownership management. Git repo volumes support SELinux relabeling.
  *
- * DEPRECATED: GitRepo is deprecated. To provision a container with a git repo, mount an EmptyDir into an InitContainer that clones the repo using git, then mount the EmptyDir into the Pod's container.
+ * Deprecated: GitRepo is deprecated. To provision a container with a git repo, mount an EmptyDir into an InitContainer that clones the repo using git, then mount the EmptyDir into the Pod's container.
  *
  * @schema io.k8s.api.core.v1.GitRepoVolumeSource
  */
@@ -37061,7 +36555,7 @@ export function toJson_GlusterfsVolumeSource(obj: GlusterfsVolumeSource | undefi
  */
 export interface ImageVolumeSource {
   /**
-   * Policy for pulling OCI objects. Possible values are: Always: the kubelet always attempts to pull the reference. Container creation will fail If the pull fails. Never: the kubelet never pulls the reference and only uses a local image or artifact. Container creation will fail if the reference isn't present. IfNotPresent: the kubelet pulls if the reference isn't already present on disk. Container creation will fail if the reference isn't present and the pull fails. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise.
+   * pullPolicy is the policy for pulling OCI objects. Possible values are: Always: the kubelet always attempts to pull the reference. Container creation will fail If the pull fails. Never: the kubelet never pulls the reference and only uses a local image or artifact. Container creation will fail if the reference isn't present. IfNotPresent: the kubelet pulls if the reference isn't already present on disk. Container creation will fail if the reference isn't present and the pull fails. Defaults to Always if :latest tag is specified, or IfNotPresent otherwise.
    *
    * @default Always if :latest tag is specified, or IfNotPresent otherwise.
    * @schema io.k8s.api.core.v1.ImageVolumeSource#pullPolicy
@@ -37069,7 +36563,7 @@ export interface ImageVolumeSource {
   readonly pullPolicy?: string;
 
   /**
-   * Required: Image or artifact reference to be used. Behaves in the same way as pod.spec.containers[*].image. Pull secrets will be assembled in the same way as for the container image by looking up node credentials, SA image pull secrets, and pod spec image pull secrets. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.
+   * reference is required: Image or artifact reference to be used. Behaves in the same way as pod.spec.containers[*].image. Pull secrets will be assembled in the same way as for the container image by looking up node credentials, SA image pull secrets, and pod spec image pull secrets. More info: https://kubernetes.io/docs/concepts/containers/images This field is optional to allow higher level config management to default or override container images in workload controllers like Deployments and StatefulSets.
    *
    * @schema io.k8s.api.core.v1.ImageVolumeSource#reference
    */
@@ -37145,7 +36639,7 @@ export interface IscsiVolumeSource {
    *
    * @schema io.k8s.api.core.v1.ISCSIVolumeSource#lun
    */
-  readonly lun: number;
+  readonly lun?: number;
 
   /**
    * portals is the iSCSI Target Portal List. The portal is either an IP or ip_addr:port if the port is other than default (typically TCP ports 860 and 3260).
@@ -37251,7 +36745,7 @@ export interface ProjectedVolumeSource {
   readonly defaultMode?: number;
 
   /**
-   * defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+   * defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
    *
    * @schema io.k8s.api.core.v1.ProjectedVolumeSource#defaultUser
    */
@@ -37411,7 +36905,7 @@ export interface ScaleIoVolumeSource {
    *
    * @schema io.k8s.api.core.v1.ScaleIOVolumeSource#secretRef
    */
-  readonly secretRef: LocalObjectReference;
+  readonly secretRef?: LocalObjectReference;
 
   /**
    * sslEnabled Flag enable/disable SSL communication with Gateway, default false
@@ -37447,7 +36941,7 @@ export interface ScaleIoVolumeSource {
    *
    * @schema io.k8s.api.core.v1.ScaleIOVolumeSource#volumeName
    */
-  readonly volumeName?: string;
+  readonly volumeName: string;
 }
 
 /**
@@ -37490,7 +36984,7 @@ export interface SecretVolumeSource {
   readonly defaultMode?: number;
 
   /**
-   * defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+   * defaultUser is Optional: The owner UID of the created files by default. The defaultUser field is only used as a fallback when the item-level user field is unset. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
    *
    * @schema io.k8s.api.core.v1.SecretVolumeSource#defaultUser
    */
@@ -37568,7 +37062,7 @@ export interface StorageOsVolumeSource {
    *
    * @schema io.k8s.api.core.v1.StorageOSVolumeSource#volumeName
    */
-  readonly volumeName?: string;
+  readonly volumeName: string;
 
   /**
    * volumeNamespace specifies the scope of the volume within StorageOS.  If no namespace is specified then the Pod's namespace will be used.  This allows the Kubernetes name scoping to be mirrored within StorageOS for tighter integration. Set VolumeName to any name to override the default behaviour. Set to "default" if you are not using namespaces within StorageOS. Namespaces that do not pre-exist within StorageOS will be created.
@@ -37603,21 +37097,21 @@ export function toJson_StorageOsVolumeSource(obj: StorageOsVolumeSource | undefi
  */
 export interface ScopedResourceSelectorRequirement {
   /**
-   * Represents a scope's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
+   * operator represents a scope's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist.
    *
    * @schema io.k8s.api.core.v1.ScopedResourceSelectorRequirement#operator
    */
   readonly operator: string;
 
   /**
-   * The name of the scope that the selector applies to.
+   * scopeName is the name of the scope that the selector applies to.
    *
    * @schema io.k8s.api.core.v1.ScopedResourceSelectorRequirement#scopeName
    */
   readonly scopeName: string;
 
   /**
-   * An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
+   * values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. This array is replaced during a strategic merge patch.
    *
    * @schema io.k8s.api.core.v1.ScopedResourceSelectorRequirement#values
    */
@@ -37731,7 +37225,7 @@ export function toJson_ForZone(obj: ForZone | undefined): Record<string, any> | 
  */
 export interface NonResourcePolicyRule {
   /**
-   * `nonResourceURLs` is a set of url prefixes that a user should have access to and may not be empty. For example:
+   * nonResourceURLs is a set of url prefixes that a user should have access to and may not be empty. For example:
    * - "/healthz" is legal
    * - "/hea*" is illegal
    * - "/hea" is legal but matches nothing
@@ -37744,7 +37238,7 @@ export interface NonResourcePolicyRule {
   readonly nonResourceUrLs: string[];
 
   /**
-   * `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
+   * verbs is a list of matching verbs and may not be empty. "*" matches all verbs. If it is present, it must be the only entry. Required.
    *
    * @schema io.k8s.api.flowcontrol.v1.NonResourcePolicyRule#verbs
    */
@@ -37773,35 +37267,35 @@ export function toJson_NonResourcePolicyRule(obj: NonResourcePolicyRule | undefi
  */
 export interface ResourcePolicyRule {
   /**
-   * `apiGroups` is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
+   * apiGroups is a list of matching API groups and may not be empty. "*" matches all API groups and, if present, must be the only entry. Required.
    *
    * @schema io.k8s.api.flowcontrol.v1.ResourcePolicyRule#apiGroups
    */
   readonly apiGroups: string[];
 
   /**
-   * `clusterScope` indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
+   * clusterScope indicates whether to match requests that do not specify a namespace (which happens either because the resource is not namespaced or the request targets all namespaces). If this field is omitted or false then the `namespaces` field must contain a non-empty list.
    *
    * @schema io.k8s.api.flowcontrol.v1.ResourcePolicyRule#clusterScope
    */
   readonly clusterScope?: boolean;
 
   /**
-   * `namespaces` is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
+   * namespaces is a list of target namespaces that restricts matches.  A request that specifies a target namespace matches only if either (a) this list contains that target namespace or (b) this list contains "*".  Note that "*" matches any specified namespace but does not match a request that _does not specify_ a namespace (see the `clusterScope` field for that). This list may be empty, but only if `clusterScope` is true.
    *
    * @schema io.k8s.api.flowcontrol.v1.ResourcePolicyRule#namespaces
    */
   readonly namespaces?: string[];
 
   /**
-   * `resources` is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
+   * resources is a list of matching resources (i.e., lowercase and plural) with, if desired, subresource.  For example, [ "services", "nodes/status" ].  This list may not be empty. "*" matches all resources and, if present, must be the only entry. Required.
    *
    * @schema io.k8s.api.flowcontrol.v1.ResourcePolicyRule#resources
    */
   readonly resources: string[];
 
   /**
-   * `verbs` is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
+   * verbs is a list of matching verbs and may not be empty. "*" matches all verbs and, if present, must be the only entry. Required.
    *
    * @schema io.k8s.api.flowcontrol.v1.ResourcePolicyRule#verbs
    */
@@ -37833,14 +37327,14 @@ export function toJson_ResourcePolicyRule(obj: ResourcePolicyRule | undefined): 
  */
 export interface LimitResponse {
   /**
-   * `queuing` holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
+   * queuing holds the configuration parameters for queuing. This field may be non-empty only if `type` is `"Queue"`.
    *
    * @schema io.k8s.api.flowcontrol.v1.LimitResponse#queuing
    */
   readonly queuing?: QueuingConfiguration;
 
   /**
-   * `type` is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
+   * type is "Queue" or "Reject". "Queue" means that requests that can not be executed upon arrival are held in a queue until they can be executed or a queuing limit is reached. "Reject" means that requests that can not be executed upon arrival are rejected. Required.
    *
    * @schema io.k8s.api.flowcontrol.v1.LimitResponse#type
    */
@@ -38097,7 +37591,7 @@ export function toJson_NetworkPolicyPeer(obj: NetworkPolicyPeer | undefined): Re
  */
 export interface OpaqueDeviceConfiguration {
   /**
-   * Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
+   * driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
    *
    * An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
    *
@@ -38108,7 +37602,7 @@ export interface OpaqueDeviceConfiguration {
   readonly driver: string;
 
   /**
-   * Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
+   * parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
    *
    * The length of the raw data must be smaller or equal to 10 Ki.
    *
@@ -38133,13 +37627,57 @@ export function toJson_OpaqueDeviceConfiguration(obj: OpaqueDeviceConfiguration 
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
+ * CapacityRequirements defines the capacity requirements for a specific device request.
+ *
+ * @schema io.k8s.api.resource.v1.CapacityRequirements
+ */
+export interface CapacityRequirements {
+  /**
+   * requests represent individual device capacity requests for distinct resources. Each requested name must be defined as a device capacity and/or a shared capacity (referenced by a device through consumesCounters).
+   *
+   * For a per-device capacity, this value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+   *
+   * With DRASharedConsumableCapacity enabled, a requested capacity may be provided as a shared capacity instead of a per-device capacity. If it is defined as both, the request must be satisfied by both independently.
+   *
+   * The domain prefix can be omitted, in which case it defaults to the driver of the device under evaluation. For example, "bandwidth: 1Gi" is equivalent to "<driver>/bandwidth: 1Gi" for a device published by driver "<driver>", regardless of which other, differently-domained "bandwidth" capacities that device might also have. To request one of those, the domain must be given explicitly, for example "example.com/bandwidth". Requesting the same driver capacity with and without the driver name as domain, for example "bandwidth: 1Gi" and "<driver>/bandwidth: 2Gi", is ambiguous and causes scheduling to fail with an error. For the sake of consistency there's no exception for such a conflict where the value is the same - that is still an error.
+   *
+   * When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.
+   *
+   * For any capacity that is not explicitly requested: - If no requestPolicy is set, the default consumed capacity is equal to the full device capacity
+   * (i.e., the whole device is claimed).
+   * - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
+   *
+   * If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim's status.devices[*].consumedCapacity field.
+   *
+   * Requests may have at most 32 entries. The values must not be negative.
+   *
+   * @schema io.k8s.api.resource.v1.CapacityRequirements#requests
+   */
+  readonly requests?: { [key: string]: Quantity };
+}
+
+/**
+ * Converts an object of type 'CapacityRequirements' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_CapacityRequirements(obj: CapacityRequirements | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'requests': ((obj.requests) === undefined) ? undefined : (Object.entries(obj.requests).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1]?.value }), {})),
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
  * CELDeviceSelector contains a CEL expression for selecting a device.
  *
  * @schema io.k8s.api.resource.v1.CELDeviceSelector
  */
 export interface CelDeviceSelector {
   /**
-   * Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
+   * expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
    *
    * The expression's input is an object named "device", which carries the following properties:
    * - driver (string): the name of the driver which defines this device.
@@ -38208,14 +37746,14 @@ export function toJson_CelDeviceSelector(obj: CelDeviceSelector | undefined): Re
  */
 export interface DeviceClaimConfiguration {
   /**
-   * Opaque provides driver-specific configuration parameters.
+   * opaque provides driver-specific configuration parameters.
    *
    * @schema io.k8s.api.resource.v1.DeviceClaimConfiguration#opaque
    */
   readonly opaque?: OpaqueDeviceConfiguration;
 
   /**
-   * Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+   * requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
    *
    * References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
    *
@@ -38246,7 +37784,7 @@ export function toJson_DeviceClaimConfiguration(obj: DeviceClaimConfiguration | 
  */
 export interface DeviceConstraint {
   /**
-   * DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
+   * distinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
    *
    * When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
    *
@@ -38261,7 +37799,7 @@ export interface DeviceConstraint {
   readonly distinctAttribute?: string;
 
   /**
-   * MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
+   * matchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
    *
    * For example, if you specified "dra.example.com/numa" (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn't, then it also will not be chosen.
    *
@@ -38274,7 +37812,7 @@ export interface DeviceConstraint {
   readonly matchAttribute?: string;
 
   /**
-   * Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
+   * requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
    *
    * References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the constraint applies to all subrequests.
    *
@@ -38306,7 +37844,7 @@ export function toJson_DeviceConstraint(obj: DeviceConstraint | undefined): Reco
  */
 export interface DeviceRequest {
   /**
-   * Exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
+   * exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
    *
    * One of Exactly or FirstAvailable must be set.
    *
@@ -38315,7 +37853,7 @@ export interface DeviceRequest {
   readonly exactly?: ExactDeviceRequest;
 
   /**
-   * FirstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
+   * firstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
    *
    * DRA does not yet implement scoring, so the scheduler will select the first set of devices that satisfies all the requests in the claim. And if the requirements can be satisfied on more than one node, other scheduling features will determine which node is chosen. This means that the set of devices allocated to a claim might not be the optimal set available to the cluster. Scoring will be implemented later.
    *
@@ -38324,7 +37862,7 @@ export interface DeviceRequest {
   readonly firstAvailable?: DeviceSubRequest[];
 
   /**
-   * Name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
+   * name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
    *
    * References using the name in the DeviceRequest will uniquely identify a request when the Exactly field is set. When the FirstAvailable field is set, a reference to the name of the DeviceRequest will match whatever subrequest is chosen by the scheduler.
    *
@@ -38358,62 +37896,64 @@ export function toJson_DeviceRequest(obj: DeviceRequest | undefined): Record<str
  */
 export interface DeviceAttribute {
   /**
-   * BoolValue is a true/false value.
+   * bool is a true/false value.
    *
    * @schema io.k8s.api.resource.v1.DeviceAttribute#bool
    */
   readonly bool?: boolean;
 
   /**
-   * BoolValues is a non-empty list of true/false values.
+   * bools is a non-empty list of true/false values.
+   *
+   * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
    *
    * @schema io.k8s.api.resource.v1.DeviceAttribute#bools
    */
   readonly bools?: boolean[];
 
   /**
-   * IntValue is a number.
+   * int is a number.
    *
    * @schema io.k8s.api.resource.v1.DeviceAttribute#int
    */
   readonly int?: number;
 
   /**
-   * IntValues is a non-empty list of numbers.
+   * ints is a non-empty list of numbers.
    *
-   * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+   * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
    *
    * @schema io.k8s.api.resource.v1.DeviceAttribute#ints
    */
   readonly ints?: number[];
 
   /**
-   * StringValue is a string. Must not be longer than 64 characters.
+   * string is a string. Must not be longer than 64 characters.
    *
    * @schema io.k8s.api.resource.v1.DeviceAttribute#string
    */
   readonly string?: string;
 
   /**
-   * StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+   * strings is a non-empty list of strings. Each string must not be longer than 64 characters.
    *
-   * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+   * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
    *
    * @schema io.k8s.api.resource.v1.DeviceAttribute#strings
    */
   readonly strings?: string[];
 
   /**
-   * VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+   * version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
    *
    * @schema io.k8s.api.resource.v1.DeviceAttribute#version
    */
   readonly version?: string;
 
   /**
-   * VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+   * versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
    *
-   * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+   * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
    *
    * @schema io.k8s.api.resource.v1.DeviceAttribute#versions
    */
@@ -38448,7 +37988,7 @@ export function toJson_DeviceAttribute(obj: DeviceAttribute | undefined): Record
  */
 export interface DeviceCapacity {
   /**
-   * RequestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
+   * requestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
    *
    * The Device must have allowMultipleAllocations set to true in order to set a requestPolicy.
    *
@@ -38459,7 +37999,7 @@ export interface DeviceCapacity {
   readonly requestPolicy?: CapacityRequestPolicy;
 
   /**
-   * Value defines how much of a certain capacity that device has.
+   * value defines how much of a certain capacity that device has.
    *
    * This field reflects the fixed total capacity and does not change. The consumed amount is tracked separately by scheduler and does not affect this value.
    *
@@ -38490,7 +38030,7 @@ export function toJson_DeviceCapacity(obj: DeviceCapacity | undefined): Record<s
  */
 export interface DeviceCounterConsumption {
   /**
-   * CompatibilityGroups is a list of opaque group names for this counter set consumption.
+   * compatibilityGroups is a list of opaque group names for this counter set consumption.
    *
    * Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
    *
@@ -38505,20 +38045,20 @@ export interface DeviceCounterConsumption {
   readonly compatibilityGroups?: string[];
 
   /**
-   * CounterSet is the name of the set from which the counters defined will be consumed.
+   * counterSet is the name of the set from which the counters defined will be consumed.
    *
    * @schema io.k8s.api.resource.v1.DeviceCounterConsumption#counterSet
    */
   readonly counterSet: string;
 
   /**
-   * Counters defines the counters that will be consumed by the device.
+   * counters defines the counters that will be consumed by the device.
    *
    * The maximum number of counters is 32.
    *
    * @schema io.k8s.api.resource.v1.DeviceCounterConsumption#counters
    */
-  readonly counters: { [key: string]: Counter };
+  readonly counters: { [key: string]: CounterRequirement };
 }
 
 /**
@@ -38530,7 +38070,7 @@ export function toJson_DeviceCounterConsumption(obj: DeviceCounterConsumption | 
   const result = {
     'compatibilityGroups': obj.compatibilityGroups?.map(y => y),
     'counterSet': obj.counterSet,
-    'counters': ((obj.counters) === undefined) ? undefined : (Object.entries(obj.counters).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: toJson_Counter(i[1]) }), {})),
+    'counters': ((obj.counters) === undefined) ? undefined : (Object.entries(obj.counters).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: toJson_CounterRequirement(i[1]) }), {})),
   };
   // filter undefined values
   return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
@@ -38544,14 +38084,14 @@ export function toJson_DeviceCounterConsumption(obj: DeviceCounterConsumption | 
  */
 export interface NodeAllocatableResource {
   /**
-   * Mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
+   * mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
    *
    * @schema io.k8s.api.resource.v1.NodeAllocatableResource#mapping
    */
   readonly mapping?: NodeAllocatableMapping;
 
   /**
-   * Overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
+   * overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
    *
    * @schema io.k8s.api.resource.v1.NodeAllocatableResource#overhead
    */
@@ -38580,14 +38120,14 @@ export function toJson_NodeAllocatableResource(obj: NodeAllocatableResource | un
  */
 export interface NodeSelectorTerm {
   /**
-   * A list of node selector requirements by node's labels.
+   * matchExpressions is a list of node selector requirements by node's labels.
    *
    * @schema io.k8s.api.core.v1.NodeSelectorTerm#matchExpressions
    */
   readonly matchExpressions?: NodeSelectorRequirement[];
 
   /**
-   * A list of node selector requirements by node's fields.
+   * matchFields is a list of node selector requirements by node's fields.
    *
    * @schema io.k8s.api.core.v1.NodeSelectorTerm#matchFields
    */
@@ -38610,13 +38150,24 @@ export function toJson_NodeSelectorTerm(obj: NodeSelectorTerm | undefined): Reco
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * Counter describes a quantity associated with a device.
+ * Counter describes a quantity that is available in a counter set.
  *
  * @schema io.k8s.api.resource.v1.Counter
  */
 export interface Counter {
   /**
-   * Value defines how much of a certain device counter is available.
+   * consumptionPolicy defines how devices consume this counter. The consumed amount is rounded up according to the policy and must satisfy its limits.
+   *
+   * If unset, devices can consume any amount up to the available counter value. If and only if the required amount is unspecified, then the policy default is used (if set) or the full counter value (if not set).
+   *
+   * Fixed consumption of already allocated devices is resolved using the current policy and counted even if it violates the policy's limits.
+   *
+   * @schema io.k8s.api.resource.v1.Counter#consumptionPolicy
+   */
+  readonly consumptionPolicy?: CapacityRequestPolicy;
+
+  /**
+   * value defines how much of a certain device counter is available.
    *
    * @schema io.k8s.api.resource.v1.Counter#value
    */
@@ -38630,550 +38181,7 @@ export interface Counter {
 export function toJson_Counter(obj: Counter | undefined): Record<string, any> | undefined {
   if (obj === undefined) { return undefined; }
   const result = {
-    'value': obj.value?.value,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * OpaqueDeviceConfiguration contains configuration parameters for a driver in a format defined by the driver vendor.
- *
- * @schema io.k8s.api.resource.v1beta1.OpaqueDeviceConfiguration
- */
-export interface OpaqueDeviceConfigurationV1Beta1 {
-  /**
-   * Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
-   *
-   * An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
-   *
-   * Must be a DNS subdomain and should end with a DNS domain owned by the vendor of the driver. It should use only lower case characters.
-   *
-   * @schema io.k8s.api.resource.v1beta1.OpaqueDeviceConfiguration#driver
-   */
-  readonly driver: string;
-
-  /**
-   * Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
-   *
-   * The length of the raw data must be smaller or equal to 10 Ki.
-   *
-   * @schema io.k8s.api.resource.v1beta1.OpaqueDeviceConfiguration#parameters
-   */
-  readonly parameters: any;
-}
-
-/**
- * Converts an object of type 'OpaqueDeviceConfigurationV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_OpaqueDeviceConfigurationV1Beta1(obj: OpaqueDeviceConfigurationV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'driver': obj.driver,
-    'parameters': obj.parameters,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * CELDeviceSelector contains a CEL expression for selecting a device.
- *
- * @schema io.k8s.api.resource.v1beta1.CELDeviceSelector
- */
-export interface CelDeviceSelectorV1Beta1 {
-  /**
-   * Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
-   *
-   * The expression's input is an object named "device", which carries the following properties:
-   * - driver (string): the name of the driver which defines this device.
-   * - attributes (map[string]object): the device's attributes, grouped by prefix
-   * (e.g. device.attributes["dra.example.com"] evaluates to an object with all
-   * of the attributes which were prefixed by "dra.example.com").
-   * - capacity (map[string]object): the device's capacities, grouped by prefix.
-   * - allowMultipleAllocations (bool): the allowMultipleAllocations property of the device
-   * (v1.34+ with the DRAConsumableCapacity feature enabled).
-   *
-   * Example: Consider a device with driver="dra.example.com", which exposes two attributes named "model" and "ext.example.com/family" and which exposes one capacity named "modules". This input to this expression would have the following fields:
-   *
-   * device.driver
-   * device.attributes["dra.example.com"].model
-   * device.attributes["ext.example.com"].family
-   * device.capacity["dra.example.com"].modules
-   *
-   * The device.driver field can be used to check for a specific driver, either as a high-level precondition (i.e. you only want to consider devices from this driver) or as part of a multi-clause expression that is meant to consider devices from different drivers.
-   *
-   * The value type of each attribute is defined by the device definition, and users who write these expressions must consult the documentation for their specific drivers. The value type of each capacity is Quantity.
-   *
-   * If an unknown prefix is used as a lookup in either device.attributes or device.capacity, an empty map will be returned. Any reference to an unknown field will cause an evaluation error and allocation to abort.
-   *
-   * A robust expression should check for the existence of attributes before referencing them.
-   *
-   * Common errors: - "no such key": Use optional chaining (.? followed by orValue())
-   * or guarding the check with has() for optional fields.
-   * See CEL Optional Types for details:
-   * https://pkg.go.dev/github.com/google/cel-go@v0.17.4/cel#OptionalTypes
-   *
-   * For more CEL expression syntax and examples, see: https://kubernetes.io/docs/reference/using-api/cel/
-   *
-   * For ease of use, the cel.bind() function is enabled, and can be used to simplify expressions that access multiple attributes with the same domain. For example:
-   *
-   * cel.bind(dra, device.attributes["dra.example.com"], dra.someBool && dra.anotherBool)
-   *
-   * When the DRAListTypeAttributes feature gate is enabled, the includes() helper is available and it can work for both scalar and list-type attributes. It was introduced to support smooth migration from scalar attributes to list-type attributes while keeping CEL expressions simple. For example:
-   *
-   * device.attributes["dra.example.com"].models.includes("some-model")
-   *
-   * The length of the expression must be smaller or equal to 10 Ki. The cost of evaluating it is also limited based on the estimated number of logical steps.
-   *
-   * @schema io.k8s.api.resource.v1beta1.CELDeviceSelector#expression
-   */
-  readonly expression: string;
-}
-
-/**
- * Converts an object of type 'CelDeviceSelectorV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_CelDeviceSelectorV1Beta1(obj: CelDeviceSelectorV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'expression': obj.expression,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * DeviceClaimConfiguration is used for configuration parameters in DeviceClaim.
- *
- * @schema io.k8s.api.resource.v1beta1.DeviceClaimConfiguration
- */
-export interface DeviceClaimConfigurationV1Beta1 {
-  /**
-   * Opaque provides driver-specific configuration parameters.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceClaimConfiguration#opaque
-   */
-  readonly opaque?: OpaqueDeviceConfigurationV1Beta1;
-
-  /**
-   * Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
-   *
-   * References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceClaimConfiguration#requests
-   */
-  readonly requests?: string[];
-}
-
-/**
- * Converts an object of type 'DeviceClaimConfigurationV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_DeviceClaimConfigurationV1Beta1(obj: DeviceClaimConfigurationV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'opaque': toJson_OpaqueDeviceConfigurationV1Beta1(obj.opaque),
-    'requests': obj.requests?.map(y => y),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * DeviceConstraint must have exactly one field set besides Requests.
- *
- * @schema io.k8s.api.resource.v1beta1.DeviceConstraint
- */
-export interface DeviceConstraintV1Beta1 {
-  /**
-   * DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
-   *
-   * When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
-   *
-   * This acts as the inverse of MatchAttribute.
-   *
-   * This constraint is used to avoid allocating multiple requests to the same device by ensuring attribute-level differentiation.
-   *
-   * This is useful for scenarios where resource requests must be fulfilled by separate physical devices. For example, a container requests two network interfaces that must be allocated from two different physical NICs.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceConstraint#distinctAttribute
-   */
-  readonly distinctAttribute?: string;
-
-  /**
-   * MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
-   *
-   * For example, if you specified "dra.example.com/numa" (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn't, then it also will not be chosen.
-   *
-   * When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics(i.e., element order and duplicates are ignored): list-valued attributes match when the intersection across all devices is non-empty. Scalar values are treated as singleton sets for backward compatibility.
-   *
-   * Must include the domain qualifier.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceConstraint#matchAttribute
-   */
-  readonly matchAttribute?: string;
-
-  /**
-   * Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
-   *
-   * References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the constraint applies to all subrequests.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceConstraint#requests
-   */
-  readonly requests?: string[];
-}
-
-/**
- * Converts an object of type 'DeviceConstraintV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_DeviceConstraintV1Beta1(obj: DeviceConstraintV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'distinctAttribute': obj.distinctAttribute,
-    'matchAttribute': obj.matchAttribute,
-    'requests': obj.requests?.map(y => y),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * DeviceRequest is a request for devices required for a claim. This is typically a request for a single resource like a device, but can also ask for several identical devices.
- *
- * @schema io.k8s.api.resource.v1beta1.DeviceRequest
- */
-export interface DeviceRequestV1Beta1 {
-  /**
-   * AdminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
-   *
-   * This field can only be set when deviceClassName is set and no subrequests are specified in the firstAvailable list.
-   *
-   * This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceRequest#adminAccess
-   */
-  readonly adminAccess?: boolean;
-
-  /**
-   * AllocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
-   *
-   * - ExactCount: This request is for a specific number of devices.
-   * This is the default. The exact number is provided in the
-   * count field.
-   *
-   * - All: This request is for all of the matching devices in a pool.
-   * At least one device must exist on the node for the allocation to succeed.
-   * Allocation will fail if some devices are already allocated,
-   * unless adminAccess is requested.
-   *
-   * If AllocationMode is not specified, the default mode is ExactCount. If the mode is ExactCount and count is not specified, the default count is one. Any other requests must specify this field.
-   *
-   * This field can only be set when deviceClassName is set and no subrequests are specified in the firstAvailable list.
-   *
-   * More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceRequest#allocationMode
-   */
-  readonly allocationMode?: string;
-
-  /**
-   * Capacity define resource requirements against each capacity.
-   *
-   * If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
-   *
-   * Applies to each device allocation. If Count > 1, the request fails if there aren't enough devices that meet the requirements. If AllocationMode is set to All, the request fails if there are devices that otherwise match the request, and have this capacity, with a value >= the requested amount, but which cannot be allocated to this request.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceRequest#capacity
-   */
-  readonly capacity?: CapacityRequirementsV1Beta1;
-
-  /**
-   * Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
-   *
-   * This field can only be set when deviceClassName is set and no subrequests are specified in the firstAvailable list.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceRequest#count
-   */
-  readonly count?: number;
-
-  /**
-   * DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
-   *
-   * Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
-   *
-   * Every derived attribute defined in this list must be referenced by at least one MatchAttribute or DistinctAttribute constraint in the `.devices.constraints` list.
-   *
-   * The maximum number of derived attributes is 32.
-   *
-   * This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceRequest#derivedAttributes
-   */
-  readonly derivedAttributes?: DeviceDerivedAttributeV1Beta1[];
-
-  /**
-   * DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
-   *
-   * A class is required if no subrequests are specified in the firstAvailable list and no class can be set if subrequests are specified in the firstAvailable list. Which classes are available depends on the cluster.
-   *
-   * Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceRequest#deviceClassName
-   */
-  readonly deviceClassName?: string;
-
-  /**
-   * FirstAvailable contains subrequests, of which exactly one will be satisfied by the scheduler to satisfy this request. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one cannot be used.
-   *
-   * This field may only be set in the entries of DeviceClaim.Requests.
-   *
-   * DRA does not yet implement scoring, so the scheduler will select the first set of devices that satisfies all the requests in the claim. And if the requirements can be satisfied on more than one node, other scheduling features will determine which node is chosen. This means that the set of devices allocated to a claim might not be the optimal set available to the cluster. Scoring will be implemented later.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceRequest#firstAvailable
-   */
-  readonly firstAvailable?: DeviceSubRequestV1Beta1[];
-
-  /**
-   * Name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
-   *
-   * Must be a DNS label and unique among all DeviceRequests in a ResourceClaim.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceRequest#name
-   */
-  readonly name: string;
-
-  /**
-   * Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
-   *
-   * This field can only be set when deviceClassName is set and no subrequests are specified in the firstAvailable list.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceRequest#selectors
-   */
-  readonly selectors?: DeviceSelectorV1Beta1[];
-
-  /**
-   * If specified, the request's tolerations.
-   *
-   * Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
-   *
-   * In addition, should any of the allocated devices get tainted with NoExecute after allocation and that effect is not tolerated, then all pods consuming the ResourceClaim get deleted to evict them. The scheduler will not let new pods reserve the claim while it has these tainted devices. Once all pods are evicted, the claim will get deallocated.
-   *
-   * The maximum number of tolerations is 16.
-   *
-   * This field can only be set when deviceClassName is set and no subrequests are specified in the firstAvailable list.
-   *
-   * This is a beta field and requires enabling the DRADeviceTaints feature gate.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceRequest#tolerations
-   */
-  readonly tolerations?: DeviceTolerationV1Beta1[];
-}
-
-/**
- * Converts an object of type 'DeviceRequestV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_DeviceRequestV1Beta1(obj: DeviceRequestV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'adminAccess': obj.adminAccess,
-    'allocationMode': obj.allocationMode,
-    'capacity': toJson_CapacityRequirementsV1Beta1(obj.capacity),
-    'count': obj.count,
-    'derivedAttributes': obj.derivedAttributes?.map(y => toJson_DeviceDerivedAttributeV1Beta1(y)),
-    'deviceClassName': obj.deviceClassName,
-    'firstAvailable': obj.firstAvailable?.map(y => toJson_DeviceSubRequestV1Beta1(y)),
-    'name': obj.name,
-    'selectors': obj.selectors?.map(y => toJson_DeviceSelectorV1Beta1(y)),
-    'tolerations': obj.tolerations?.map(y => toJson_DeviceTolerationV1Beta1(y)),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * BasicDevice defines one device instance.
- *
- * @schema io.k8s.api.resource.v1beta1.BasicDevice
- */
-export interface BasicDeviceV1Beta1 {
-  /**
-   * AllNodes indicates that all nodes have access to the device.
-   *
-   * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
-   *
-   * @schema io.k8s.api.resource.v1beta1.BasicDevice#allNodes
-   */
-  readonly allNodes?: boolean;
-
-  /**
-   * AllowMultipleAllocations marks whether the device is allowed to be allocated to multiple DeviceRequests.
-   *
-   * If AllowMultipleAllocations is set to true, the device can be allocated more than once, and all of its capacity is consumable, regardless of whether the requestPolicy is defined or not.
-   *
-   * @schema io.k8s.api.resource.v1beta1.BasicDevice#allowMultipleAllocations
-   */
-  readonly allowMultipleAllocations?: boolean;
-
-  /**
-   * Attributes defines the set of attributes for this device. The name of each attribute must be unique in that set.
-   *
-   * The maximum number of attributes and capacities combined is 32.
-   *
-   * @schema io.k8s.api.resource.v1beta1.BasicDevice#attributes
-   */
-  readonly attributes?: { [key: string]: DeviceAttributeV1Beta1 };
-
-  /**
-   * BindingConditions defines the conditions for proceeding with binding. All of these conditions must be set in the per-device status conditions with a value of True to proceed with binding the pod to the node while scheduling the pod.
-   *
-   * The maximum number of binding conditions is 4.
-   *
-   * The conditions must be a valid condition type string.
-   *
-   * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
-   *
-   * @schema io.k8s.api.resource.v1beta1.BasicDevice#bindingConditions
-   */
-  readonly bindingConditions?: string[];
-
-  /**
-   * BindingFailureConditions defines the conditions for binding failure. They may be set in the per-device status conditions. If any is true, a binding failure occurred.
-   *
-   * The maximum number of binding failure conditions is 4.
-   *
-   * The conditions must be a valid condition type string.
-   *
-   * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
-   *
-   * @schema io.k8s.api.resource.v1beta1.BasicDevice#bindingFailureConditions
-   */
-  readonly bindingFailureConditions?: string[];
-
-  /**
-   * BindsToNode indicates if the usage of an allocation involving this device has to be limited to exactly the node that was chosen when allocating the claim. If set to true, the scheduler will set the ResourceClaim.Status.Allocation.NodeSelector to match the node where the allocation was made.
-   *
-   * This is a beta field and requires enabling the DRADeviceBindingConditions and DRAResourceClaimDeviceStatus feature gates.
-   *
-   * @schema io.k8s.api.resource.v1beta1.BasicDevice#bindsToNode
-   */
-  readonly bindsToNode?: boolean;
-
-  /**
-   * Capacity defines the set of capacities for this device. The name of each capacity must be unique in that set.
-   *
-   * The maximum number of attributes and capacities combined is 32.
-   *
-   * @schema io.k8s.api.resource.v1beta1.BasicDevice#capacity
-   */
-  readonly capacity?: { [key: string]: DeviceCapacityV1Beta1 };
-
-  /**
-   * ConsumesCounters defines a list of references to sharedCounters and the set of counters that the device will consume from those counter sets.
-   *
-   * There can only be a single entry per counterSet.
-   *
-   * The maximum number of device counter consumptions per device is 2.
-   *
-   * @schema io.k8s.api.resource.v1beta1.BasicDevice#consumesCounters
-   */
-  readonly consumesCounters?: DeviceCounterConsumptionV1Beta1[];
-
-  /**
-   * NodeAllocatableResources defines the mapping of node resources that are managed by the DRA driver exposing this device. This includes resources currently reported in v1.Node `status.allocatable` that are not extended resources (see https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#extended-resources). Examples include "cpu", "memory", "ephemeral-storage", and hugepages. In addition to standard requests made through the Pod `spec`, these resources can also be requested through claims and allocated by the DRA driver. For example, a CPU DRA driver might allocate exclusive CPUs or auxiliary node memory dependencies of an accelerator device. The keys of this map are the node-allocatable resource names (e.g., "cpu", "memory"). Extended resource names are not permitted as keys.
-   *
-   * @schema io.k8s.api.resource.v1beta1.BasicDevice#nodeAllocatableResources
-   */
-  readonly nodeAllocatableResources?: { [key: string]: NodeAllocatableResourceV1Beta1 };
-
-  /**
-   * NodeName identifies the node where the device is available.
-   *
-   * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
-   *
-   * @schema io.k8s.api.resource.v1beta1.BasicDevice#nodeName
-   */
-  readonly nodeName?: string;
-
-  /**
-   * NodeSelector defines the nodes where the device is available.
-   *
-   * Must use exactly one term.
-   *
-   * Must only be set if Spec.PerDeviceNodeSelection is set to true. At most one of NodeName, NodeSelector and AllNodes can be set.
-   *
-   * @schema io.k8s.api.resource.v1beta1.BasicDevice#nodeSelector
-   */
-  readonly nodeSelector?: NodeSelector;
-
-  /**
-   * If specified, these are the driver-defined taints.
-   *
-   * The maximum number of taints is 16. If taints are set for any device in a ResourceSlice, then the maximum number of allowed devices per ResourceSlice is 64 instead of 128.
-   *
-   * This is a beta field and requires enabling the DRADeviceTaints feature gate.
-   *
-   * @schema io.k8s.api.resource.v1beta1.BasicDevice#taints
-   */
-  readonly taints?: DeviceTaintV1Beta1[];
-}
-
-/**
- * Converts an object of type 'BasicDeviceV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_BasicDeviceV1Beta1(obj: BasicDeviceV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'allNodes': obj.allNodes,
-    'allowMultipleAllocations': obj.allowMultipleAllocations,
-    'attributes': ((obj.attributes) === undefined) ? undefined : (Object.entries(obj.attributes).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: toJson_DeviceAttributeV1Beta1(i[1]) }), {})),
-    'bindingConditions': obj.bindingConditions?.map(y => y),
-    'bindingFailureConditions': obj.bindingFailureConditions?.map(y => y),
-    'bindsToNode': obj.bindsToNode,
-    'capacity': ((obj.capacity) === undefined) ? undefined : (Object.entries(obj.capacity).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: toJson_DeviceCapacityV1Beta1(i[1]) }), {})),
-    'consumesCounters': obj.consumesCounters?.map(y => toJson_DeviceCounterConsumptionV1Beta1(y)),
-    'nodeAllocatableResources': ((obj.nodeAllocatableResources) === undefined) ? undefined : (Object.entries(obj.nodeAllocatableResources).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: toJson_NodeAllocatableResourceV1Beta1(i[1]) }), {})),
-    'nodeName': obj.nodeName,
-    'nodeSelector': toJson_NodeSelector(obj.nodeSelector),
-    'taints': obj.taints?.map(y => toJson_DeviceTaintV1Beta1(y)),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * Counter describes a quantity associated with a device.
- *
- * @schema io.k8s.api.resource.v1beta1.Counter
- */
-export interface CounterV1Beta1 {
-  /**
-   * Value defines how much of a certain device counter is available.
-   *
-   * @schema io.k8s.api.resource.v1beta1.Counter#value
-   */
-  readonly value: Quantity;
-}
-
-/**
- * Converts an object of type 'CounterV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_CounterV1Beta1(obj: CounterV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
+    'consumptionPolicy': toJson_CapacityRequestPolicy(obj.consumptionPolicy),
     'value': obj.value?.value,
   };
   // filter undefined values
@@ -39188,7 +38196,7 @@ export function toJson_CounterV1Beta1(obj: CounterV1Beta1 | undefined): Record<s
  */
 export interface OpaqueDeviceConfigurationV1Beta2 {
   /**
-   * Driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
+   * driver is used to determine which kubelet plugin needs to be passed these configuration parameters.
    *
    * An admission policy provided by the driver developer could use this to decide whether it needs to validate them.
    *
@@ -39199,7 +38207,7 @@ export interface OpaqueDeviceConfigurationV1Beta2 {
   readonly driver: string;
 
   /**
-   * Parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
+   * parameters can contain arbitrary data. It is the responsibility of the driver developer to handle validation and versioning. Typically this includes self-identification and a version ("kind" + "apiVersion" for Kubernetes types), with conversion between different versions.
    *
    * The length of the raw data must be smaller or equal to 10 Ki.
    *
@@ -39224,13 +38232,57 @@ export function toJson_OpaqueDeviceConfigurationV1Beta2(obj: OpaqueDeviceConfigu
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
+ * CapacityRequirements defines the capacity requirements for a specific device request.
+ *
+ * @schema io.k8s.api.resource.v1beta2.CapacityRequirements
+ */
+export interface CapacityRequirementsV1Beta2 {
+  /**
+   * requests represent individual device capacity requests for distinct resources. Each requested name must be defined as a device capacity and/or a shared capacity (referenced by a device through consumesCounters).
+   *
+   * For a per-device capacity, this value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
+   *
+   * With DRASharedConsumableCapacity enabled, a requested capacity may be provided as a shared capacity instead of a per-device capacity. If it is defined as both, the request must be satisfied by both independently.
+   *
+   * The domain prefix can be omitted, in which case it defaults to the driver of the device under evaluation. For example, "bandwidth: 1Gi" is equivalent to "<driver>/bandwidth: 1Gi" for a device published by driver "<driver>", regardless of which other, differently-domained "bandwidth" capacities that device might also have. To request one of those, the domain must be given explicitly, for example "example.com/bandwidth". Requesting the same driver capacity with and without the driver name as domain, for example "bandwidth: 1Gi" and "<driver>/bandwidth: 2Gi", is ambiguous and causes scheduling to fail with an error. For the sake of consistency there's no exception for such a conflict where the value is the same - that is still an error.
+   *
+   * When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.
+   *
+   * For any capacity that is not explicitly requested: - If no requestPolicy is set, the default consumed capacity is equal to the full device capacity
+   * (i.e., the whole device is claimed).
+   * - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
+   *
+   * If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices[*].consumedCapacity field.
+   *
+   * Requests may have at most 32 entries. The values must not be negative.
+   *
+   * @schema io.k8s.api.resource.v1beta2.CapacityRequirements#requests
+   */
+  readonly requests?: { [key: string]: Quantity };
+}
+
+/**
+ * Converts an object of type 'CapacityRequirementsV1Beta2' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_CapacityRequirementsV1Beta2(obj: CapacityRequirementsV1Beta2 | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'requests': ((obj.requests) === undefined) ? undefined : (Object.entries(obj.requests).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1]?.value }), {})),
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
  * CELDeviceSelector contains a CEL expression for selecting a device.
  *
  * @schema io.k8s.api.resource.v1beta2.CELDeviceSelector
  */
 export interface CelDeviceSelectorV1Beta2 {
   /**
-   * Expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
+   * expression is a CEL expression which evaluates a single device. It must evaluate to true when the device under consideration satisfies the desired criteria, and false when it does not. Any other result is an error and causes allocation of devices to abort.
    *
    * The expression's input is an object named "device", which carries the following properties:
    * - driver (string): the name of the driver which defines this device.
@@ -39299,14 +38351,14 @@ export function toJson_CelDeviceSelectorV1Beta2(obj: CelDeviceSelectorV1Beta2 | 
  */
 export interface DeviceClaimConfigurationV1Beta2 {
   /**
-   * Opaque provides driver-specific configuration parameters.
+   * opaque provides driver-specific configuration parameters.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceClaimConfiguration#opaque
    */
   readonly opaque?: OpaqueDeviceConfigurationV1Beta2;
 
   /**
-   * Requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
+   * requests lists the names of requests where the configuration applies. If empty, it applies to all requests.
    *
    * References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the configuration applies to all subrequests.
    *
@@ -39337,7 +38389,7 @@ export function toJson_DeviceClaimConfigurationV1Beta2(obj: DeviceClaimConfigura
  */
 export interface DeviceConstraintV1Beta2 {
   /**
-   * DistinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
+   * distinctAttribute requires that all devices in question have this attribute and that its type and value are unique across those devices.
    *
    * When the DRAListTypeAttributes feature gate is enabled, comparison uses set semantics (i.e., element order and duplicates are ignored): list-valued attributes must be pairwise disjoint across devices. Scalar values are treated as singleton sets for backward compatibility.
    *
@@ -39352,7 +38404,7 @@ export interface DeviceConstraintV1Beta2 {
   readonly distinctAttribute?: string;
 
   /**
-   * MatchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
+   * matchAttribute requires that all devices in question have this attribute and that its type and value are the same across those devices.
    *
    * For example, if you specified "dra.example.com/numa" (a hypothetical example!), then only devices in the same NUMA node will be chosen. A device which does not have that attribute will not be chosen. All devices should use a value of the same type for this attribute because that is part of its specification, but if one device doesn't, then it also will not be chosen.
    *
@@ -39365,7 +38417,7 @@ export interface DeviceConstraintV1Beta2 {
   readonly matchAttribute?: string;
 
   /**
-   * Requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
+   * requests is a list of the one or more requests in this claim which must co-satisfy this constraint. If a request is fulfilled by multiple devices, then all of the devices must satisfy the constraint. If this is not specified, this constraint applies to all requests in this claim.
    *
    * References to subrequests must include the name of the main request and may include the subrequest using the format <main request>[/<subrequest>]. If just the main request is given, the constraint applies to all subrequests.
    *
@@ -39397,7 +38449,7 @@ export function toJson_DeviceConstraintV1Beta2(obj: DeviceConstraintV1Beta2 | un
  */
 export interface DeviceRequestV1Beta2 {
   /**
-   * Exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
+   * exactly specifies the details for a single request that must be met exactly for the request to be satisfied.
    *
    * One of Exactly or FirstAvailable must be set.
    *
@@ -39406,7 +38458,7 @@ export interface DeviceRequestV1Beta2 {
   readonly exactly?: ExactDeviceRequestV1Beta2;
 
   /**
-   * FirstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
+   * firstAvailable contains subrequests, of which exactly one will be selected by the scheduler. It tries to satisfy them in the order in which they are listed here. So if there are two entries in the list, the scheduler will only check the second one if it determines that the first one can not be used.
    *
    * DRA does not yet implement scoring, so the scheduler will select the first set of devices that satisfies all the requests in the claim. And if the requirements can be satisfied on more than one node, other scheduling features will determine which node is chosen. This means that the set of devices allocated to a claim might not be the optimal set available to the cluster. Scoring will be implemented later.
    *
@@ -39415,7 +38467,7 @@ export interface DeviceRequestV1Beta2 {
   readonly firstAvailable?: DeviceSubRequestV1Beta2[];
 
   /**
-   * Name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
+   * name can be used to reference this request in a pod.spec.containers[].resources.claims entry and in a constraint of the claim.
    *
    * References using the name in the DeviceRequest will uniquely identify a request when the Exactly field is set. When the FirstAvailable field is set, a reference to the name of the DeviceRequest will match whatever subrequest is chosen by the scheduler.
    *
@@ -39449,62 +38501,64 @@ export function toJson_DeviceRequestV1Beta2(obj: DeviceRequestV1Beta2 | undefine
  */
 export interface DeviceAttributeV1Beta2 {
   /**
-   * BoolValue is a true/false value.
+   * bool is a true/false value.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceAttribute#bool
    */
   readonly bool?: boolean;
 
   /**
-   * BoolValues is a non-empty list of true/false values.
+   * bools is a non-empty list of true/false values.
+   *
+   * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceAttribute#bools
    */
   readonly bools?: boolean[];
 
   /**
-   * IntValue is a number.
+   * int is a number.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceAttribute#int
    */
   readonly int?: number;
 
   /**
-   * IntValues is a non-empty list of numbers.
+   * ints is a non-empty list of numbers.
    *
-   * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+   * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceAttribute#ints
    */
   readonly ints?: number[];
 
   /**
-   * StringValue is a string. Must not be longer than 64 characters.
+   * string is a string. Must not be longer than 64 characters.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceAttribute#string
    */
   readonly string?: string;
 
   /**
-   * StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
+   * strings is a non-empty list of strings. Each string must not be longer than 64 characters.
    *
-   * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+   * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceAttribute#strings
    */
   readonly strings?: string[];
 
   /**
-   * VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
+   * version is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceAttribute#version
    */
   readonly version?: string;
 
   /**
-   * VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
+   * versions is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
    *
-   * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
+   * This is a beta field and requires enabling the DRAListTypeAttributes feature gate (enabled by default).
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceAttribute#versions
    */
@@ -39539,7 +38593,7 @@ export function toJson_DeviceAttributeV1Beta2(obj: DeviceAttributeV1Beta2 | unde
  */
 export interface DeviceCapacityV1Beta2 {
   /**
-   * RequestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
+   * requestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
    *
    * The Device must have allowMultipleAllocations set to true in order to set a requestPolicy.
    *
@@ -39550,7 +38604,7 @@ export interface DeviceCapacityV1Beta2 {
   readonly requestPolicy?: CapacityRequestPolicyV1Beta2;
 
   /**
-   * Value defines how much of a certain capacity that device has.
+   * value defines how much of a certain capacity that device has.
    *
    * This field reflects the fixed total capacity and does not change. The consumed amount is tracked separately by scheduler and does not affect this value.
    *
@@ -39581,7 +38635,7 @@ export function toJson_DeviceCapacityV1Beta2(obj: DeviceCapacityV1Beta2 | undefi
  */
 export interface DeviceCounterConsumptionV1Beta2 {
   /**
-   * CompatibilityGroups is a list of opaque group names for this counter set consumption.
+   * compatibilityGroups is a list of opaque group names for this counter set consumption.
    *
    * Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
    *
@@ -39596,20 +38650,20 @@ export interface DeviceCounterConsumptionV1Beta2 {
   readonly compatibilityGroups?: string[];
 
   /**
-   * CounterSet is the name of the set from which the counters defined will be consumed.
+   * counterSet is the name of the set from which the counters defined will be consumed.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceCounterConsumption#counterSet
    */
   readonly counterSet: string;
 
   /**
-   * Counters defines the counters that will be consumed by the device.
+   * counters defines the counters that will be consumed by the device.
    *
    * The maximum number of counters is 32.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceCounterConsumption#counters
    */
-  readonly counters: { [key: string]: CounterV1Beta2 };
+  readonly counters: { [key: string]: CounterRequirementV1Beta2 };
 }
 
 /**
@@ -39621,7 +38675,7 @@ export function toJson_DeviceCounterConsumptionV1Beta2(obj: DeviceCounterConsump
   const result = {
     'compatibilityGroups': obj.compatibilityGroups?.map(y => y),
     'counterSet': obj.counterSet,
-    'counters': ((obj.counters) === undefined) ? undefined : (Object.entries(obj.counters).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: toJson_CounterV1Beta2(i[1]) }), {})),
+    'counters': ((obj.counters) === undefined) ? undefined : (Object.entries(obj.counters).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: toJson_CounterRequirementV1Beta2(i[1]) }), {})),
   };
   // filter undefined values
   return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
@@ -39635,14 +38689,14 @@ export function toJson_DeviceCounterConsumptionV1Beta2(obj: DeviceCounterConsump
  */
 export interface NodeAllocatableResourceV1Beta2 {
   /**
-   * Mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
+   * mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
    *
    * @schema io.k8s.api.resource.v1beta2.NodeAllocatableResource#mapping
    */
   readonly mapping?: NodeAllocatableMappingV1Beta2;
 
   /**
-   * Overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
+   * overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
    *
    * @schema io.k8s.api.resource.v1beta2.NodeAllocatableResource#overhead
    */
@@ -39665,13 +38719,24 @@ export function toJson_NodeAllocatableResourceV1Beta2(obj: NodeAllocatableResour
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * Counter describes a quantity associated with a device.
+ * Counter describes a quantity that is available in a counter set.
  *
  * @schema io.k8s.api.resource.v1beta2.Counter
  */
 export interface CounterV1Beta2 {
   /**
-   * Value defines how much of a certain device counter is available.
+   * consumptionPolicy defines how devices consume this counter. The consumed amount is rounded up according to the policy and must satisfy its limits.
+   *
+   * If unset, devices can consume any amount up to the available counter value. If and only if the required amount is unspecified, then the policy default is used (if set) or the full counter value (if not set).
+   *
+   * Fixed consumption of already allocated devices is resolved using the current policy and counted even if it violates the policy's limits.
+   *
+   * @schema io.k8s.api.resource.v1beta2.Counter#consumptionPolicy
+   */
+  readonly consumptionPolicy?: CapacityRequestPolicyV1Beta2;
+
+  /**
+   * value defines how much of a certain device counter is available.
    *
    * @schema io.k8s.api.resource.v1beta2.Counter#value
    */
@@ -39685,6 +38750,7 @@ export interface CounterV1Beta2 {
 export function toJson_CounterV1Beta2(obj: CounterV1Beta2 | undefined): Record<string, any> | undefined {
   if (obj === undefined) { return undefined; }
   const result = {
+    'consumptionPolicy': toJson_CapacityRequestPolicyV1Beta2(obj.consumptionPolicy),
     'value': obj.value?.value,
   };
   // filter undefined values
@@ -39699,7 +38765,7 @@ export function toJson_CounterV1Beta2(obj: CounterV1Beta2 | undefined): Record<s
  */
 export interface TopologyConstraintV1Alpha3 {
   /**
-   * key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Examples: "topology.kubernetes.io/rack"
+   * key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
    *
    * @schema io.k8s.api.scheduling.v1alpha3.TopologyConstraint#key
    */
@@ -39727,7 +38793,9 @@ export function toJson_TopologyConstraintV1Alpha3(obj: TopologyConstraintV1Alpha
  */
 export interface CompositeGangSchedulingPolicyV1Alpha3 {
   /**
-   * minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer.
+   * minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer. This field is mutable to support workload scaling.
+   *
+   * Note that the scheduler operates on an eventually consistent model. Updates to minGroupCount may not be immediately reflected in scheduling decisions due to propagation delays. If minGroupCount is updated while a scheduling cycle is in progress for that group, the new value may not take effect until the next cycle. Moreover, minGroupCount is only enforced during scheduling, meaning that modifications to this field do not affect already-scheduled pods, applying only to those evaluated in future cycles.
    *
    * @schema io.k8s.api.scheduling.v1alpha3.CompositeGangSchedulingPolicy#minGroupCount
    */
@@ -39785,7 +38853,7 @@ export function toJson_GangSchedulingPolicyV1Alpha3(obj: GangSchedulingPolicyV1A
  */
 export interface TopologyConstraintV1Beta1 {
   /**
-   * key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Examples: "topology.kubernetes.io/rack"
+   * key specifies the key of the node label representing the topology domain. All pods within the PodGroup must be colocated within the same domain instance. Different PodGroups can land on different domain instances even if they derive from the same PodGroupTemplate. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
    *
    * @schema io.k8s.api.scheduling.v1beta1.TopologyConstraint#key
    */
@@ -39800,6 +38868,36 @@ export function toJson_TopologyConstraintV1Beta1(obj: TopologyConstraintV1Beta1 
   if (obj === undefined) { return undefined; }
   const result = {
     'key': obj.key,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * CompositeGangSchedulingPolicy indicates that the groups belonging to the composite group should be scheduled using all-or-nothing semantics.
+ *
+ * @schema io.k8s.api.scheduling.v1beta1.CompositeGangSchedulingPolicy
+ */
+export interface CompositeGangSchedulingPolicyV1Beta1 {
+  /**
+   * minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer. This field is mutable to support workload scaling.
+   *
+   * Note that the scheduler operates on an eventually consistent model. Updates to minGroupCount may not be immediately reflected in scheduling decisions due to propagation delays. If minGroupCount is updated while a scheduling cycle is in progress for that group, the new value may not take effect until the next cycle. Moreover, minGroupCount is only enforced during scheduling, meaning that modifications to this field do not affect already-scheduled pods, applying only to those evaluated in future cycles.
+   *
+   * @schema io.k8s.api.scheduling.v1beta1.CompositeGangSchedulingPolicy#minGroupCount
+   */
+  readonly minGroupCount: number;
+}
+
+/**
+ * Converts an object of type 'CompositeGangSchedulingPolicyV1Beta1' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_CompositeGangSchedulingPolicyV1Beta1(obj: CompositeGangSchedulingPolicyV1Beta1 | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'minGroupCount': obj.minGroupCount,
   };
   // filter undefined values
   return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
@@ -39830,106 +38928,6 @@ export function toJson_GangSchedulingPolicyV1Beta1(obj: GangSchedulingPolicyV1Be
   if (obj === undefined) { return undefined; }
   const result = {
     'minCount': obj.minCount,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * CompositeDisruptionMode defines how individual entities within a composite pod group can be disrupted. Exactly one mode must be set.
- *
- * @schema io.k8s.api.scheduling.v1beta1.CompositeDisruptionMode
- */
-export interface CompositeDisruptionModeV1Beta1 {
-  /**
-   * all specifies that all children groups can only be disrupted together.
-   *
-   * @schema io.k8s.api.scheduling.v1beta1.CompositeDisruptionMode#all
-   */
-  readonly all?: any;
-
-  /**
-   * single specifies that children groups can be disrupted independently from each other.
-   *
-   * @schema io.k8s.api.scheduling.v1beta1.CompositeDisruptionMode#single
-   */
-  readonly single?: any;
-}
-
-/**
- * Converts an object of type 'CompositeDisruptionModeV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_CompositeDisruptionModeV1Beta1(obj: CompositeDisruptionModeV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'all': obj.all,
-    'single': obj.single,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * CompositePodGroupSchedulingConstraints defines scheduling constraints (e.g. topology) for a CompositePodGroup.
- *
- * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSchedulingConstraints
- */
-export interface CompositePodGroupSchedulingConstraintsV1Beta1 {
-  /**
-   * topology defines the topology constraints for the composite pod group. Currently only a single topology constraint can be specified. This may change in the future.
-   *
-   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSchedulingConstraints#topology
-   */
-  readonly topology?: TopologyConstraintV1Beta1[];
-}
-
-/**
- * Converts an object of type 'CompositePodGroupSchedulingConstraintsV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_CompositePodGroupSchedulingConstraintsV1Beta1(obj: CompositePodGroupSchedulingConstraintsV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'topology': obj.topology?.map(y => toJson_TopologyConstraintV1Beta1(y)),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * CompositePodGroupSchedulingPolicy defines the scheduling configuration for a CompositePodGroup. Exactly one policy must be set.
- *
- * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSchedulingPolicy
- */
-export interface CompositePodGroupSchedulingPolicyV1Beta1 {
-  /**
-   * basic specifies that the groups of this composite group should be scheduled independently. This field is immutable.
-   *
-   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSchedulingPolicy#basic
-   */
-  readonly basic?: any;
-
-  /**
-   * gang specifies that the groups of this composite group should be scheduled using all-or-nothing semantics.
-   *
-   * @schema io.k8s.api.scheduling.v1beta1.CompositePodGroupSchedulingPolicy#gang
-   */
-  readonly gang?: CompositeGangSchedulingPolicyV1Beta1;
-}
-
-/**
- * Converts an object of type 'CompositePodGroupSchedulingPolicyV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_CompositePodGroupSchedulingPolicyV1Beta1(obj: CompositePodGroupSchedulingPolicyV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'basic': obj.basic,
-    'gang': toJson_CompositeGangSchedulingPolicyV1Beta1(obj.gang),
   };
   // filter undefined values
   return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
@@ -40161,6 +39159,62 @@ export function toJson_CustomResourceSubresources(obj: CustomResourceSubresource
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
+ * WorkloadTopologyConstraint defines a topology constraint for a group of pods managed by a workload controller.
+ *
+ * @schema io.k8s.api.scheduling.v1.WorkloadTopologyConstraint
+ */
+export interface WorkloadTopologyConstraint {
+  /**
+   * key specifies the key of the node label representing the topology domain. All pods within the PodGroup (or CompositePodGroup) must be colocated within the same domain instance. Different groups can land on different domain instances even if they derive from the same template. Nodes where this label is missing or has an empty value do not belong to any domain instance, so pods within the PodGroup/CompositePodGroup cannot be scheduled onto them. Examples: "topology.kubernetes.io/rack"
+   *
+   * @schema io.k8s.api.scheduling.v1.WorkloadTopologyConstraint#key
+   */
+  readonly key: string;
+}
+
+/**
+ * Converts an object of type 'WorkloadTopologyConstraint' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_WorkloadTopologyConstraint(obj: WorkloadTopologyConstraint | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'key': obj.key,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
+ *
+ * @schema io.k8s.api.scheduling.v1.WorkloadPodGroupGangSchedulingPolicy
+ */
+export interface WorkloadPodGroupGangSchedulingPolicy {
+  /**
+   * minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
+   *
+   * @schema io.k8s.api.scheduling.v1.WorkloadPodGroupGangSchedulingPolicy#minCount
+   */
+  readonly minCount?: number;
+}
+
+/**
+ * Converts an object of type 'WorkloadPodGroupGangSchedulingPolicy' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_WorkloadPodGroupGangSchedulingPolicy(obj: WorkloadPodGroupGangSchedulingPolicy | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'minCount': obj.minCount,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
  * FieldSelectorRequirement is a selector that contains values, a key, and an operator that relates the key and values.
  *
  * @schema io.k8s.apimachinery.pkg.apis.meta.v1.FieldSelectorRequirement
@@ -40343,14 +39397,14 @@ export function toJson_MetricIdentifierV2(obj: MetricIdentifierV2 | undefined): 
  */
 export interface PodFailurePolicyOnExitCodesRequirement {
   /**
-   * Restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
+   * containerName restricts the check for exit codes to the container with the specified name. When null, the rule applies to all containers. When specified, it should match one the container or initContainer names in the pod template.
    *
    * @schema io.k8s.api.batch.v1.PodFailurePolicyOnExitCodesRequirement#containerName
    */
   readonly containerName?: string;
 
   /**
-   * Represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
+   * operator represents the relationship between the container exit code(s) and the specified values. Containers completed with success (exit code 0) are excluded from the requirement check. Possible values are:
    *
    * - In: the requirement is satisfied if at least one container exit code
    * (might be multiple if there are multiple containers not restricted
@@ -40365,7 +39419,7 @@ export interface PodFailurePolicyOnExitCodesRequirement {
   readonly operator: string;
 
   /**
-   * Specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
+   * values specifies the set of values. Each returned container exit code (might be multiple in case of multiple containers) is checked against this set of values with respect to the operator. The list of values must be ordered and must not contain duplicates. Value '0' cannot be used for the In operator. At least one element is required. At most 255 elements are allowed.
    *
    * @schema io.k8s.api.batch.v1.PodFailurePolicyOnExitCodesRequirement#values
    */
@@ -40395,7 +39449,7 @@ export function toJson_PodFailurePolicyOnExitCodesRequirement(obj: PodFailurePol
  */
 export interface PodFailurePolicyOnPodConditionsPattern {
   /**
-   * Specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
+   * status specifies the required Pod condition status. To match a pod condition it is required that the specified status equals the pod condition status. Defaults to True.
    *
    * @default True.
    * @schema io.k8s.api.batch.v1.PodFailurePolicyOnPodConditionsPattern#status
@@ -40403,7 +39457,7 @@ export interface PodFailurePolicyOnPodConditionsPattern {
   readonly status?: string;
 
   /**
-   * Specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
+   * type specifies the required Pod condition type. To match a pod condition it is required that specified type equals the pod condition type.
    *
    * @schema io.k8s.api.batch.v1.PodFailurePolicyOnPodConditionsPattern#type
    */
@@ -40426,48 +39480,20 @@ export function toJson_PodFailurePolicyOnPodConditionsPattern(obj: PodFailurePol
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * WorkloadPodGroupGangSchedulingPolicy defines the parameters for gang (all-or-nothing) scheduling.
- *
- * @schema io.k8s.api.scheduling.v1alpha3.WorkloadPodGroupGangSchedulingPolicy
- */
-export interface WorkloadPodGroupGangSchedulingPolicyV1Alpha3 {
-  /**
-   * minCount is the minimum number of pods that must be scheduled at the same time for the scheduler to admit the entire group. This field is optional. If it is not specified, the controller should inject a context-specific sane default (e.g., parallelism for a Job). If set, it must be a positive integer.
-   *
-   * @schema io.k8s.api.scheduling.v1alpha3.WorkloadPodGroupGangSchedulingPolicy#minCount
-   */
-  readonly minCount?: number;
-}
-
-/**
- * Converts an object of type 'WorkloadPodGroupGangSchedulingPolicyV1Alpha3' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_WorkloadPodGroupGangSchedulingPolicyV1Alpha3(obj: WorkloadPodGroupGangSchedulingPolicyV1Alpha3 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'minCount': obj.minCount,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
  * An empty preferred scheduling term matches all objects with implicit weight 0 (i.e. it's a no-op). A null preferred scheduling term matches no objects (i.e. is also a no-op).
  *
  * @schema io.k8s.api.core.v1.PreferredSchedulingTerm
  */
 export interface PreferredSchedulingTerm {
   /**
-   * A node selector term, associated with the corresponding weight.
+   * preference is a node selector term, associated with the corresponding weight.
    *
    * @schema io.k8s.api.core.v1.PreferredSchedulingTerm#preference
    */
   readonly preference: NodeSelectorTerm;
 
   /**
-   * Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
+   * weight is the weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
    *
    * @schema io.k8s.api.core.v1.PreferredSchedulingTerm#weight
    */
@@ -40496,7 +39522,7 @@ export function toJson_PreferredSchedulingTerm(obj: PreferredSchedulingTerm | un
  */
 export interface WeightedPodAffinityTerm {
   /**
-   * Required. A pod affinity term, associated with the corresponding weight.
+   * podAffinityTerm is a pod affinity term, associated with the corresponding weight. required.
    *
    * @schema io.k8s.api.core.v1.WeightedPodAffinityTerm#podAffinityTerm
    */
@@ -40532,28 +39558,28 @@ export function toJson_WeightedPodAffinityTerm(obj: WeightedPodAffinityTerm | un
  */
 export interface PodAffinityTerm {
   /**
-   * A label query over a set of resources, in this case pods. If it's null, this PodAffinityTerm matches with no Pods.
+   * labelSelector is a label query over a set of resources, in this case pods. If it's null, this PodAffinityTerm matches with no Pods.
    *
    * @schema io.k8s.api.core.v1.PodAffinityTerm#labelSelector
    */
   readonly labelSelector?: LabelSelector;
 
   /**
-   * MatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
+   * matchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key in (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both matchLabelKeys and labelSelector. Also, matchLabelKeys cannot be set when labelSelector isn't set.
    *
    * @schema io.k8s.api.core.v1.PodAffinityTerm#matchLabelKeys
    */
   readonly matchLabelKeys?: string[];
 
   /**
-   * MismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
+   * mismatchLabelKeys is a set of pod label keys to select which pods will be taken into consideration. The keys are used to lookup values from the incoming pod labels, those key-value labels are merged with `labelSelector` as `key notin (value)` to select the group of existing pods which pods will be taken into consideration for the incoming pod's pod (anti) affinity. Keys that don't exist in the incoming pod labels will be ignored. The default value is empty. The same key is forbidden to exist in both mismatchLabelKeys and labelSelector. Also, mismatchLabelKeys cannot be set when labelSelector isn't set.
    *
    * @schema io.k8s.api.core.v1.PodAffinityTerm#mismatchLabelKeys
    */
   readonly mismatchLabelKeys?: string[];
 
   /**
-   * A label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod's namespace". An empty selector ({}) matches all namespaces.
+   * namespaceSelector is a label query over the set of namespaces that the term applies to. The term is applied to the union of the namespaces selected by this field and the ones listed in the namespaces field. null selector and null or empty namespaces list means "this pod's namespace". An empty selector ({}) matches all namespaces.
    *
    * @schema io.k8s.api.core.v1.PodAffinityTerm#namespaceSelector
    */
@@ -40567,7 +39593,7 @@ export interface PodAffinityTerm {
   readonly namespaces?: string[];
 
   /**
-   * This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching the labelSelector in the specified namespaces, where co-located is defined as running on a node whose value of the label with key topologyKey matches that of any node on which any of the selected pods is running. Empty topologyKey is not allowed.
+   * topologyKey is the key of the node label that the system uses to denote such a topology domain. This pod should be co-located (affinity) or not co-located (anti-affinity) with the pods matching the labelSelector in the specified namespaces, where co-located is defined as running on a node whose value of the label with key topologyKey matches that of any node on which any of the selected pods is running. Empty topologyKey is not allowed.
    *
    * @schema io.k8s.api.core.v1.PodAffinityTerm#topologyKey
    */
@@ -40600,35 +39626,35 @@ export function toJson_PodAffinityTerm(obj: PodAffinityTerm | undefined): Record
  */
 export interface EnvVarSource {
   /**
-   * Selects a key of a ConfigMap.
+   * configMapKeyRef selects a key of a ConfigMap.
    *
    * @schema io.k8s.api.core.v1.EnvVarSource#configMapKeyRef
    */
   readonly configMapKeyRef?: ConfigMapKeySelector;
 
   /**
-   * Selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels['<KEY>']`, `metadata.annotations['<KEY>']`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
+   * fieldRef selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels['<KEY>']`, `metadata.annotations['<KEY>']`, spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
    *
    * @schema io.k8s.api.core.v1.EnvVarSource#fieldRef
    */
   readonly fieldRef?: ObjectFieldSelector;
 
   /**
-   * FileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
+   * fileKeyRef selects a key of the env file. Requires the EnvFiles feature gate to be enabled.
    *
    * @schema io.k8s.api.core.v1.EnvVarSource#fileKeyRef
    */
   readonly fileKeyRef?: FileKeySelector;
 
   /**
-   * Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
+   * resourceFieldRef selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, limits.ephemeral-storage, requests.cpu, requests.memory and requests.ephemeral-storage) are currently supported.
    *
    * @schema io.k8s.api.core.v1.EnvVarSource#resourceFieldRef
    */
   readonly resourceFieldRef?: ResourceFieldSelector;
 
   /**
-   * Selects a key of a secret in the pod's namespace
+   * secretKeyRef selects a key of a secret in the pod's namespace
    *
    * @schema io.k8s.api.core.v1.EnvVarSource#secretKeyRef
    */
@@ -40662,14 +39688,14 @@ export function toJson_EnvVarSource(obj: EnvVarSource | undefined): Record<strin
  */
 export interface ConfigMapEnvSource {
   /**
-   * Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+   * name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
    *
    * @schema io.k8s.api.core.v1.ConfigMapEnvSource#name
    */
   readonly name?: string;
 
   /**
-   * Specify whether the ConfigMap must be defined
+   * optional specifies whether the ConfigMap must be defined
    *
    * @schema io.k8s.api.core.v1.ConfigMapEnvSource#optional
    */
@@ -40700,14 +39726,14 @@ export function toJson_ConfigMapEnvSource(obj: ConfigMapEnvSource | undefined): 
  */
 export interface SecretEnvSource {
   /**
-   * Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+   * name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
    *
    * @schema io.k8s.api.core.v1.SecretEnvSource#name
    */
   readonly name?: string;
 
   /**
-   * Specify whether the Secret must be defined
+   * optional specifies whether the Secret must be defined
    *
    * @schema io.k8s.api.core.v1.SecretEnvSource#optional
    */
@@ -40736,28 +39762,28 @@ export function toJson_SecretEnvSource(obj: SecretEnvSource | undefined): Record
  */
 export interface LifecycleHandler {
   /**
-   * Exec specifies a command to execute in the container.
+   * exec specifies a command to execute in the container.
    *
    * @schema io.k8s.api.core.v1.LifecycleHandler#exec
    */
   readonly exec?: ExecAction;
 
   /**
-   * HTTPGet specifies an HTTP GET request to perform.
+   * httpGet specifies an HTTP GET request to perform.
    *
    * @schema io.k8s.api.core.v1.LifecycleHandler#httpGet
    */
   readonly httpGet?: HttpGetAction;
 
   /**
-   * Sleep represents a duration that the container should sleep.
+   * sleep represents a duration that the container should sleep.
    *
    * @schema io.k8s.api.core.v1.LifecycleHandler#sleep
    */
   readonly sleep?: SleepAction;
 
   /**
-   * Deprecated. TCPSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified.
+   * tcpSocket is NOT supported as a LifecycleHandler and kept for backward compatibility. There is no validation of this field and lifecycle hooks will fail at runtime when it is specified. Deprecated.
    *
    * @schema io.k8s.api.core.v1.LifecycleHandler#tcpSocket
    */
@@ -40788,7 +39814,7 @@ export function toJson_LifecycleHandler(obj: LifecycleHandler | undefined): Reco
  */
 export interface ExecAction {
   /**
-   * Command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container's filesystem. The command is simply exec'd, it is not run inside a shell, so traditional shell instructions ('|', etc) won't work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy.
+   * command is the command line to execute inside the container, the working directory for the command  is root ('/') in the container's filesystem. The command is simply exec'd, it is not run inside a shell, so traditional shell instructions ('|', etc) won't work. To use a shell, you need to explicitly call out to that shell. Exit status of 0 is treated as live/healthy and non-zero is unhealthy.
    *
    * @schema io.k8s.api.core.v1.ExecAction#command
    */
@@ -40823,14 +39849,14 @@ export interface GrpcAction {
   readonly mode?: string;
 
   /**
-   * Port number of the gRPC service. Number must be in the range 1 to 65535.
+   * port is the number of the gRPC service. Number must be in the range 1 to 65535.
    *
    * @schema io.k8s.api.core.v1.GRPCAction#port
    */
   readonly port: number;
 
   /**
-   * Service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
+   * service is the name of the service to place in the gRPC HealthCheckRequest (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
    *
    * If this is not specified, the default behavior is defined by gRPC.
    *
@@ -40862,42 +39888,42 @@ export function toJson_GrpcAction(obj: GrpcAction | undefined): Record<string, a
  */
 export interface HttpGetAction {
   /**
-   * Host name to connect to, defaults to the pod IP. You probably want to set "Host" in httpHeaders instead.
+   * host is the host name to connect to, defaults to the pod IP. You probably want to set "Host" in httpHeaders instead.
    *
    * @schema io.k8s.api.core.v1.HTTPGetAction#host
    */
   readonly host?: string;
 
   /**
-   * Custom headers to set in the request. HTTP allows repeated headers.
+   * httpHeaders are the custom headers to set in the request. HTTP allows repeated headers.
    *
    * @schema io.k8s.api.core.v1.HTTPGetAction#httpHeaders
    */
   readonly httpHeaders?: HttpHeader[];
 
   /**
-   * Path to access on the HTTP server.
+   * path is the path to access on the HTTP server.
    *
    * @schema io.k8s.api.core.v1.HTTPGetAction#path
    */
   readonly path?: string;
 
   /**
-   * Name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+   * port is the name or number of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
    *
    * @schema io.k8s.api.core.v1.HTTPGetAction#port
    */
   readonly port: IntOrString;
 
   /**
-   * Protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
+   * protocol selects the wire protocol for the probe connection. Nil defaults to HTTP/1.1.
    *
    * @schema io.k8s.api.core.v1.HTTPGetAction#protocol
    */
   readonly protocol?: string;
 
   /**
-   * Scheme to use for connecting to the host. Defaults to HTTP.
+   * scheme is the scheme to use for connecting to the host. Defaults to HTTP.
    *
    * @default HTTP.
    * @schema io.k8s.api.core.v1.HTTPGetAction#scheme
@@ -40931,14 +39957,14 @@ export function toJson_HttpGetAction(obj: HttpGetAction | undefined): Record<str
  */
 export interface TcpSocketAction {
   /**
-   * Optional: Host name to connect to, defaults to the pod IP.
+   * host is the optional host name to connect to, defaults to the pod IP.
    *
    * @schema io.k8s.api.core.v1.TCPSocketAction#host
    */
   readonly host?: string;
 
   /**
-   * Number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
+   * port is the number or name of the port to access on the container. Number must be in the range 1 to 65535. Name must be an IANA_SVC_NAME.
    *
    * @schema io.k8s.api.core.v1.TCPSocketAction#port
    */
@@ -40967,7 +39993,7 @@ export function toJson_TcpSocketAction(obj: TcpSocketAction | undefined): Record
  */
 export interface ContainerRestartRuleOnExitCodes {
   /**
-   * Represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the
+   * operator represents the relationship between the container exit code(s) and the specified values. Possible values are: - In: the requirement is satisfied if the container exit code is in the
    * set of specified values.
    * - NotIn: the requirement is satisfied if the container exit code is
    * not in the set of specified values.
@@ -40977,7 +40003,7 @@ export interface ContainerRestartRuleOnExitCodes {
   readonly operator: string;
 
   /**
-   * Specifies the set of values to check for container exit codes. At most 255 elements are allowed.
+   * values specifies the set of values to check for container exit codes. At most 255 elements are allowed.
    *
    * @schema io.k8s.api.core.v1.ContainerRestartRuleOnExitCodes#values
    */
@@ -41006,14 +40032,14 @@ export function toJson_ContainerRestartRuleOnExitCodes(obj: ContainerRestartRule
  */
 export interface Capabilities {
   /**
-   * Added capabilities
+   * add lists the capabilities to add to the container.
    *
    * @schema io.k8s.api.core.v1.Capabilities#add
    */
   readonly add?: string[];
 
   /**
-   * Removed capabilities
+   * drop lists the capabilities to remove from the container.
    *
    * @schema io.k8s.api.core.v1.Capabilities#drop
    */
@@ -41029,6 +40055,70 @@ export function toJson_Capabilities(obj: Capabilities | undefined): Record<strin
   const result = {
     'add': obj.add?.map(y => y),
     'drop': obj.drop?.map(y => y),
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * CgroupOptions defines options for cgroup filesystem access.
+ *
+ * @schema io.k8s.api.core.v1.CgroupOptions
+ */
+export interface CgroupOptions {
+  /**
+   * mountMode controls how the cgroup filesystem is mounted in the container. Valid values are "ReadOnly" and "ReadWrite". If not specified, the container runtime's default mount mode is used. The kubelet refuses to create a container with an unrecognized value. "ReadOnly" cannot be set when the container's privileged field is true. "ReadWrite" cannot be set when spec.hostNetwork is true and spec.hostUsers is false.
+   *
+   * @schema io.k8s.api.core.v1.CgroupOptions#mountMode
+   */
+  readonly mountMode?: string;
+}
+
+/**
+ * Converts an object of type 'CgroupOptions' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_CgroupOptions(obj: CgroupOptions | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'mountMode': obj.mountMode,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * SecurityProfileOCI references a security profile stored as an artifact in an OCI registry, with an optional base profile.
+ *
+ * @schema io.k8s.api.core.v1.SecurityProfileOCI
+ */
+export interface SecurityProfileOci {
+  /**
+   * baseProfile optionally specifies the base profile that the container runtime merges with the OCI profile. The effective profile permits an operation only if both permit it. When omitted, the container runtime default profile is the base; a Localhost base profile takes its place.
+   *
+   * @schema io.k8s.api.core.v1.SecurityProfileOCI#baseProfile
+   */
+  readonly baseProfile?: SecurityProfileOciBase;
+
+  /**
+   * ref is the OCI reference of the profile. It must be a digest-pinned reference in canonical form, registry/repository@<algorithm>:<digest>, with the registry spelled out (for example docker.io/library/profile, not profile or docker.io/profile). Tags are rejected. The digest algorithm must be sha256, sha384, or sha512. The maximum length is 1024 characters. Pull secrets are assembled in the same way as for the container image by looking up node credentials, service account image pull secrets, and pod spec image pull secrets.
+   *
+   * @schema io.k8s.api.core.v1.SecurityProfileOCI#ref
+   */
+  readonly ref: string;
+}
+
+/**
+ * Converts an object of type 'SecurityProfileOci' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_SecurityProfileOci(obj: SecurityProfileOci | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'baseProfile': toJson_SecurityProfileOciBase(obj.baseProfile),
+    'ref': obj.ref,
   };
   // filter undefined values
   return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
@@ -41063,7 +40153,7 @@ export interface KeyToPath {
   readonly path: string;
 
   /**
-   * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+   * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
    *
    * @schema io.k8s.api.core.v1.KeyToPath#user
    */
@@ -41094,35 +40184,35 @@ export function toJson_KeyToPath(obj: KeyToPath | undefined): Record<string, any
  */
 export interface DownwardApiVolumeFile {
   /**
-   * Required: Selects a field of the pod: only annotations, labels, name, namespace and uid are supported.
+   * fieldRef selects a field of the pod: only annotations, labels, name, namespace and uid are supported. Required.
    *
    * @schema io.k8s.api.core.v1.DownwardAPIVolumeFile#fieldRef
    */
   readonly fieldRef?: ObjectFieldSelector;
 
   /**
-   * Optional: mode bits used to set permissions on this file, must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
+   * mode is optional: mode bits used to set permissions on this file, must be an octal value between 0000 and 0777 or a decimal value between 0 and 511. YAML accepts both octal and decimal values, JSON requires decimal values for mode bits. If not specified, the volume defaultMode will be used. This might be in conflict with other options that affect the file mode, like fsGroup, and the result can be other mode bits set.
    *
    * @schema io.k8s.api.core.v1.DownwardAPIVolumeFile#mode
    */
   readonly mode?: number;
 
   /**
-   * Required: Path is  the relative path name of the file to be created. Must not be absolute or contain the '..' path. Must be utf-8 encoded. The first item of the relative path must not start with '..'
+   * path is  the relative path name of the file to be created. Must not be absolute or contain the '..' path. Must be utf-8 encoded. The first item of the relative path must not start with '..'
    *
    * @schema io.k8s.api.core.v1.DownwardAPIVolumeFile#path
    */
   readonly path: string;
 
   /**
-   * Selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, requests.cpu and requests.memory) are currently supported.
+   * resourceFieldRef selects a resource of the container: only resources limits and requests (limits.cpu, limits.memory, requests.cpu and requests.memory) are currently supported.
    *
    * @schema io.k8s.api.core.v1.DownwardAPIVolumeFile#resourceFieldRef
    */
   readonly resourceFieldRef?: ResourceFieldSelector;
 
   /**
-   * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+   * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
    *
    * @schema io.k8s.api.core.v1.DownwardAPIVolumeFile#user
    */
@@ -41154,14 +40244,14 @@ export function toJson_DownwardApiVolumeFile(obj: DownwardApiVolumeFile | undefi
  */
 export interface PersistentVolumeClaimTemplate {
   /**
-   * May contain labels and annotations that will be copied into the PVC when creating it. No other fields are allowed and will be rejected during validation.
+   * metadata may contain labels and annotations that will be copied into the PVC when creating it. No other fields are allowed and will be rejected during validation.
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeClaimTemplate#metadata
    */
   readonly metadata?: ObjectMeta;
 
   /**
-   * The specification for the PersistentVolumeClaim. The entire content is copied unchanged into the PVC that gets created from this template. The same fields as in a PersistentVolumeClaim are also valid here.
+   * spec is the specification for the PersistentVolumeClaim. The entire content is copied unchanged into the PVC that gets created from this template. The same fields as in a PersistentVolumeClaim are also valid here.
    *
    * @schema io.k8s.api.core.v1.PersistentVolumeClaimTemplate#spec
    */
@@ -41190,7 +40280,7 @@ export function toJson_PersistentVolumeClaimTemplate(obj: PersistentVolumeClaimT
  */
 export interface VolumeProjection {
   /**
-   * ClusterTrustBundle allows a pod to access the `.spec.trustBundle` field of ClusterTrustBundle objects in an auto-updating file.
+   * clusterTrustBundle allows a pod to access the `.spec.trustBundle` field of ClusterTrustBundle objects in an auto-updating file.
    *
    * Alpha, gated by the ClusterTrustBundleProjection feature gate.
    *
@@ -41217,7 +40307,7 @@ export interface VolumeProjection {
   readonly downwardApi?: DownwardApiProjection;
 
   /**
-   * Projects an auto-rotating credential bundle (private key and certificate chain) that the pod can use either as a TLS client or server.
+   * podCertificate projects an auto-rotating credential bundle (private key and certificate chain) that the pod can use either as a TLS client or server.
    *
    * Kubelet generates a private key and uses it to send a PodCertificateRequest to the named signer.  Once the signer approves the request and issues a certificate chain, Kubelet writes the key and certificate chain to the pod filesystem.  The pod does not start until certificates have been issued for each podCertificate projected volume source in its spec.
    *
@@ -41276,21 +40366,21 @@ export function toJson_VolumeProjection(obj: VolumeProjection | undefined): Reco
  */
 export interface QueuingConfiguration {
   /**
-   * `handSize` is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
+   * handSize is a small positive number that configures the shuffle sharding of requests into queues.  When enqueuing a request at this priority level the request's flow identifier (a string pair) is hashed and the hash value is used to shuffle the list of queues and deal a hand of the size specified here.  The request is put into one of the shortest queues in that hand. `handSize` must be no larger than `queues`, and should be significantly smaller (so that a few heavy flows do not saturate most of the queues).  See the user-facing documentation for more extensive guidance on setting this field.  This field has a default value of 8.
    *
    * @schema io.k8s.api.flowcontrol.v1.QueuingConfiguration#handSize
    */
   readonly handSize?: number;
 
   /**
-   * `queueLengthLimit` is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
+   * queueLengthLimit is the maximum number of requests allowed to be waiting in a given queue of this priority level at a time; excess requests are rejected.  This value must be positive.  If not specified, it will be defaulted to 50.
    *
    * @schema io.k8s.api.flowcontrol.v1.QueuingConfiguration#queueLengthLimit
    */
   readonly queueLengthLimit?: number;
 
   /**
-   * `queues` is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
+   * queues is the number of queues for this priority level. The queues exist independently at each apiserver. The value must be positive.  Setting it to 1 effectively precludes shufflesharding and thus makes the distinguisher method of associated flow schemas irrelevant.  This field has a default value of 64.
    *
    * @schema io.k8s.api.flowcontrol.v1.QueuingConfiguration#queues
    */
@@ -41446,7 +40536,7 @@ export function toJson_IpBlock(obj: IpBlock | undefined): Record<string, any> | 
  */
 export interface ExactDeviceRequest {
   /**
-   * AdminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
+   * adminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
    *
    * Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
    *
@@ -41455,7 +40545,7 @@ export interface ExactDeviceRequest {
   readonly adminAccess?: boolean;
 
   /**
-   * AllocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
+   * allocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
    *
    * - ExactCount: This request is for a specific number of devices.
    * This is the default. The exact number is provided in the
@@ -41475,7 +40565,7 @@ export interface ExactDeviceRequest {
   readonly allocationMode?: string;
 
   /**
-   * Capacity define resource requirements against each capacity.
+   * capacity define resource requirements against each capacity.
    *
    * If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
    *
@@ -41486,14 +40576,14 @@ export interface ExactDeviceRequest {
   readonly capacity?: CapacityRequirements;
 
   /**
-   * Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+   * count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
    *
    * @schema io.k8s.api.resource.v1.ExactDeviceRequest#count
    */
   readonly count?: number;
 
   /**
-   * DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+   * derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
    *
    * Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
    *
@@ -41508,7 +40598,7 @@ export interface ExactDeviceRequest {
   readonly derivedAttributes?: DeviceDerivedAttribute[];
 
   /**
-   * DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
+   * deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
    *
    * A DeviceClassName is required.
    *
@@ -41519,14 +40609,14 @@ export interface ExactDeviceRequest {
   readonly deviceClassName: string;
 
   /**
-   * Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
+   * selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
    *
    * @schema io.k8s.api.resource.v1.ExactDeviceRequest#selectors
    */
   readonly selectors?: DeviceSelector[];
 
   /**
-   * If specified, the request's tolerations.
+   * tolerations if specified, the request's tolerations.
    *
    * Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
    *
@@ -41571,7 +40661,7 @@ export function toJson_ExactDeviceRequest(obj: ExactDeviceRequest | undefined): 
  */
 export interface DeviceSubRequest {
   /**
-   * AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
+   * allocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
    *
    * - ExactCount: This request is for a specific number of devices.
    * This is the default. The exact number is provided in the
@@ -41590,7 +40680,7 @@ export interface DeviceSubRequest {
   readonly allocationMode?: string;
 
   /**
-   * Capacity define resource requirements against each capacity.
+   * capacity define resource requirements against each capacity.
    *
    * If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
    *
@@ -41601,14 +40691,14 @@ export interface DeviceSubRequest {
   readonly capacity?: CapacityRequirements;
 
   /**
-   * Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+   * count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
    *
    * @schema io.k8s.api.resource.v1.DeviceSubRequest#count
    */
   readonly count?: number;
 
   /**
-   * DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+   * derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
    *
    * Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
    *
@@ -41623,7 +40713,7 @@ export interface DeviceSubRequest {
   readonly derivedAttributes?: DeviceDerivedAttribute[];
 
   /**
-   * DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
+   * deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
    *
    * A class is required. Which classes are available depends on the cluster.
    *
@@ -41634,7 +40724,7 @@ export interface DeviceSubRequest {
   readonly deviceClassName: string;
 
   /**
-   * Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
+   * name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
    *
    * Must be a DNS label.
    *
@@ -41643,14 +40733,14 @@ export interface DeviceSubRequest {
   readonly name: string;
 
   /**
-   * Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
+   * selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
    *
    * @schema io.k8s.api.resource.v1.DeviceSubRequest#selectors
    */
   readonly selectors?: DeviceSelector[];
 
   /**
-   * If specified, the request's tolerations.
+   * tolerations if specified, the request's tolerations.
    *
    * Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
    *
@@ -41687,7 +40777,9 @@ export function toJson_DeviceSubRequest(obj: DeviceSubRequest | undefined): Reco
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * CapacityRequestPolicy defines how requests consume device capacity.
+ * CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters.
+ *
+ * It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device's required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange.
  *
  * Must not set more than one ValidRequestValues.
  *
@@ -41695,14 +40787,14 @@ export function toJson_DeviceSubRequest(obj: DeviceSubRequest | undefined): Reco
  */
 export interface CapacityRequestPolicy {
   /**
-   * Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
+   * default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
    *
    * @schema io.k8s.api.resource.v1.CapacityRequestPolicy#default
    */
   readonly default?: Quantity;
 
   /**
-   * ValidRange defines an acceptable quantity value range in consuming requests.
+   * validRange defines an acceptable quantity value range in consuming requests.
    *
    * If this field is set, Default must be defined and it must fall within the defined ValidRange.
    *
@@ -41715,7 +40807,7 @@ export interface CapacityRequestPolicy {
   readonly validRange?: CapacityRequestPolicyRange;
 
   /**
-   * ValidValues defines a set of acceptable quantity values in consuming requests.
+   * validValues defines a set of acceptable quantity values in consuming requests.
    *
    * Must not contain more than 10 entries. Must be sorted in ascending order.
    *
@@ -41747,27 +40839,71 @@ export function toJson_CapacityRequestPolicy(obj: CapacityRequestPolicy | undefi
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. Kubelet adds this mapped resource quantity from claim to both requests and limits at the pod-level cgroup, and to limits at the container-level cgroup for each container referencing the claim.
+ * CounterRequirement describes how much of a counter a device consumes.
+ *
+ * @schema io.k8s.api.resource.v1.CounterRequirement
+ */
+export interface CounterRequirement {
+  /**
+   * value defines the statically consumed amount.
+   *
+   * Exactly one of value or valueFrom must be specified.
+   *
+   * @schema io.k8s.api.resource.v1.CounterRequirement#value
+   */
+  readonly value?: Quantity;
+
+  /**
+   * valueFrom looks up the requested capacity value in a ResourceClaim via the capacity name. That value is then consumed from the counter instead of using a static value defined by the driver.
+   *
+   * Exactly one of value or valueFrom must be specified.
+   *
+   * @schema io.k8s.api.resource.v1.CounterRequirement#valueFrom
+   */
+  readonly valueFrom?: CounterValueFrom;
+}
+
+/**
+ * Converts an object of type 'CounterRequirement' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_CounterRequirement(obj: CounterRequirement | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'value': obj.value?.value,
+    'valueFrom': toJson_CounterValueFrom(obj.valueFrom),
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. The scheduler records the mapped quantity in the pod's `status.extraNodeAllocatableResources`: once in the requests and limits of the pod level entry, and in the limits of the container entry of each container referencing the claim, so that each of these containers can use all of it while the pod level entry caps their total usage.
  *
  * @schema io.k8s.api.resource.v1.NodeAllocatableMapping
  */
 export interface NodeAllocatableMapping {
   /**
-   * CapacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity. For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+   * capacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity.
+   *
+   * For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+   *
+   * In this example, "dra.example.com/memory" is a fictional standardized capacity name. For driver-specific capacities the driver name can be omitted. As defined for consumedCapacity, the capacity consumption may be recorded there with or without the driver name.
    *
    * @schema io.k8s.api.resource.v1.NodeAllocatableMapping#capacityKey
    */
   readonly capacityKey?: string;
 
   /**
-   * CapacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
+   * capacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
    *
    * @schema io.k8s.api.resource.v1.NodeAllocatableMapping#capacityMultiplier
    */
   readonly capacityMultiplier?: Quantity;
 
   /**
-   * DeviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
+   * deviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
    *
    * @schema io.k8s.api.resource.v1.NodeAllocatableMapping#deviceMultiplier
    */
@@ -41791,20 +40927,25 @@ export function toJson_NodeAllocatableMapping(obj: NodeAllocatableMapping | unde
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. Kubelet accounts for this overhead by adding it to both the pod-level and container-level cgroups of referencing containers.
+ * NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. The scheduler records the overhead in the pod's `status.extraNodeAllocatableResources`, as described for perContainer.
  *
  * @schema io.k8s.api.resource.v1.NodeAllocatableOverhead
  */
 export interface NodeAllocatableOverhead {
   /**
-   * PerContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) Kubelet accounts for this overhead in cgroups: - Pod-level cgroup (requests and limits): Kubelet adds PerPod + (PerContainer * NumReferences). - Container-level cgroup (limits only): Kubelet adds PerPod + PerContainer for each referencing container. This allows any single container to access the pod-level overhead, while the parent cgroup caps the total usage to account for PerPod exactly once.
+   * perContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) The scheduler records this overhead in the pod's `status.extraNodeAllocatableResources`: - The pod level entry (requests and limits) gets PerPod + (PerContainer * NumReferences).
+   * PerContainer of a non-restartable init container counts towards the pod's peak resource
+   * calculation (see Pod `spec.initContainers`), not for the pod's entire duration.
+   * - The container entry of each referencing container gets PerContainer in its requests,
+   * and PerPod + PerContainer in its limits.
+   * This allows any single container to use the pod level overhead, while the pod level entry caps the total usage to account for PerPod exactly once.
    *
    * @schema io.k8s.api.resource.v1.NodeAllocatableOverhead#perContainer
    */
   readonly perContainer?: Quantity;
 
   /**
-   * PerPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
+   * perPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
    *
    * @schema io.k8s.api.resource.v1.NodeAllocatableOverhead#perPod
    */
@@ -41833,21 +40974,21 @@ export function toJson_NodeAllocatableOverhead(obj: NodeAllocatableOverhead | un
  */
 export interface NodeSelectorRequirement {
   /**
-   * The label key that the selector applies to.
+   * key is the label key that the selector applies to.
    *
    * @schema io.k8s.api.core.v1.NodeSelectorRequirement#key
    */
   readonly key: string;
 
   /**
-   * Represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
+   * operator represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
    *
    * @schema io.k8s.api.core.v1.NodeSelectorRequirement#operator
    */
   readonly operator: string;
 
   /**
-   * An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
+   * values is an array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
    *
    * @schema io.k8s.api.core.v1.NodeSelectorRequirement#values
    */
@@ -41871,564 +41012,13 @@ export function toJson_NodeSelectorRequirement(obj: NodeSelectorRequirement | un
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * CapacityRequirements defines the capacity requirements for a specific device request.
- *
- * @schema io.k8s.api.resource.v1beta1.CapacityRequirements
- */
-export interface CapacityRequirementsV1Beta1 {
-  /**
-   * Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.
-   *
-   * This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
-   *
-   * When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.
-   *
-   * For any capacity that is not explicitly requested: - If no requestPolicy is set, the default consumed capacity is equal to the full device capacity
-   * (i.e., the whole device is claimed).
-   * - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
-   *
-   * If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices[*].consumedCapacity field.
-   *
-   * @schema io.k8s.api.resource.v1beta1.CapacityRequirements#requests
-   */
-  readonly requests?: { [key: string]: Quantity };
-}
-
-/**
- * Converts an object of type 'CapacityRequirementsV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_CapacityRequirementsV1Beta1(obj: CapacityRequirementsV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'requests': ((obj.requests) === undefined) ? undefined : (Object.entries(obj.requests).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1]?.value }), {})),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * DeviceDerivedAttribute defines a derived attribute computed via CEL.
- *
- * @schema io.k8s.api.resource.v1beta1.DeviceDerivedAttribute
- */
-export interface DeviceDerivedAttributeV1Beta1 {
-  /**
-   * Expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
-   *
-   * The expression's input is an object named "device", which carries the same properties as in a CELDeviceSelector.
-   *
-   * When pod scheduling encounters CEL runtime errors (such as looking up an attribute that isn't defined) for some devices, it will abort allocation and fail scheduling for the Pod. Surfacing evaluation errors immediately prevents silent topology matching failures that are extremely hard to detect. A robust expression should, for example, check for the existence of attributes before referencing them to avoid runtime evaluation errors.
-   *
-   * The expression gets evaluated after a device has passed the other selector expressions for the request in which this expression is used. This allows writing expressions that are tailored towards the specific devices being requested (for example, by assuming the device is from a certain vendor and skipping those checks).
-   *
-   * The length of the expression must be smaller or equal to 10 Ki. The cost of evaluating it is also limited based on the estimated number of logical steps; the combined cost of all derived attributes in a claim is capped by a shared CEL cost budget.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceDerivedAttribute#expression
-   */
-  readonly expression: string;
-
-  /**
-   * Name is the identifier for this derived attribute, used in constraints.
-   *
-   * It must be a DNS subdomain followed by a slash ("/") followed by a C identifier (e.g. "example.com/numaNode" or "derived/numaNode").
-   *
-   * If the chosen name matches an existing physical attribute from a driver, the derived attribute's expression will shadow the physical attribute, and its evaluated value will be used in constraints instead. When the goal is to define a derived attribute that is only used within the ResourceClaim and not meant to shadow an existing attribute, use a domain prefix that no DRA driver should be using (e.g. "derived/myAttribute").
-   *
-   * It is not valid to define a derived attribute that isn't used in at least one constraint.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceDerivedAttribute#name
-   */
-  readonly name: string;
-}
-
-/**
- * Converts an object of type 'DeviceDerivedAttributeV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_DeviceDerivedAttributeV1Beta1(obj: DeviceDerivedAttributeV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'expression': obj.expression,
-    'name': obj.name,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * DeviceSubRequest describes a request for device provided in the claim.spec.devices.requests[].firstAvailable array. Each is typically a request for a single resource like a device, but can also ask for several identical devices.
- *
- * DeviceSubRequest is similar to Request, but doesn't expose the AdminAccess or FirstAvailable fields, as those can only be set on the top-level request. AdminAccess is not supported for requests with a prioritized list, and recursive FirstAvailable fields are not supported.
- *
- * @schema io.k8s.api.resource.v1beta1.DeviceSubRequest
- */
-export interface DeviceSubRequestV1Beta1 {
-  /**
-   * AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
-   *
-   * - ExactCount: This request is for a specific number of devices.
-   * This is the default. The exact number is provided in the
-   * count field.
-   *
-   * - All: This subrequest is for all of the matching devices in a pool.
-   * Allocation will fail if some devices are already allocated,
-   * unless adminAccess is requested.
-   *
-   * If AllocationMode is not specified, the default mode is ExactCount. If the mode is ExactCount and count is not specified, the default count is one. Any other subrequests must specify this field.
-   *
-   * More modes may get added in the future. Clients must refuse to handle requests with unknown modes.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceSubRequest#allocationMode
-   */
-  readonly allocationMode?: string;
-
-  /**
-   * Capacity define resource requirements against each capacity.
-   *
-   * If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
-   *
-   * Applies to each device allocation. If Count > 1, the request fails if there aren't enough devices that meet the requirements. If AllocationMode is set to All, the request fails if there are devices that otherwise match the request, and have this capacity, with a value >= the requested amount, but which cannot be allocated to this request.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceSubRequest#capacity
-   */
-  readonly capacity?: CapacityRequirementsV1Beta1;
-
-  /**
-   * Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceSubRequest#count
-   */
-  readonly count?: number;
-
-  /**
-   * DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
-   *
-   * Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
-   *
-   * Every derived attribute defined in this list must be referenced by at least one MatchAttribute or DistinctAttribute constraint in the `.devices.constraints` list.
-   *
-   * The maximum number of derived attributes is 32.
-   *
-   * This is an alpha field and requires enabling the DRADerivedAttributes feature gate.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceSubRequest#derivedAttributes
-   */
-  readonly derivedAttributes?: DeviceDerivedAttributeV1Beta1[];
-
-  /**
-   * DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
-   *
-   * A class is required. Which classes are available depends on the cluster.
-   *
-   * Administrators may use this to restrict which devices may get requested by only installing classes with selectors for permitted devices. If users are free to request anything without restrictions, then administrators can create an empty DeviceClass for users to reference.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceSubRequest#deviceClassName
-   */
-  readonly deviceClassName: string;
-
-  /**
-   * Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
-   *
-   * Must be a DNS label.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceSubRequest#name
-   */
-  readonly name: string;
-
-  /**
-   * Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceSubRequest#selectors
-   */
-  readonly selectors?: DeviceSelectorV1Beta1[];
-
-  /**
-   * If specified, the request's tolerations.
-   *
-   * Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
-   *
-   * In addition, should any of the allocated devices get tainted with NoExecute after allocation and that effect is not tolerated, then all pods consuming the ResourceClaim get deleted to evict them. The scheduler will not let new pods reserve the claim while it has these tainted devices. Once all pods are evicted, the claim will get deallocated.
-   *
-   * The maximum number of tolerations is 16.
-   *
-   * This is a beta field and requires enabling the DRADeviceTaints feature gate.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceSubRequest#tolerations
-   */
-  readonly tolerations?: DeviceTolerationV1Beta1[];
-}
-
-/**
- * Converts an object of type 'DeviceSubRequestV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_DeviceSubRequestV1Beta1(obj: DeviceSubRequestV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'allocationMode': obj.allocationMode,
-    'capacity': toJson_CapacityRequirementsV1Beta1(obj.capacity),
-    'count': obj.count,
-    'derivedAttributes': obj.derivedAttributes?.map(y => toJson_DeviceDerivedAttributeV1Beta1(y)),
-    'deviceClassName': obj.deviceClassName,
-    'name': obj.name,
-    'selectors': obj.selectors?.map(y => toJson_DeviceSelectorV1Beta1(y)),
-    'tolerations': obj.tolerations?.map(y => toJson_DeviceTolerationV1Beta1(y)),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * The ResourceClaim this DeviceToleration is attached to tolerates any taint that matches the triple <key,value,effect> using the matching operator <operator>.
- *
- * @schema io.k8s.api.resource.v1beta1.DeviceToleration
- */
-export interface DeviceTolerationV1Beta1 {
-  /**
-   * Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceToleration#effect
-   */
-  readonly effect?: string;
-
-  /**
-   * Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceToleration#key
-   */
-  readonly key?: string;
-
-  /**
-   * Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
-   *
-   * @default Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
-   * @schema io.k8s.api.resource.v1beta1.DeviceToleration#operator
-   */
-  readonly operator?: string;
-
-  /**
-   * TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceToleration#tolerationSeconds
-   */
-  readonly tolerationSeconds?: number;
-
-  /**
-   * Value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceToleration#value
-   */
-  readonly value?: string;
-}
-
-/**
- * Converts an object of type 'DeviceTolerationV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_DeviceTolerationV1Beta1(obj: DeviceTolerationV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'effect': obj.effect,
-    'key': obj.key,
-    'operator': obj.operator,
-    'tolerationSeconds': obj.tolerationSeconds,
-    'value': obj.value,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * DeviceAttribute must have exactly one field set.
- *
- * @schema io.k8s.api.resource.v1beta1.DeviceAttribute
- */
-export interface DeviceAttributeV1Beta1 {
-  /**
-   * BoolValue is a true/false value.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceAttribute#bool
-   */
-  readonly bool?: boolean;
-
-  /**
-   * BoolValues is a non-empty list of true/false values.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceAttribute#bools
-   */
-  readonly bools?: boolean[];
-
-  /**
-   * IntValue is a number.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceAttribute#int
-   */
-  readonly int?: number;
-
-  /**
-   * IntValues is a non-empty list of numbers.
-   *
-   * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceAttribute#ints
-   */
-  readonly ints?: number[];
-
-  /**
-   * StringValue is a string. Must not be longer than 64 characters.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceAttribute#string
-   */
-  readonly string?: string;
-
-  /**
-   * StringValues is a non-empty list of strings. Each string must not be longer than 64 characters.
-   *
-   * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceAttribute#strings
-   */
-  readonly strings?: string[];
-
-  /**
-   * VersionValue is a semantic version according to semver.org spec 2.0.0. Must not be longer than 64 characters.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceAttribute#version
-   */
-  readonly version?: string;
-
-  /**
-   * VersionValues is a non-empty list of semantic versions according to semver.org spec 2.0.0. Each version string must not be longer than 64 characters.
-   *
-   * This is an alpha field and requires enabling the DRAListTypeAttributes feature gate.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceAttribute#versions
-   */
-  readonly versions?: string[];
-}
-
-/**
- * Converts an object of type 'DeviceAttributeV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_DeviceAttributeV1Beta1(obj: DeviceAttributeV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'bool': obj.bool,
-    'bools': obj.bools?.map(y => y),
-    'int': obj.int,
-    'ints': obj.ints?.map(y => y),
-    'string': obj.string,
-    'strings': obj.strings?.map(y => y),
-    'version': obj.version,
-    'versions': obj.versions?.map(y => y),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * DeviceCapacity describes a quantity associated with a device.
- *
- * @schema io.k8s.api.resource.v1beta1.DeviceCapacity
- */
-export interface DeviceCapacityV1Beta1 {
-  /**
-   * RequestPolicy defines how this DeviceCapacity must be consumed when the device is allowed to be shared by multiple allocations.
-   *
-   * The Device must have allowMultipleAllocations set to true in order to set a requestPolicy.
-   *
-   * If unset, capacity requests are unconstrained: requests can consume any amount of capacity, as long as the total consumed across all allocations does not exceed the device's defined capacity. If request is also unset, default is the full capacity value.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceCapacity#requestPolicy
-   */
-  readonly requestPolicy?: CapacityRequestPolicyV1Beta1;
-
-  /**
-   * Value defines how much of a certain capacity that device has.
-   *
-   * This field reflects the fixed total capacity and does not change. The consumed amount is tracked separately by scheduler and does not affect this value.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceCapacity#value
-   */
-  readonly value: Quantity;
-}
-
-/**
- * Converts an object of type 'DeviceCapacityV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_DeviceCapacityV1Beta1(obj: DeviceCapacityV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'requestPolicy': toJson_CapacityRequestPolicyV1Beta1(obj.requestPolicy),
-    'value': obj.value?.value,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * DeviceCounterConsumption defines a set of counters that a device will consume from a CounterSet.
- *
- * @schema io.k8s.api.resource.v1beta1.DeviceCounterConsumption
- */
-export interface DeviceCounterConsumptionV1Beta1 {
-  /**
-   * CompatibilityGroups is a list of opaque group names for this counter set consumption.
-   *
-   * Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
-   *
-   * An unset field, an explicit nil, and an empty list are equivalent and mean "no groups": such a device is only co-allocatable with sibling devices on the same counter set that also have no groups, and is never co-allocatable with a device that declares one or more groups.
-   *
-   * Group names are opaque and meaningful only within the publishing driver's pool.
-   *
-   * The maximum number of groups is 2, and the names must be unique.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceCounterConsumption#compatibilityGroups
-   */
-  readonly compatibilityGroups?: string[];
-
-  /**
-   * CounterSet is the name of the set from which the counters defined will be consumed.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceCounterConsumption#counterSet
-   */
-  readonly counterSet: string;
-
-  /**
-   * Counters defines the counters that will be consumed by the device.
-   *
-   * The maximum number of counters is 32.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceCounterConsumption#counters
-   */
-  readonly counters: { [key: string]: CounterV1Beta1 };
-}
-
-/**
- * Converts an object of type 'DeviceCounterConsumptionV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_DeviceCounterConsumptionV1Beta1(obj: DeviceCounterConsumptionV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'compatibilityGroups': obj.compatibilityGroups?.map(y => y),
-    'counterSet': obj.counterSet,
-    'counters': ((obj.counters) === undefined) ? undefined : (Object.entries(obj.counters).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: toJson_CounterV1Beta1(i[1]) }), {})),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * NodeAllocatableResource defines the translation between the DRA device/capacity units requested to the corresponding quantity of the node allocatable resource. At least one of Mapping or Overhead must be specified. Not specifying either is an invalid configuration.
- *
- * @schema io.k8s.api.resource.v1beta1.NodeAllocatableResource
- */
-export interface NodeAllocatableResourceV1Beta1 {
-  /**
-   * Mapping is used when the device directly models a node allocatable resource like standard CPU or memory (e.g., with a CPU DRA driver). The calculated quantity is accounted for exactly once per claim instance on the node. To prevent node cgroup isolation friction, the scheduler explicitly blocks sharing mapped device claims across multiple pods.
-   *
-   * @schema io.k8s.api.resource.v1beta1.NodeAllocatableResource#mapping
-   */
-  readonly mapping?: NodeAllocatableMappingV1Beta1;
-
-  /**
-   * Overhead contains fields for modeling auxiliary overhead incurred on node allocatable resources when allocating devices that are not themselves modeling a node allocatable resource (e.g., host memory overhead for GPUs). Sharing overhead-mapped claims across multiple pods is allowed. The node allocatable overhead is accounted for individually for each pod referencing the claim. Overhead is always subtracted from the node's allocatable capacity for the resource, even when mapping is specified for the same resource. Eg: If a device models memory capacity per socket as a consumable capacity pool via Mapping (with CapacityKey), any overhead specified for the same resource will be subtracted from the node's general allocatable capacity and not from the per-socket capacity pool in Mapping.
-   *
-   * @schema io.k8s.api.resource.v1beta1.NodeAllocatableResource#overhead
-   */
-  readonly overhead?: NodeAllocatableOverheadV1Beta1;
-}
-
-/**
- * Converts an object of type 'NodeAllocatableResourceV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_NodeAllocatableResourceV1Beta1(obj: NodeAllocatableResourceV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'mapping': toJson_NodeAllocatableMappingV1Beta1(obj.mapping),
-    'overhead': toJson_NodeAllocatableOverheadV1Beta1(obj.overhead),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * The device this taint is attached to has the "effect" on any claim which does not tolerate the taint and, through the claim, to pods using the claim.
- *
- * @schema io.k8s.api.resource.v1beta1.DeviceTaint
- */
-export interface DeviceTaintV1Beta1 {
-  /**
-   * The effect of the taint on claims that do not tolerate the taint and through such claims on the pods using them.
-   *
-   * Valid effects are None, NoSchedule and NoExecute. PreferNoSchedule as used for nodes is not valid here. More effects may get added in the future. Consumers must treat unknown effects like None.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceTaint#effect
-   */
-  readonly effect: string;
-
-  /**
-   * The taint key to be applied to a device. Must be a label name.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceTaint#key
-   */
-  readonly key: string;
-
-  /**
-   * TimeAdded represents the time at which the taint was added or (only in a DeviceTaintRule) the effect was modified. Added automatically during create or update if not set.
-   *
-   * In addition, in a DeviceTaintRule a value provided during an update gets replaced with the current time if the provided value is the same as the old one and the new effect is different. Changing the key and/or value while keeping the effect unchanged is possible and does not update the time stamp because the eviction which uses it is either already started (NoExecute) or not started yet (NoEffect, NoSchedule).
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceTaint#timeAdded
-   */
-  readonly timeAdded?: Date;
-
-  /**
-   * The taint value corresponding to the taint key. Must be a label value.
-   *
-   * @schema io.k8s.api.resource.v1beta1.DeviceTaint#value
-   */
-  readonly value?: string;
-}
-
-/**
- * Converts an object of type 'DeviceTaintV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_DeviceTaintV1Beta1(obj: DeviceTaintV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'effect': obj.effect,
-    'key': obj.key,
-    'timeAdded': obj.timeAdded?.toISOString(),
-    'value': obj.value,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
  * ExactDeviceRequest is a request for one or more identical devices.
  *
  * @schema io.k8s.api.resource.v1beta2.ExactDeviceRequest
  */
 export interface ExactDeviceRequestV1Beta2 {
   /**
-   * AdminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
+   * adminAccess indicates that this is a claim for administrative access to the device(s). Claims with AdminAccess are expected to be used for monitoring or other management services for a device.  They ignore all ordinary claims to the device with respect to access modes and any resource allocations.
    *
    * This is an alpha field and requires enabling the DRAAdminAccess feature gate. Admin access is disabled if this field is unset or set to false, otherwise it is enabled.
    *
@@ -42437,7 +41027,7 @@ export interface ExactDeviceRequestV1Beta2 {
   readonly adminAccess?: boolean;
 
   /**
-   * AllocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
+   * allocationMode and its related fields define how devices are allocated to satisfy this request. Supported values are:
    *
    * - ExactCount: This request is for a specific number of devices.
    * This is the default. The exact number is provided in the
@@ -42457,7 +41047,7 @@ export interface ExactDeviceRequestV1Beta2 {
   readonly allocationMode?: string;
 
   /**
-   * Capacity define resource requirements against each capacity.
+   * capacity define resource requirements against each capacity.
    *
    * If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
    *
@@ -42468,14 +41058,14 @@ export interface ExactDeviceRequestV1Beta2 {
   readonly capacity?: CapacityRequirementsV1Beta2;
 
   /**
-   * Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+   * count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
    *
    * @schema io.k8s.api.resource.v1beta2.ExactDeviceRequest#count
    */
   readonly count?: number;
 
   /**
-   * DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+   * derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
    *
    * Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
    *
@@ -42490,7 +41080,7 @@ export interface ExactDeviceRequestV1Beta2 {
   readonly derivedAttributes?: DeviceDerivedAttributeV1Beta2[];
 
   /**
-   * DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
+   * deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this request.
    *
    * A DeviceClassName is required.
    *
@@ -42501,14 +41091,14 @@ export interface ExactDeviceRequestV1Beta2 {
   readonly deviceClassName: string;
 
   /**
-   * Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
+   * selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this request. All selectors must be satisfied for a device to be considered.
    *
    * @schema io.k8s.api.resource.v1beta2.ExactDeviceRequest#selectors
    */
   readonly selectors?: DeviceSelectorV1Beta2[];
 
   /**
-   * If specified, the request's tolerations.
+   * tolerations if specified, the request's tolerations.
    *
    * Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
    *
@@ -42553,7 +41143,7 @@ export function toJson_ExactDeviceRequestV1Beta2(obj: ExactDeviceRequestV1Beta2 
  */
 export interface DeviceSubRequestV1Beta2 {
   /**
-   * AllocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
+   * allocationMode and its related fields define how devices are allocated to satisfy this subrequest. Supported values are:
    *
    * - ExactCount: This request is for a specific number of devices.
    * This is the default. The exact number is provided in the
@@ -42572,7 +41162,7 @@ export interface DeviceSubRequestV1Beta2 {
   readonly allocationMode?: string;
 
   /**
-   * Capacity define resource requirements against each capacity.
+   * capacity define resource requirements against each capacity.
    *
    * If this field is unset and the device supports multiple allocations, the default value will be applied to each capacity according to requestPolicy. For the capacity that has no requestPolicy, default is the full capacity value.
    *
@@ -42583,14 +41173,14 @@ export interface DeviceSubRequestV1Beta2 {
   readonly capacity?: CapacityRequirementsV1Beta2;
 
   /**
-   * Count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
+   * count is used only when the count mode is "ExactCount". Must be greater than zero. If AllocationMode is ExactCount and this field is not specified, the default is one.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceSubRequest#count
    */
   readonly count?: number;
 
   /**
-   * DerivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
+   * derivedAttributes defines a set of virtual attributes computed via CEL expressions for each candidate device. These virtual attributes can be referenced in `.devices.constraints` to align and match different devices (e.g., co-allocating a GPU and a NIC on the same NUMA node) even if their drivers publish different attributes. Derived attributes are not available via `device.attributes` in the CEL environment when evaluating selector expressions.
    *
    * Derived attributes allow you to extract, transform, or normalize topology information (such as extracting a NUMA index from a complex topology string or renaming a vendor-specific attribute) into a common virtual attribute name at scheduling time. The scheduler then evaluates these virtual attributes exactly like static attributes when matching constraints.
    *
@@ -42605,7 +41195,7 @@ export interface DeviceSubRequestV1Beta2 {
   readonly derivedAttributes?: DeviceDerivedAttributeV1Beta2[];
 
   /**
-   * DeviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
+   * deviceClassName references a specific DeviceClass, which can define additional configuration and selectors to be inherited by this subrequest.
    *
    * A class is required. Which classes are available depends on the cluster.
    *
@@ -42616,7 +41206,7 @@ export interface DeviceSubRequestV1Beta2 {
   readonly deviceClassName: string;
 
   /**
-   * Name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
+   * name can be used to reference this subrequest in the list of constraints or the list of configurations for the claim. References must use the format <main request>/<subrequest>.
    *
    * Must be a DNS label.
    *
@@ -42625,14 +41215,14 @@ export interface DeviceSubRequestV1Beta2 {
   readonly name: string;
 
   /**
-   * Selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
+   * selectors define criteria which must be satisfied by a specific device in order for that device to be considered for this subrequest. All selectors must be satisfied for a device to be considered.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceSubRequest#selectors
    */
   readonly selectors?: DeviceSelectorV1Beta2[];
 
   /**
-   * If specified, the request's tolerations.
+   * tolerations if specified, the request's tolerations.
    *
    * Tolerations for NoSchedule are required to allocate a device which has a taint with that effect. The same applies to NoExecute.
    *
@@ -42669,7 +41259,9 @@ export function toJson_DeviceSubRequestV1Beta2(obj: DeviceSubRequestV1Beta2 | un
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * CapacityRequestPolicy defines how requests consume device capacity.
+ * CapacityRequestPolicy defines how requests consume device capacity and how devices consume counters.
+ *
+ * It is used by DeviceCapacity.RequestPolicy and Counter.ConsumptionPolicy. For counter consumption, capacity means the available counter value, and a request means the device's required counter amount. Both use the same default selection, rounding and range arithmetic, including the DRAFractionalCapacityRange feature gate and the rules described by CapacityRequestPolicyRange.
  *
  * Must not set more than one ValidRequestValues.
  *
@@ -42677,14 +41269,14 @@ export function toJson_DeviceSubRequestV1Beta2(obj: DeviceSubRequestV1Beta2 | un
  */
 export interface CapacityRequestPolicyV1Beta2 {
   /**
-   * Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
+   * default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
    *
    * @schema io.k8s.api.resource.v1beta2.CapacityRequestPolicy#default
    */
   readonly default?: Quantity;
 
   /**
-   * ValidRange defines an acceptable quantity value range in consuming requests.
+   * validRange defines an acceptable quantity value range in consuming requests.
    *
    * If this field is set, Default must be defined and it must fall within the defined ValidRange.
    *
@@ -42697,7 +41289,7 @@ export interface CapacityRequestPolicyV1Beta2 {
   readonly validRange?: CapacityRequestPolicyRangeV1Beta2;
 
   /**
-   * ValidValues defines a set of acceptable quantity values in consuming requests.
+   * validValues defines a set of acceptable quantity values in consuming requests.
    *
    * Must not contain more than 10 entries. Must be sorted in ascending order.
    *
@@ -42729,27 +41321,71 @@ export function toJson_CapacityRequestPolicyV1Beta2(obj: CapacityRequestPolicyV1
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. Kubelet adds this mapped resource quantity from claim to both requests and limits at the pod-level cgroup, and to limits at the container-level cgroup for each container referencing the claim.
+ * CounterRequirement describes how much of a counter a device consumes.
+ *
+ * @schema io.k8s.api.resource.v1beta2.CounterRequirement
+ */
+export interface CounterRequirementV1Beta2 {
+  /**
+   * value defines the statically consumed amount.
+   *
+   * Exactly one of value or valueFrom must be specified.
+   *
+   * @schema io.k8s.api.resource.v1beta2.CounterRequirement#value
+   */
+  readonly value?: Quantity;
+
+  /**
+   * valueFrom looks up the requested capacity value in a ResourceClaim via the capacity name. That value is then consumed from the counter instead of using a static value defined by the driver.
+   *
+   * Exactly one of value or valueFrom must be specified.
+   *
+   * @schema io.k8s.api.resource.v1beta2.CounterRequirement#valueFrom
+   */
+  readonly valueFrom?: CounterValueFromV1Beta2;
+}
+
+/**
+ * Converts an object of type 'CounterRequirementV1Beta2' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_CounterRequirementV1Beta2(obj: CounterRequirementV1Beta2 | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'value': obj.value?.value,
+    'valueFrom': toJson_CounterValueFromV1Beta2(obj.valueFrom),
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices (via deviceMultiplier) or the specific capacity consumed (via capacityKey and capacityMultiplier). These options are mutually exclusive. The scheduler records the mapped quantity in the pod's `status.extraNodeAllocatableResources`: once in the requests and limits of the pod level entry, and in the limits of the container entry of each container referencing the claim, so that each of these containers can use all of it while the pod level entry caps their total usage.
  *
  * @schema io.k8s.api.resource.v1beta2.NodeAllocatableMapping
  */
 export interface NodeAllocatableMappingV1Beta2 {
   /**
-   * CapacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity. For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+   * capacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity.
+   *
+   * For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
+   *
+   * In this example, "dra.example.com/memory" is a fictional standardized capacity name. For driver-specific capacities the driver name can be omitted. As defined for consumedCapacity, the capacity consumption may be recorded there with or without the driver name.
    *
    * @schema io.k8s.api.resource.v1beta2.NodeAllocatableMapping#capacityKey
    */
   readonly capacityKey?: string;
 
   /**
-   * CapacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
+   * capacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
    *
    * @schema io.k8s.api.resource.v1beta2.NodeAllocatableMapping#capacityMultiplier
    */
   readonly capacityMultiplier?: Quantity;
 
   /**
-   * DeviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
+   * deviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
    *
    * @schema io.k8s.api.resource.v1beta2.NodeAllocatableMapping#deviceMultiplier
    */
@@ -42773,20 +41409,25 @@ export function toJson_NodeAllocatableMappingV1Beta2(obj: NodeAllocatableMapping
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. Kubelet accounts for this overhead by adding it to both the pod-level and container-level cgroups of referencing containers.
+ * NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. The scheduler records the overhead in the pod's `status.extraNodeAllocatableResources`, as described for perContainer.
  *
  * @schema io.k8s.api.resource.v1beta2.NodeAllocatableOverhead
  */
 export interface NodeAllocatableOverheadV1Beta2 {
   /**
-   * PerContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) Kubelet accounts for this overhead in cgroups: - Pod-level cgroup (requests and limits): Kubelet adds PerPod + (PerContainer * NumReferences). - Container-level cgroup (limits only): Kubelet adds PerPod + PerContainer for each referencing container. This allows any single container to access the pod-level overhead, while the parent cgroup caps the total usage to account for PerPod exactly once.
+   * perContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) The scheduler records this overhead in the pod's `status.extraNodeAllocatableResources`: - The pod level entry (requests and limits) gets PerPod + (PerContainer * NumReferences).
+   * PerContainer of a non-restartable init container counts towards the pod's peak resource
+   * calculation (see Pod `spec.initContainers`), not for the pod's entire duration.
+   * - The container entry of each referencing container gets PerContainer in its requests,
+   * and PerPod + PerContainer in its limits.
+   * This allows any single container to use the pod level overhead, while the pod level entry caps the total usage to account for PerPod exactly once.
    *
    * @schema io.k8s.api.resource.v1beta2.NodeAllocatableOverhead#perContainer
    */
   readonly perContainer?: Quantity;
 
   /**
-   * PerPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
+   * perPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
    *
    * @schema io.k8s.api.resource.v1beta2.NodeAllocatableOverhead#perPod
    */
@@ -42802,34 +41443,6 @@ export function toJson_NodeAllocatableOverheadV1Beta2(obj: NodeAllocatableOverhe
   const result = {
     'perContainer': obj.perContainer?.value,
     'perPod': obj.perPod?.value,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * CompositeGangSchedulingPolicy indicates that the groups belonging to the composite group should be scheduled using all-or-nothing semantics.
- *
- * @schema io.k8s.api.scheduling.v1beta1.CompositeGangSchedulingPolicy
- */
-export interface CompositeGangSchedulingPolicyV1Beta1 {
-  /**
-   * minGroupCount is the minimum number of child groups that must be schedulable or scheduled at the same time for the scheduler to admit the entire group. It must be a positive integer.
-   *
-   * @schema io.k8s.api.scheduling.v1beta1.CompositeGangSchedulingPolicy#minGroupCount
-   */
-  readonly minGroupCount: number;
-}
-
-/**
- * Converts an object of type 'CompositeGangSchedulingPolicyV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_CompositeGangSchedulingPolicyV1Beta1(obj: CompositeGangSchedulingPolicyV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'minGroupCount': obj.minGroupCount,
   };
   // filter undefined values
   return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
@@ -43225,21 +41838,21 @@ export function toJson_CustomResourceSubresourceScale(obj: CustomResourceSubreso
  */
 export interface ConfigMapKeySelector {
   /**
-   * The key to select from the ConfigMap's Data field. Keys in the BinaryData field are not currently propagated to container env vars.
+   * key is the key to select from the ConfigMap's Data field. Keys in the BinaryData field are not currently propagated to container env vars.
    *
    * @schema io.k8s.api.core.v1.ConfigMapKeySelector#key
    */
   readonly key: string;
 
   /**
-   * Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+   * name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
    *
    * @schema io.k8s.api.core.v1.ConfigMapKeySelector#name
    */
   readonly name?: string;
 
   /**
-   * Specify whether the ConfigMap or its key must be defined
+   * optional specifies whether the ConfigMap or its key must be defined
    *
    * @schema io.k8s.api.core.v1.ConfigMapKeySelector#optional
    */
@@ -43269,14 +41882,14 @@ export function toJson_ConfigMapKeySelector(obj: ConfigMapKeySelector | undefine
  */
 export interface ObjectFieldSelector {
   /**
-   * Version of the schema the FieldPath is written in terms of, defaults to "v1".
+   * apiVersion is the version of the schema the FieldPath is written in terms of, defaults to "v1".
    *
    * @schema io.k8s.api.core.v1.ObjectFieldSelector#apiVersion
    */
   readonly apiVersion?: string;
 
   /**
-   * Path of the field to select in the specified API version.
+   * fieldPath is the path of the field to select in the specified API version.
    *
    * @schema io.k8s.api.core.v1.ObjectFieldSelector#fieldPath
    */
@@ -43305,14 +41918,14 @@ export function toJson_ObjectFieldSelector(obj: ObjectFieldSelector | undefined)
  */
 export interface FileKeySelector {
   /**
-   * The key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except '='. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
+   * key is the key within the env file. An invalid key will prevent the pod from starting. The keys defined within a source may consist of any printable ASCII characters except '='. During Alpha stage of the EnvFiles feature gate, the key size is limited to 128 characters.
    *
    * @schema io.k8s.api.core.v1.FileKeySelector#key
    */
   readonly key: string;
 
   /**
-   * Specify whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod's containers.
+   * optional specifies whether the file or its key must be defined. If the file or key does not exist, then the env var is not published. If optional is set to true and the specified key does not exist, the environment variable will not be set in the Pod's containers.
    *
    * If optional is set to false and the specified key does not exist, an error will be returned during Pod creation.
    *
@@ -43321,14 +41934,14 @@ export interface FileKeySelector {
   readonly optional?: boolean;
 
   /**
-   * The path within the volume from which to select the file. Must be relative and may not contain the '..' path or start with '..'.
+   * path is the path within the volume from which to select the file. Must be relative and may not contain the '..' path or start with '..'.
    *
    * @schema io.k8s.api.core.v1.FileKeySelector#path
    */
   readonly path: string;
 
   /**
-   * The name of the volume mount containing the env file.
+   * volumeName is the name of the volume mount containing the env file.
    *
    * @schema io.k8s.api.core.v1.FileKeySelector#volumeName
    */
@@ -43359,21 +41972,21 @@ export function toJson_FileKeySelector(obj: FileKeySelector | undefined): Record
  */
 export interface ResourceFieldSelector {
   /**
-   * Container name: required for volumes, optional for env vars
+   * containerName is the name of the container: required for volumes, optional for env vars
    *
    * @schema io.k8s.api.core.v1.ResourceFieldSelector#containerName
    */
   readonly containerName?: string;
 
   /**
-   * Specifies the output format of the exposed resources, defaults to "1"
+   * divisor optionally indicates how the resource from the container should be scaled. If unset or 0, the resource is not scaled (divisor is treated as 1).
    *
    * @schema io.k8s.api.core.v1.ResourceFieldSelector#divisor
    */
   readonly divisor?: Quantity;
 
   /**
-   * Required: resource to select
+   * resource is the resource to select
    *
    * @schema io.k8s.api.core.v1.ResourceFieldSelector#resource
    */
@@ -43403,21 +42016,21 @@ export function toJson_ResourceFieldSelector(obj: ResourceFieldSelector | undefi
  */
 export interface SecretKeySelector {
   /**
-   * The key of the secret to select from.  Must be a valid secret key.
+   * key is the key of the secret to select from.  Must be a valid secret key.
    *
    * @schema io.k8s.api.core.v1.SecretKeySelector#key
    */
   readonly key: string;
 
   /**
-   * Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+   * name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
    *
    * @schema io.k8s.api.core.v1.SecretKeySelector#name
    */
   readonly name?: string;
 
   /**
-   * Specify whether the Secret or its key must be defined
+   * optional specifies whether the Secret or its key must be defined
    *
    * @schema io.k8s.api.core.v1.SecretKeySelector#optional
    */
@@ -43447,7 +42060,7 @@ export function toJson_SecretKeySelector(obj: SecretKeySelector | undefined): Re
  */
 export interface SleepAction {
   /**
-   * Seconds is the number of seconds to sleep.
+   * seconds is the number of seconds to sleep.
    *
    * @schema io.k8s.api.core.v1.SleepAction#seconds
    */
@@ -43475,14 +42088,14 @@ export function toJson_SleepAction(obj: SleepAction | undefined): Record<string,
  */
 export interface HttpHeader {
   /**
-   * The header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
+   * name is the header field name. This will be canonicalized upon output, so case-variant names will be understood as the same header.
    *
    * @schema io.k8s.api.core.v1.HTTPHeader#name
    */
   readonly name: string;
 
   /**
-   * The header field value
+   * value is the header field value
    *
    * @schema io.k8s.api.core.v1.HTTPHeader#value
    */
@@ -43505,48 +42118,86 @@ export function toJson_HttpHeader(obj: HttpHeader | undefined): Record<string, a
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
+ * SecurityProfileOCIBase specifies the base profile of an OCI security profile.
+ *
+ * @schema io.k8s.api.core.v1.SecurityProfileOCIBase
+ */
+export interface SecurityProfileOciBase {
+  /**
+   * localhostProfile indicates a base profile defined in a file on the node should be used. The profile must be preconfigured on the node to work. Must be a non-empty descending path, relative to the kubelet's configured seccomp profile location, of at most 4096 characters. Must be set if type is "Localhost". Must NOT be set for any other type.
+   *
+   * @schema io.k8s.api.core.v1.SecurityProfileOCIBase#localhostProfile
+   */
+  readonly localhostProfile?: string;
+
+  /**
+   * type indicates which kind of base profile will be applied. Valid options are:
+   *
+   * Localhost - a profile defined in a file on the node should be used. RuntimeDefault - the container runtime default profile should be used.
+   *
+   * @schema io.k8s.api.core.v1.SecurityProfileOCIBase#type
+   */
+  readonly type: string;
+}
+
+/**
+ * Converts an object of type 'SecurityProfileOciBase' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_SecurityProfileOciBase(obj: SecurityProfileOciBase | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'localhostProfile': obj.localhostProfile,
+    'type': obj.type,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
  * ClusterTrustBundleProjection describes how to select a set of ClusterTrustBundle objects and project their contents into the pod filesystem.
  *
  * @schema io.k8s.api.core.v1.ClusterTrustBundleProjection
  */
 export interface ClusterTrustBundleProjection {
   /**
-   * Select all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as "match nothing".  If set but empty, interpreted as "match everything".
+   * labelSelector selects all ClusterTrustBundles that match this label selector.  Only has effect if signerName is set.  Mutually-exclusive with name.  If unset, interpreted as "match nothing".  If set but empty, interpreted as "match everything".
    *
    * @schema io.k8s.api.core.v1.ClusterTrustBundleProjection#labelSelector
    */
   readonly labelSelector?: LabelSelector;
 
   /**
-   * Select a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
+   * name selects a single ClusterTrustBundle by object name.  Mutually-exclusive with signerName and labelSelector.
    *
    * @schema io.k8s.api.core.v1.ClusterTrustBundleProjection#name
    */
   readonly name?: string;
 
   /**
-   * If true, don't block pod startup if the referenced ClusterTrustBundle(s) aren't available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
+   * optional indicates that if true, don't block pod startup if the referenced ClusterTrustBundle(s) aren't available.  If using name, then the named ClusterTrustBundle is allowed not to exist.  If using signerName, then the combination of signerName and labelSelector is allowed to match zero ClusterTrustBundles.
    *
    * @schema io.k8s.api.core.v1.ClusterTrustBundleProjection#optional
    */
   readonly optional?: boolean;
 
   /**
-   * Relative path from the volume root to write the bundle.
+   * path is the relative path from the volume root to write the bundle.
    *
    * @schema io.k8s.api.core.v1.ClusterTrustBundleProjection#path
    */
   readonly path: string;
 
   /**
-   * Select all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
+   * signerName selects all ClusterTrustBundles that match this signer name. Mutually-exclusive with name.  The contents of all selected ClusterTrustBundles will be unified and deduplicated.
    *
    * @schema io.k8s.api.core.v1.ClusterTrustBundleProjection#signerName
    */
   readonly signerName?: string;
 
   /**
-   * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+   * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
    *
    * @schema io.k8s.api.core.v1.ClusterTrustBundleProjection#user
    */
@@ -43588,7 +42239,7 @@ export interface ConfigMapProjection {
   readonly items?: KeyToPath[];
 
   /**
-   * Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+   * name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
    *
    * @schema io.k8s.api.core.v1.ConfigMapProjection#name
    */
@@ -43625,7 +42276,7 @@ export function toJson_ConfigMapProjection(obj: ConfigMapProjection | undefined)
  */
 export interface DownwardApiProjection {
   /**
-   * Items is a list of DownwardAPIVolume file
+   * items is a list of DownwardAPIVolume file
    *
    * @schema io.k8s.api.core.v1.DownwardAPIProjection#items
    */
@@ -43653,7 +42304,7 @@ export function toJson_DownwardApiProjection(obj: DownwardApiProjection | undefi
  */
 export interface PodCertificateProjection {
   /**
-   * Write the certificate chain at this path in the projected volume.
+   * certificateChainPath is the path to write the certificate chain at this path in the projected volume.
    *
    * Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
    *
@@ -43662,7 +42313,7 @@ export interface PodCertificateProjection {
   readonly certificateChainPath?: string;
 
   /**
-   * Write the credential bundle at this path in the projected volume.
+   * credentialBundlePath is the path to write the credential bundle at in the projected volume.
    *
    * The credential bundle is a single file that contains multiple PEM blocks. The first PEM block is a PRIVATE KEY block, containing a PKCS#8 private key.
    *
@@ -43675,7 +42326,7 @@ export interface PodCertificateProjection {
   readonly credentialBundlePath?: string;
 
   /**
-   * Write the key at this path in the projected volume.
+   * keyPath is the path to write the key at in the projected volume.
    *
    * Most applications should use credentialBundlePath.  When using keyPath and certificateChainPath, your application needs to check that the key and leaf certificate are consistent, because it is possible to read the files mid-rotation.
    *
@@ -43684,9 +42335,11 @@ export interface PodCertificateProjection {
   readonly keyPath?: string;
 
   /**
-   * The type of keypair Kubelet will generate for the pod.
+   * keyType is the type of keypair Kubelet will generate for the pod.
    *
-   * Valid values are "RSA3072", "RSA4096", "ECDSAP256", "ECDSAP384", "ECDSAP521", and "ED25519".
+   * Valid values are "RSA3072", "RSA4096", "ECDSAP256", "ECDSAP384", "ECDSAP521", "ED25519", "MLDSA44", "MLDSA65", and "MLDSA87".
+   *
+   * MLDSA key types are only allowed when the PodCertificateMLDSA feature gate is enabled.
    *
    * @schema io.k8s.api.core.v1.PodCertificateProjection#keyType
    */
@@ -43706,14 +42359,14 @@ export interface PodCertificateProjection {
   readonly maxExpirationSeconds?: number;
 
   /**
-   * Kubelet's generated CSRs will be addressed to this signer.
+   * signerName is the name of the signer. Kubelet's generated CSRs will be addressed to this signer.
    *
    * @schema io.k8s.api.core.v1.PodCertificateProjection#signerName
    */
   readonly signerName: string;
 
   /**
-   * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+   * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
    *
    * @schema io.k8s.api.core.v1.PodCertificateProjection#user
    */
@@ -43770,7 +42423,7 @@ export interface SecretProjection {
   readonly items?: KeyToPath[];
 
   /**
-   * Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+   * name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
    *
    * @schema io.k8s.api.core.v1.SecretProjection#name
    */
@@ -43829,7 +42482,7 @@ export interface ServiceAccountTokenProjection {
   readonly path: string;
 
   /**
-   * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
+   * user is Optional: The owner UID of the created file. If specified, the item-level user field takes precedence over defaultUser. (Beta) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.
    *
    * @schema io.k8s.api.core.v1.ServiceAccountTokenProjection#user
    */
@@ -43854,51 +42507,13 @@ export function toJson_ServiceAccountTokenProjection(obj: ServiceAccountTokenPro
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * CapacityRequirements defines the capacity requirements for a specific device request.
- *
- * @schema io.k8s.api.resource.v1.CapacityRequirements
- */
-export interface CapacityRequirements {
-  /**
-   * Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.
-   *
-   * This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
-   *
-   * When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.
-   *
-   * For any capacity that is not explicitly requested: - If no requestPolicy is set, the default consumed capacity is equal to the full device capacity
-   * (i.e., the whole device is claimed).
-   * - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
-   *
-   * If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices[*].consumedCapacity field.
-   *
-   * @schema io.k8s.api.resource.v1.CapacityRequirements#requests
-   */
-  readonly requests?: { [key: string]: Quantity };
-}
-
-/**
- * Converts an object of type 'CapacityRequirements' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_CapacityRequirements(obj: CapacityRequirements | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'requests': ((obj.requests) === undefined) ? undefined : (Object.entries(obj.requests).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1]?.value }), {})),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
  * DeviceDerivedAttribute defines a derived attribute computed via CEL.
  *
  * @schema io.k8s.api.resource.v1.DeviceDerivedAttribute
  */
 export interface DeviceDerivedAttribute {
   /**
-   * Expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
+   * expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
    *
    * The expression's input is an object named "device", which carries the same properties as in a CELDeviceSelector.
    *
@@ -43913,7 +42528,7 @@ export interface DeviceDerivedAttribute {
   readonly expression: string;
 
   /**
-   * Name is the identifier for this derived attribute, used in constraints.
+   * name is the identifier for this derived attribute, used in constraints.
    *
    * It must be a DNS subdomain followed by a slash ("/") followed by a C identifier (e.g. "example.com/numaNode" or "derived/numaNode").
    *
@@ -43948,21 +42563,21 @@ export function toJson_DeviceDerivedAttribute(obj: DeviceDerivedAttribute | unde
  */
 export interface DeviceToleration {
   /**
-   * Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
+   * effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
    *
    * @schema io.k8s.api.resource.v1.DeviceToleration#effect
    */
   readonly effect?: string;
 
   /**
-   * Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
+   * key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
    *
    * @schema io.k8s.api.resource.v1.DeviceToleration#key
    */
   readonly key?: string;
 
   /**
-   * Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
+   * operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
    *
    * @default Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
    * @schema io.k8s.api.resource.v1.DeviceToleration#operator
@@ -43970,14 +42585,14 @@ export interface DeviceToleration {
   readonly operator?: string;
 
   /**
-   * TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
+   * tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
    *
    * @schema io.k8s.api.resource.v1.DeviceToleration#tolerationSeconds
    */
   readonly tolerationSeconds?: number;
 
   /**
-   * Value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
+   * value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
    *
    * @schema io.k8s.api.resource.v1.DeviceToleration#value
    */
@@ -44018,7 +42633,7 @@ export function toJson_DeviceToleration(obj: DeviceToleration | undefined): Reco
  */
 export interface CapacityRequestPolicyRange {
   /**
-   * Max defines the upper limit for capacity that can be requested.
+   * max defines the upper limit for capacity that can be requested.
    *
    * Max must be less than or equal to the capacity value. Min and requestPolicy.default must be less than or equal to the maximum.
    *
@@ -44027,7 +42642,7 @@ export interface CapacityRequestPolicyRange {
   readonly max?: Quantity;
 
   /**
-   * Min specifies the minimum capacity allowed for a consumption request.
+   * min specifies the minimum capacity allowed for a consumption request.
    *
    * Min must be greater than or equal to zero, and less than or equal to the capacity value. requestPolicy.default must be more than or equal to the minimum.
    *
@@ -44036,7 +42651,7 @@ export interface CapacityRequestPolicyRange {
   readonly min: Quantity;
 
   /**
-   * Step defines the step size between valid capacity amounts within the range.
+   * step defines the step size between valid capacity amounts within the range.
    *
    * Max (if set) and requestPolicy.default must be a multiple of Step. Min + Step must be less than or equal to the capacity value.
    *
@@ -44062,177 +42677,29 @@ export function toJson_CapacityRequestPolicyRange(obj: CapacityRequestPolicyRang
 /* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
 
 /**
- * CapacityRequestPolicy defines how requests consume device capacity.
+ * CounterValueFrom looks up the requested capacity value in a ResourceClaim via the capacity name.
  *
- * Must not set more than one ValidRequestValues.
- *
- * @schema io.k8s.api.resource.v1beta1.CapacityRequestPolicy
+ * @schema io.k8s.api.resource.v1.CounterValueFrom
  */
-export interface CapacityRequestPolicyV1Beta1 {
+export interface CounterValueFrom {
   /**
-   * Default specifies how much of this capacity is consumed by a request that does not contain an entry for it in DeviceRequest's Capacity.
+   * capacityName is the name of a capacity that can be requested in a ResourceClaim. The counter value then defines a capacity that is shared between devices, in contrast to the per-device capacity defined in the device's capacity map. Typically a capacity is either shared or per-device, but it is also valid to use the same capacity name in both places. Requests then need to be satisfied by both.
    *
-   * @schema io.k8s.api.resource.v1beta1.CapacityRequestPolicy#default
+   * If this name has no domain prefix, the driver name from the ResourceSlice is used as the domain when matching against capacity requests.
+   *
+   * @schema io.k8s.api.resource.v1.CounterValueFrom#capacityName
    */
-  readonly default?: Quantity;
-
-  /**
-   * ValidRange defines an acceptable quantity value range in consuming requests.
-   *
-   * If this field is set, Default must be defined and it must fall within the defined ValidRange.
-   *
-   * If the requested amount does not fall within the defined range, the request violates the policy, and this device cannot be allocated.
-   *
-   * If the request doesn't contain this capacity entry, Default value is used.
-   *
-   * @schema io.k8s.api.resource.v1beta1.CapacityRequestPolicy#validRange
-   */
-  readonly validRange?: CapacityRequestPolicyRangeV1Beta1;
-
-  /**
-   * ValidValues defines a set of acceptable quantity values in consuming requests.
-   *
-   * Must not contain more than 10 entries. Must be sorted in ascending order.
-   *
-   * If this field is set, Default must be defined and it must be included in ValidValues list.
-   *
-   * If the requested amount does not match any valid value but smaller than some valid values, the scheduler calculates the smallest valid value that is greater than or equal to the request. That is: min(ceil(requestedValue) ∈ validValues), where requestedValue ≤ max(validValues).
-   *
-   * If the requested amount exceeds all valid values, the request violates the policy, and this device cannot be allocated.
-   *
-   * @schema io.k8s.api.resource.v1beta1.CapacityRequestPolicy#validValues
-   */
-  readonly validValues?: Quantity[];
+  readonly capacityName: string;
 }
 
 /**
- * Converts an object of type 'CapacityRequestPolicyV1Beta1' to JSON representation.
+ * Converts an object of type 'CounterValueFrom' to JSON representation.
  */
 /* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_CapacityRequestPolicyV1Beta1(obj: CapacityRequestPolicyV1Beta1 | undefined): Record<string, any> | undefined {
+export function toJson_CounterValueFrom(obj: CounterValueFrom | undefined): Record<string, any> | undefined {
   if (obj === undefined) { return undefined; }
   const result = {
-    'default': obj.default?.value,
-    'validRange': toJson_CapacityRequestPolicyRangeV1Beta1(obj.validRange),
-    'validValues': obj.validValues?.map(y => y?.value),
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * NodeAllocatableMapping defines how a DRA allocation directly translates into a node allocatable resource quantity. The mapping can be derived from either the count of allocated devices or the specific capacity consumed. These options are mutually exclusive. Kubelet adds this mapped resource quantity from claim to both requests and limits at the pod-level cgroup, and to limits at the container-level cgroup for each container referencing the claim.
- *
- * @schema io.k8s.api.resource.v1beta1.NodeAllocatableMapping
- */
-export interface NodeAllocatableMappingV1Beta1 {
-  /**
-   * CapacityKey references a capacity name defined as a key in the `spec.devices[*].capacity` map. When this field is set, the value associated with this key in the `status.allocation.devices.results[*].consumedCapacity` map (for a specific claim allocation) determines the base quantity for the node allocatable resource. `capacityMultiplier` must also be set and is multiplied with the base quantity. For example, if `spec.devices[*].capacity` has an entry "dra.example.com/memory": "128Gi", and this field is set to "dra.example.com/memory", then for a claim allocation that consumes { "dra.example.com/memory": "4Gi" } the base quantity for the node allocatable resource mapping will be "4Gi". The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`.
-   *
-   * @schema io.k8s.api.resource.v1beta1.NodeAllocatableMapping#capacityKey
-   */
-  readonly capacityKey?: string;
-
-  /**
-   * CapacityMultiplier is used as a multiplier for the allocated capacity consumed. It is only valid if `capacityKey` is set. The final node allocatable resource amount is `consumedCapacity[capacityKey]` * `capacityMultiplier`. For example, if a Device's capacity "dra.example.com/cores" is consumed, and each "core" provides 2 "cpu"s, the mapping would be: {ResourceName: "cpu", capacityKey: "dra.example.com/cores", capacityMultiplier: "2"}. If a claim consumes 8 "dra.example.com/cores", the CPU footprint is 8 * 2 = 16.
-   *
-   * @schema io.k8s.api.resource.v1beta1.NodeAllocatableMapping#capacityMultiplier
-   */
-  readonly capacityMultiplier?: Quantity;
-
-  /**
-   * DeviceMultiplier is used as a multiplier for the allocated device count in the claim. The final node allocatable resource amount is `deviceCount` * `deviceMultiplier`. For example, a DRA driver representing each cache complex (CCX) as a device would have {ResourceName: "cpu", deviceMultiplier: "8"} in its `nodeAllocatableResources`. If 2 devices (CCX) are allocated to the claim, 2 * 8 = 16 CPUs would be considered as allocated. It is only valid when `capacityKey` and `capacityMultiplier` are not set.
-   *
-   * @schema io.k8s.api.resource.v1beta1.NodeAllocatableMapping#deviceMultiplier
-   */
-  readonly deviceMultiplier?: Quantity;
-}
-
-/**
- * Converts an object of type 'NodeAllocatableMappingV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_NodeAllocatableMappingV1Beta1(obj: NodeAllocatableMappingV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'capacityKey': obj.capacityKey,
-    'capacityMultiplier': obj.capacityMultiplier?.value,
-    'deviceMultiplier': obj.deviceMultiplier?.value,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * NodeAllocatableOverhead defines auxiliary resource overheads incurred when allocating a device. Overheads can be specified as a fixed cost per pod referencing the claim, a variable cost per container reference, or both. Kubelet accounts for this overhead by adding it to both the pod-level and container-level cgroups of referencing containers.
- *
- * @schema io.k8s.api.resource.v1beta1.NodeAllocatableOverhead
- */
-export interface NodeAllocatableOverheadV1Beta1 {
-  /**
-   * PerContainer is applied per container reference to the claim. This models overhead scaling linearly with the number of containers actively using the device. When both PerPod and PerContainer are specified, the total overhead allocated for each pod referencing the claim is computed as: Quantity = PerPod + (PerContainer * NumReferences) Kubelet accounts for this overhead in cgroups: - Pod-level cgroup (requests and limits): Kubelet adds PerPod + (PerContainer * NumReferences). - Container-level cgroup (limits only): Kubelet adds PerPod + PerContainer for each referencing container. This allows any single container to access the pod-level overhead, while the parent cgroup caps the total usage to account for PerPod exactly once.
-   *
-   * @schema io.k8s.api.resource.v1beta1.NodeAllocatableOverhead#perContainer
-   */
-  readonly perContainer?: Quantity;
-
-  /**
-   * PerPod is overhead applied once per pod referencing the claim on this node. This is a flat overhead incurred for every pod referencing the claim.
-   *
-   * @schema io.k8s.api.resource.v1beta1.NodeAllocatableOverhead#perPod
-   */
-  readonly perPod?: Quantity;
-}
-
-/**
- * Converts an object of type 'NodeAllocatableOverheadV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_NodeAllocatableOverheadV1Beta1(obj: NodeAllocatableOverheadV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'perContainer': obj.perContainer?.value,
-    'perPod': obj.perPod?.value,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * CapacityRequirements defines the capacity requirements for a specific device request.
- *
- * @schema io.k8s.api.resource.v1beta2.CapacityRequirements
- */
-export interface CapacityRequirementsV1Beta2 {
-  /**
-   * Requests represent individual device resource requests for distinct resources, all of which must be provided by the device.
-   *
-   * This value is used as an additional filtering condition against the available capacity on the device. This is semantically equivalent to a CEL selector with `device.capacity[<domain>].<name>.compareTo(quantity(<request quantity>)) >= 0`. For example, device.capacity['test-driver.cdi.k8s.io'].counters.compareTo(quantity('2')) >= 0.
-   *
-   * When a requestPolicy is defined, the requested amount is adjusted upward to the nearest valid value based on the policy. If the requested amount cannot be adjusted to a valid value—because it exceeds what the requestPolicy allows— the device is considered ineligible for allocation.
-   *
-   * For any capacity that is not explicitly requested: - If no requestPolicy is set, the default consumed capacity is equal to the full device capacity
-   * (i.e., the whole device is claimed).
-   * - If a requestPolicy is set, the default consumed capacity is determined according to that policy.
-   *
-   * If the device allows multiple allocation, the aggregated amount across all requests must not exceed the capacity value. The consumed capacity, which may be adjusted based on the requestPolicy if defined, is recorded in the resource claim’s status.devices[*].consumedCapacity field.
-   *
-   * @schema io.k8s.api.resource.v1beta2.CapacityRequirements#requests
-   */
-  readonly requests?: { [key: string]: Quantity };
-}
-
-/**
- * Converts an object of type 'CapacityRequirementsV1Beta2' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_CapacityRequirementsV1Beta2(obj: CapacityRequirementsV1Beta2 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'requests': ((obj.requests) === undefined) ? undefined : (Object.entries(obj.requests).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1]?.value }), {})),
+    'capacityName': obj.capacityName,
   };
   // filter undefined values
   return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
@@ -44246,7 +42713,7 @@ export function toJson_CapacityRequirementsV1Beta2(obj: CapacityRequirementsV1Be
  */
 export interface DeviceDerivedAttributeV1Beta2 {
   /**
-   * Expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
+   * expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
    *
    * The expression's input is an object named "device", which carries the same properties as in a CELDeviceSelector.
    *
@@ -44261,7 +42728,7 @@ export interface DeviceDerivedAttributeV1Beta2 {
   readonly expression: string;
 
   /**
-   * Name is the identifier for this derived attribute, used in constraints.
+   * name is the identifier for this derived attribute, used in constraints.
    *
    * It must be a DNS subdomain followed by a slash ("/") followed by a C identifier (e.g. "example.com/numaNode" or "derived/numaNode").
    *
@@ -44296,21 +42763,21 @@ export function toJson_DeviceDerivedAttributeV1Beta2(obj: DeviceDerivedAttribute
  */
 export interface DeviceTolerationV1Beta2 {
   /**
-   * Effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
+   * effect indicates the taint effect to match. Empty means match all taint effects. When specified, allowed values are NoSchedule and NoExecute.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceToleration#effect
    */
   readonly effect?: string;
 
   /**
-   * Key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
+   * key is the taint key that the toleration applies to. Empty means match all taint keys. If the key is empty, operator must be Exists; this combination means to match all values and all keys. Must be a label name.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceToleration#key
    */
   readonly key?: string;
 
   /**
-   * Operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
+   * operator represents a key's relationship to the value. Valid operators are Exists and Equal. Defaults to Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
    *
    * @default Equal. Exists is equivalent to wildcard for value, so that a ResourceClaim can tolerate all taints of a particular category.
    * @schema io.k8s.api.resource.v1beta2.DeviceToleration#operator
@@ -44318,14 +42785,14 @@ export interface DeviceTolerationV1Beta2 {
   readonly operator?: string;
 
   /**
-   * TolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
+   * tolerationSeconds represents the period of time the toleration (which must be of effect NoExecute, otherwise this field is ignored) tolerates the taint. By default, it is not set, which means tolerate the taint forever (do not evict). Zero and negative values will be treated as 0 (evict immediately) by the system. If larger than zero, the time when the pod needs to be evicted is calculated as <time when taint was adedd> + <toleration seconds>.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceToleration#tolerationSeconds
    */
   readonly tolerationSeconds?: number;
 
   /**
-   * Value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
+   * value is the taint value the toleration matches to. If the operator is Exists, the value must be empty, otherwise just a regular string. Must be a label value.
    *
    * @schema io.k8s.api.resource.v1beta2.DeviceToleration#value
    */
@@ -44366,7 +42833,7 @@ export function toJson_DeviceTolerationV1Beta2(obj: DeviceTolerationV1Beta2 | un
  */
 export interface CapacityRequestPolicyRangeV1Beta2 {
   /**
-   * Max defines the upper limit for capacity that can be requested.
+   * max defines the upper limit for capacity that can be requested.
    *
    * Max must be less than or equal to the capacity value. Min and requestPolicy.default must be less than or equal to the maximum.
    *
@@ -44375,7 +42842,7 @@ export interface CapacityRequestPolicyRangeV1Beta2 {
   readonly max?: Quantity;
 
   /**
-   * Min specifies the minimum capacity allowed for a consumption request.
+   * min specifies the minimum capacity allowed for a consumption request.
    *
    * Min must be greater than or equal to zero, and less than or equal to the capacity value. requestPolicy.default must be more than or equal to the minimum.
    *
@@ -44384,7 +42851,7 @@ export interface CapacityRequestPolicyRangeV1Beta2 {
   readonly min: Quantity;
 
   /**
-   * Step defines the step size between valid capacity amounts within the range.
+   * step defines the step size between valid capacity amounts within the range.
    *
    * Max (if set) and requestPolicy.default must be a multiple of Step. Min + Step must be less than or equal to the capacity value.
    *
@@ -44403,6 +42870,36 @@ export function toJson_CapacityRequestPolicyRangeV1Beta2(obj: CapacityRequestPol
     'max': obj.max?.value,
     'min': obj.min?.value,
     'step': obj.step?.value,
+  };
+  // filter undefined values
+  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
+}
+/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+
+/**
+ * CounterValueFrom looks up the requested capacity value in a ResourceClaim via the capacity name.
+ *
+ * @schema io.k8s.api.resource.v1beta2.CounterValueFrom
+ */
+export interface CounterValueFromV1Beta2 {
+  /**
+   * capacityName is the name of a capacity that can be requested in a ResourceClaim. The counter value then defines a capacity that is shared between devices, in contrast to the per-device capacity defined in the device's capacity map. Typically a capacity is either shared or per-device, but it is also valid to use the same capacity name in both places. Requests then need to be satisfied by both.
+   *
+   * If this name has no domain prefix, the driver name from the ResourceSlice is used as the domain when matching against capacity requests.
+   *
+   * @schema io.k8s.api.resource.v1beta2.CounterValueFrom#capacityName
+   */
+  readonly capacityName: string;
+}
+
+/**
+ * Converts an object of type 'CounterValueFromV1Beta2' to JSON representation.
+ */
+/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
+export function toJson_CounterValueFromV1Beta2(obj: CounterValueFromV1Beta2 | undefined): Record<string, any> | undefined {
+  if (obj === undefined) { return undefined; }
+  const result = {
+    'capacityName': obj.capacityName,
   };
   // filter undefined values
   return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
@@ -44541,65 +43038,6 @@ export function toJson_ValidationRule(obj: ValidationRule | undefined): Record<s
     'optionalOldSelf': obj.optionalOldSelf,
     'reason': obj.reason,
     'rule': obj.rule,
-  };
-  // filter undefined values
-  return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
-}
-/* eslint-enable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-
-/**
- * CapacityRequestPolicyRange defines a valid range for consumable capacity values.
- *
- * If the DRAFractionalCapacityRange feature gate is enabled and at least one of Min, Max, or Step is a fractional quantity (i.e. its value is not an integer), milli-unit arithmetic is used instead, supporting values with up to 3 decimal places (e.g. 100m = 0.1). The largest supported value then is 1000 times smaller compared to using 64-bit integers. Otherwise, all comparisons use 64-bit integer arithmetic via resource.Quantity.Value().
- *
- * - If the requested amount is less than Min, it is rounded up to the Min value.
- * - If Step is set and the requested amount is between Min and Max but not aligned with Step,
- * it will be rounded up to the next value equal to Min + (n * Step).
- * - If Step is not set, the requested amount is used as-is if it falls within the range Min to Max (if set).
- * - If the requested or rounded amount exceeds Max (if set), the request does not satisfy the policy,
- * and the device cannot be allocated.
- *
- * @schema io.k8s.api.resource.v1beta1.CapacityRequestPolicyRange
- */
-export interface CapacityRequestPolicyRangeV1Beta1 {
-  /**
-   * Max defines the upper limit for capacity that can be requested.
-   *
-   * Max must be less than or equal to the capacity value. Min and requestPolicy.default must be less than or equal to the maximum.
-   *
-   * @schema io.k8s.api.resource.v1beta1.CapacityRequestPolicyRange#max
-   */
-  readonly max?: Quantity;
-
-  /**
-   * Min specifies the minimum capacity allowed for a consumption request.
-   *
-   * Min must be greater than or equal to zero, and less than or equal to the capacity value. requestPolicy.default must be more than or equal to the minimum.
-   *
-   * @schema io.k8s.api.resource.v1beta1.CapacityRequestPolicyRange#min
-   */
-  readonly min: Quantity;
-
-  /**
-   * Step defines the step size between valid capacity amounts within the range.
-   *
-   * Max (if set) and requestPolicy.default must be a multiple of Step. Min + Step must be less than or equal to the capacity value.
-   *
-   * @schema io.k8s.api.resource.v1beta1.CapacityRequestPolicyRange#step
-   */
-  readonly step?: Quantity;
-}
-
-/**
- * Converts an object of type 'CapacityRequestPolicyRangeV1Beta1' to JSON representation.
- */
-/* eslint-disable max-len, @stylistic/max-len, quote-props, @stylistic/quote-props */
-export function toJson_CapacityRequestPolicyRangeV1Beta1(obj: CapacityRequestPolicyRangeV1Beta1 | undefined): Record<string, any> | undefined {
-  if (obj === undefined) { return undefined; }
-  const result = {
-    'max': obj.max?.value,
-    'min': obj.min?.value,
-    'step': obj.step?.value,
   };
   // filter undefined values
   return Object.entries(result).reduce((r, i) => (i[1] === undefined) ? r : ({ ...r, [i[0]]: i[1] }), {});
