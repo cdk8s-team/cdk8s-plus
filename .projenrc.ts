@@ -9,6 +9,11 @@ const K8S_VERSION = `1.${SPEC_VERSION}.0`;
 // the latest version of k8s we support
 const LATEST_SUPPORTED_K8S_VERSION = Number(SPEC_VERSION);
 
+const backportBranches = [
+  `k8s-${LATEST_SUPPORTED_K8S_VERSION - 1}/main`,
+  `k8s-${LATEST_SUPPORTED_K8S_VERSION - 2}/main`,
+];
+
 const project = new Cdk8sTeamJsiiProject({
   name: `cdk8s-plus-${SPEC_VERSION}`,
   description: `cdk8s+ is a software development framework that provides high level abstractions for authoring Kubernetes applications. cdk8s-plus-${SPEC_VERSION} synthesizes Kubernetes manifests for Kubernetes ${K8S_VERSION}`,
@@ -66,10 +71,11 @@ const project = new Cdk8sTeamJsiiProject({
     },
   },
   backport: true,
-  backportBranches: [
-    `k8s-${LATEST_SUPPORTED_K8S_VERSION - 1}/main`,
-    `k8s-${LATEST_SUPPORTED_K8S_VERSION - 2}/main`,
-  ],
+  backportBranches,
+  triageOptions: {
+    // so that every PR is backported by default
+    prLabels: backportBranches.map(b => `backport-to-${b}`),
+  },
 });
 
 // not using `npmAccess` property because projen omits values that are
