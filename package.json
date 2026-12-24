@@ -1,6 +1,6 @@
 {
-  "name": "cdk8s-plus-35",
-  "description": "cdk8s+ is a software development framework that provides high level abstractions for authoring Kubernetes applications. cdk8s-plus-35 synthesizes Kubernetes manifests for Kubernetes 1.35.0",
+  "name": "cdk8s-plus-38",
+  "description": "cdk8s+ is a software development framework that provides high level abstractions for authoring Kubernetes applications. cdk8s-plus-38 synthesizes Kubernetes manifests for Kubernetes 1.38.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/cdk8s-team/cdk8s-plus.git"
@@ -30,7 +30,7 @@
     "post-compile": "projen post-compile",
     "post-upgrade": "projen post-upgrade",
     "pre-compile": "projen pre-compile",
-    "release:k8s-35/main": "projen release:k8s-35/main",
+    "release:k8s-38/main": "projen release:k8s-38/main",
     "rotate": "projen rotate",
     "test": "projen test",
     "test:watch": "projen test:watch",
@@ -48,14 +48,14 @@
     "organization": false
   },
   "devDependencies": {
-    "@cdk8s/projen-common": "^0.1.35",
+    "@cdk8s/projen-common": "^0.1.73",
     "@stylistic/eslint-plugin": "^2",
     "@types/jest": "^27",
     "@types/node": "^18",
     "@typescript-eslint/eslint-plugin": "^8",
     "@typescript-eslint/parser": "^8",
-    "cdk8s": "2.70.108",
-    "cdk8s-cli": "^2.207.63",
+    "cdk8s": "2.70.142",
+    "cdk8s-cli": "^2.207.102",
     "commit-and-tag-version": "^13",
     "constructs": "10.8.1",
     "eslint": "^9",
@@ -64,11 +64,11 @@
     "jest": "^27",
     "jest-junit": "^17",
     "jsii": "~5.9.0",
-    "jsii-diff": "^1.141.0",
+    "jsii-diff": "^1.501.0",
     "jsii-docgen": "^10.5.0",
-    "jsii-pacmak": "^1.141.0",
+    "jsii-pacmak": "^1.145.0",
     "jsii-rosetta": "~5.9.0",
-    "projen": "^0.103.27",
+    "projen": "^0.105.46",
     "snake-case": "^3.0.4",
     "ts-jest": "^27",
     "ts-node": "^10",
@@ -151,19 +151,19 @@
     "outdir": "dist",
     "targets": {
       "java": {
-        "package": "org.cdk8s.plus35",
+        "package": "org.cdk8s.plus38",
         "maven": {
           "groupId": "org.cdk8s",
-          "artifactId": "cdk8s-plus-35"
+          "artifactId": "cdk8s-plus-38"
         }
       },
       "python": {
-        "distName": "cdk8s-plus-35",
-        "module": "cdk8s_plus_35"
+        "distName": "cdk8s-plus-38",
+        "module": "cdk8s_plus_38"
       },
       "dotnet": {
-        "namespace": "Org.Cdk8s.Plus35",
-        "packageId": "Org.Cdk8s.Plus35"
+        "namespace": "Org.Cdk8s.Plus38",
+        "packageId": "Org.Cdk8s.Plus38"
       },
       "go": {
         "moduleName": "github.com/cdk8s-team/cdk8s-plus-go"

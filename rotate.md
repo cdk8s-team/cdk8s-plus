@@ -7,7 +7,7 @@ on the latest kubernetes version. These steps should be executed in order.
 
 ### Publish new branch to cdk8s-plus-go repo
 
-1. ([cdk8s-plus-go repo](https://github.com/cdk8s-team/cdk8s-plus-go)): Create and publish a new branch for the new k8s version
+1. ([cdk8s-plus-go repo](https://github.com/cdk8s-team/cdk8s-plus-go)): Create and publish a new branch for the new k8s version, use the current default branch as the base branch
 
     ```sh
     git checkout -b k8s.xx
@@ -15,22 +15,24 @@ on the latest kubernetes version. These steps should be executed in order.
     git push --set-upstream origin k8s.xx
     ```
 
+2. Update cdk8s-plus-go default branch to the new branch in the [GitHub repo settings](https://github.com/cdk8s-team/cdk8s-plus/settings).
+
 ### Create a new backport label in cdk8s-plus' GitHub
 
-2. Open the [cdk8s-plus GitHub label list](https://github.com/cdk8s-team/cdk8s-plus/issues/labels)
+3. Open the [cdk8s-plus GitHub label list](https://github.com/cdk8s-team/cdk8s-plus/issues/labels)
 
-3. Add a new label for the **current** Kubernetes version.
+4. Add a new label for the **current** Kubernetes version.
    - Label name: `backport-to-k8s-XX/main`
    - Label color: `#F53E94`
 
-  e.g. If you were upgrading from v24 -> v25 the new label would be `backport-to-k8s-24/main`
+  e.g. If you were upgrading from v24 (the current version you are rotating from) -> v25 (the new version you are rotating to) the new label would be `backport-to-k8s-24/main`
 
 ## :two: Create the new cdk8s-plus branch
 
-4. Create a new branch in the [cdk8s-plus](https://github.com/cdk8s-team/cdk8s-plus) off the current default branch. 
+5. **In the Github UI**, create a new branch in the [cdk8s-plus](https://github.com/cdk8s-team/cdk8s-plus) off the current default branch. 
 The new branch should be named `k8s-XX/main` (e.g. `k8s-25/main` for K8s v1.25.0).
 
-5. **On a new branch**, based off `k8s-XX/main`, do the following:
+6. **On a new branch** (not the one you just created), based off `k8s-XX/main`, do the following:
 
      1. Bump the minor version in [latest-k8s-version.txt](./projenrc/latest-k8s-version.txt)
      2. ([`README.md`](./README.md)): In the table of supported versions, add a new row and remove the oldest one.
@@ -40,15 +42,23 @@ The new branch should be named `k8s-XX/main` (e.g. `k8s-25/main` for K8s v1.25.0
      6. `yarn build`
      7. Create a PR to the `k8s-XX/main` branch. (See [example](https://github.com/cdk8s-team/cdk8s-plus/pull/4260)).
 
-6. Wait for the PR above to be merged and verify that automation builds/tags/releases the new version successfully.
+7. Before sending the PR for approval, enable trusted publishing for the package:
 
-7. Update cdk8s-plus default branch to the new branch in the [GitHub repo settings](https://github.com/cdk8s-team/cdk8s-plus/settings).
+    1. `npm login`
+    2. `npx setup-npm-trusted-publish@1.0.3 cdk8s-plus-XX` # required because npm doesn't allow configuring trusted publishing for non existing packages.
+    3. login to npmjs.com.
+    4. Create a new trusted publishing configuration (repurpose the configuration from the previous package)
+    5. login to pypi.org.
+    6. Create a new trusted publishing configuration (repurpose the configuration from the previous package)
+    7. login to nuget.org.
+    8. Create a new trusted publishing configuration (repurpose the configuration from the previous package)
+    9. Send the PR for approval, wait for merge, and verify automation builds/tags/releases the new version successfully.
 
-8. Update any existing PRs to use k8s-XX/main as the base.
+8. Update cdk8s-plus default branch to the new branch in the [GitHub repo settings](https://github.com/cdk8s-team/cdk8s-plus/settings).
 
-9. Rotate the backport labels on existing PRs. (for exmaple when rotating from k8s.29 to k8s.30, remove the `backport-to-k8s-27/main` label and add the `backport-to-k8s-29/main` label.
+9. Update any existing PRs to use k8s-XX/main as the base.
 
-10. Delete the `backport-to-k8s-(XX - 3)/main` label. (for exmaple when rotating from k8s.29 to k8s.30, delete the `backport-to-k8s-27/main` label
+10. Delete the `backport-to-k8s-(XX - 3)/main` label. (for exmaple when rotating from k8s.29 to k8s.30, delete the `backport-to-k8s-27/main` label)
 
 ## :three: Update Website
 
