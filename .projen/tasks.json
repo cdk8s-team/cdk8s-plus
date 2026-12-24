@@ -36,7 +36,7 @@
         "CHANGELOG": "dist/changelog.md",
         "BUMPFILE": "dist/version.txt",
         "RELEASETAG": "dist/releasetag.txt",
-        "RELEASE_TAG_PREFIX": "cdk8s-plus-37/",
+        "RELEASE_TAG_PREFIX": "cdk8s-plus-38/",
         "BUMP_PACKAGE": "commit-and-tag-version@^13"
       },
       "steps": [
@@ -116,7 +116,7 @@
         {
           "execArgs": [
             "jsii-diff",
-            "npm:cdk8s-plus-37",
+            "npm:cdk8s-plus-38",
             "-k",
             "--ignore-file",
             ".compatignore"
@@ -229,7 +229,7 @@
       "description": "Updates imports based on latest version of cdk8s-cli.",
       "steps": [
         {
-          "exec": "cdk8s -l typescript -o src/imports import k8s@1.37.0"
+          "exec": "cdk8s -l typescript -o src/imports import k8s@1.38.0"
         }
       ]
     },
@@ -373,13 +373,13 @@
       "name": "pre-compile",
       "description": "Prepare the project for compilation"
     },
-    "release:k8s-37/main": {
-      "name": "release:k8s-37/main",
-      "description": "Prepare a release from \"k8s-37/main\" branch",
+    "release:k8s-38/main": {
+      "name": "release:k8s-38/main",
+      "description": "Prepare a release from \"k8s-38/main\" branch",
       "env": {
         "RELEASE": "true",
         "MAJOR": "2",
-        "RELEASE_TAG_PREFIX": "cdk8s-plus-37/"
+        "RELEASE_TAG_PREFIX": "cdk8s-plus-38/"
       },
       "steps": [
         {
@@ -408,7 +408,7 @@
       "name": "rotate",
       "steps": [
         {
-          "exec": "ts-node projenrc/rotate.ts 37"
+          "exec": "ts-node projenrc/rotate.ts 38"
         }
       ]
     },
@@ -450,7 +450,7 @@
         "CHANGELOG": "dist/changelog.md",
         "BUMPFILE": "dist/version.txt",
         "RELEASETAG": "dist/releasetag.txt",
-        "RELEASE_TAG_PREFIX": "cdk8s-plus-37/",
+        "RELEASE_TAG_PREFIX": "cdk8s-plus-38/",
         "BUMP_PACKAGE": "commit-and-tag-version@^13"
       },
       "steps": [
