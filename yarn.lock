@@ -669,7 +669,7 @@
     chalk "^4.1.2"
     semver "^7.8.6"
 
-"@jsii/check-node@1.501.0", "@jsii/check-node@^1.144.0", "@jsii/check-node@^1.500.0", "@jsii/check-node@^1.501.0":
+"@jsii/check-node@1.501.0", "@jsii/check-node@^1.144.0", "@jsii/check-node@^1.501.0":
   version "1.501.0"
   resolved "https://registry.yarnpkg.com/@jsii/check-node/-/check-node-1.501.0.tgz#51c960b873bb877ab95c14a338e61166ba2df2c2"
   integrity sha512-VrOBrQ1dqKMEVbXa7hDd/jUlFlYZGtWCuVtKJ93HUY53gZz0NXoAdF/Gzwng5E0ZexqLZBwSzzAtWNwsKlFvPA==
@@ -3648,7 +3648,7 @@ jsii-reflect@^1.144.0, jsii-reflect@^1.500.0, jsii-reflect@^1.501.0:
     oo-ascii-tree "^1.501.0"
     yargs "^17.7.3"
 
-jsii-rosetta@^5.9.3, jsii-rosetta@^5.9.82:
+jsii-rosetta@^5.9.3, jsii-rosetta@^5.9.82, jsii-rosetta@~5.9.0:
   version "5.9.82"
   resolved "https://registry.yarnpkg.com/jsii-rosetta/-/jsii-rosetta-5.9.82.tgz#8e6c1c059bf9b7aa403463bea873b9a342afa567"
   integrity sha512-ofVUARBQ75paND7lgJIa5Gov3iRm3y/UOA8QNClQCYoRYly5S9X/EgPwmnh0bI1Q12FwxrULo95yGNnXlA2mag==
@@ -3663,25 +3663,6 @@ jsii-rosetta@^5.9.3, jsii-rosetta@^5.9.82:
     semver "^7.8.6"
     semver-intersect "^1.5.0"
     stream-json "^3.9.1"
-    typescript "~5.9"
-    workerpool "^6.5.1"
-    yargs "^17.7.3"
-
-jsii-rosetta@~5.9.0:
-  version "5.9.81"
-  resolved "https://registry.yarnpkg.com/jsii-rosetta/-/jsii-rosetta-5.9.81.tgz#3b186ba98d54d25c62203e00f6775a9747e039a2"
-  integrity sha512-z9Ajb3XnVbo89jPTG19jEXXUsO4Il9mGat9TZFd8lCJ4mb76GsgW34wzO5/97/Yz5E5MsxvNlJwTDMrU7uWJ9Q==
-  dependencies:
-    "@jsii/check-node" "^1.500.0"
-    "@jsii/spec" "^1.500.0"
-    "@xmldom/xmldom" "^0.9.12"
-    chalk "^4"
-    commonmark "^0.31.2"
-    fast-glob "^3.3.3"
-    jsii "~5.9.1"
-    semver "^7.8.6"
-    semver-intersect "^1.5.0"
-    stream-json "^3.9.0"
     typescript "~5.9"
     workerpool "^6.5.1"
     yargs "^17.7.3"
@@ -3752,9 +3733,9 @@ json-stable-stringify-without-jsonify@^1.0.1:
   integrity sha512-Bdboy+l7tA3OGW6FjyFHWkP5LuByj1Tk33Ljyq0axyzdk9//JSi2u3fP1QSmd1KNwq6VOKYGlAu87CisVir6Pw==
 
 json-stream-stringify@^3.1.7:
-  version "3.1.7"
-  resolved "https://registry.yarnpkg.com/json-stream-stringify/-/json-stream-stringify-3.1.7.tgz#80a29711b43b1d9e4d9eccd4f6873df3f68da22a"
-  integrity sha512-F4MWetLtY42YMaAKw5cV4e47zMD5aOT+tjjQWjX18ACtdkQ5Y/vrcfbcQ107Rh+MXjOCIx4KhW0wPmOvG8iQ5w==
+  version "3.1.8"
+  resolved "https://registry.yarnpkg.com/json-stream-stringify/-/json-stream-stringify-3.1.8.tgz#77cbdaaa38aeea47294b7979cf25a09cfb08e62b"
+  integrity sha512-V8WDi7fNDw0lu++6DHdKNWlmRngGUgl9GezJlZ0Q6GKwjxXPyD5WhbHwfvS165J+9c4E5ppdmkl33x8eceCFUg==
 
 json2jsii@0.5.21:
   version "0.5.21"
@@ -4741,7 +4722,7 @@ stream-chain@^4.4.3:
   resolved "https://registry.yarnpkg.com/stream-chain/-/stream-chain-4.4.3.tgz#15320800e86590303d10539979213b664fe1adfd"
   integrity sha512-bVeANBrBws1IZ+sTJssaQFaUaXjxVAj36gK8rS9eqxR2ibf4+BXcbQ/MuRIjSOXyZlcJXRUharTpNKoF9/JmZA==
 
-stream-json@^3.9.0, stream-json@^3.9.1:
+stream-json@^3.9.1:
   version "3.9.1"
   resolved "https://registry.yarnpkg.com/stream-json/-/stream-json-3.9.1.tgz#ff267ee6de7f88717cc42c4c82b1ff0a6b17295c"
   integrity sha512-YT/jWkAYMizFWp3Sj+Qv4PZwIj7LomqD0TemdmsvI4C+U6a4sLeLPs9BKCYVHml30AtSb09yd09E3wGA9937Gg==
