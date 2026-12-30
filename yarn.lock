@@ -1481,14 +1481,14 @@ case@^1.6.3:
   resolved "https://registry.yarnpkg.com/case/-/case-1.6.3.tgz#0a4386e3e9825351ca2e6216c60467ff5f1ea1c9"
   integrity sha512-mzDSXIPaFwVDvZAHqZ9VlbyF4yyXRuX6IvB06WvPYkqJVO24kX1PPhv9bfpKNFZyxYFmmgo03HUiD8iklmJYRQ==
 
-cdk8s-cli@^2.207.106:
-  version "2.207.106"
-  resolved "https://registry.yarnpkg.com/cdk8s-cli/-/cdk8s-cli-2.207.106.tgz#ab58a7142c2fc13a07003d86cd896e87ddccf683"
-  integrity sha512-PExzoJiBclWsSsZlE+wfslM0GaHfzHGddWLR3OWsRMlk0dlEv/OxCPjAGESpxheV4PxmDwFmctwrvJT2eAlUxg==
+cdk8s-cli@^2.207.107:
+  version "2.207.107"
+  resolved "https://registry.yarnpkg.com/cdk8s-cli/-/cdk8s-cli-2.207.107.tgz#818da205c4b36a7e24492ae5c06515de48e7c221"
+  integrity sha512-MwAmYumCyIIys1NK2SWLCYxDSa+ls/yuX0FK2Nu38HtL8DTqBELH1sN0RsnK9y6i0jkiS5tCmiE8/+mOalV8Ng==
   dependencies:
     "@types/node" "^16"
     ajv "^8.21.0"
-    cdk8s "^2.70.147"
+    cdk8s "^2.70.148"
     cdk8s-plus-33 "^2.5.63"
     codemaker "^1.145.0"
     colors "1.4.0"
@@ -1511,10 +1511,10 @@ cdk8s-plus-33@^2.5.63:
   dependencies:
     minimatch "^9.0.9"
 
-cdk8s@2.70.147, cdk8s@^2.70.147:
-  version "2.70.147"
-  resolved "https://registry.yarnpkg.com/cdk8s/-/cdk8s-2.70.147.tgz#0bb9cdf9cbaef4cc4430532e1fc5ec7aa20cb3c6"
-  integrity sha512-Jmagq+6blTQ747KVZOP9odZNj3rZhcYBLdUa6daC9R9iaBS8qyGvm+B7hvTiv58fI23VUqtYCR5LMtOtS40dJg==
+cdk8s@2.70.148, cdk8s@^2.70.148:
+  version "2.70.148"
+  resolved "https://registry.yarnpkg.com/cdk8s/-/cdk8s-2.70.148.tgz#f69b430f7a9756b50415cc6b64111a330d1838cf"
+  integrity sha512-ryj0wqrs+Y+lvLHYGa7Cgl7rErssTkotZfy8/N8Z8WcAJUcXLXTIhLL514ojL/k4H5zkhrb7p6JSXZsIJL7OAg==
   dependencies:
     fast-json-patch "^3.2.1"
     follow-redirects "^1.16.3"
@@ -1994,9 +1994,9 @@ dunder-proto@^1.0.0, dunder-proto@^1.0.1:
     gopd "^1.2.0"
 
 electron-to-chromium@^1.5.513:
-  version "1.5.515"
-  resolved "https://registry.yarnpkg.com/electron-to-chromium/-/electron-to-chromium-1.5.515.tgz#a8f02079137e1e184f92d3d38edfe495ce67a48c"
-  integrity sha512-WF3ablRiaduQgpJUG2CaaZE/mE9KoJJoe7vbcZ8SgxD1eo3iSEANlgo7UOl34qFxhsFjxq+/9AISR3ySEnrdqw==
+  version "1.5.516"
+  resolved "https://registry.yarnpkg.com/electron-to-chromium/-/electron-to-chromium-1.5.516.tgz#276642173fa6471ce26359c0ba4c95d0d3cf1fea"
+  integrity sha512-qcVQGedSRCTGwKH73iaJeqt8zolKv69/exvw/V3bQrXvsMdlHtN39bQyXd9VbiqnItnpdrpB4Bod6+YSJHIRXg==
 
 emittery@^0.8.1:
   version "0.8.1"
@@ -3726,9 +3726,9 @@ json-schema-traverse@^0.4.1:
   integrity sha512-xbbCH5dCYU5T8LcEhhuh7HJ88HXuW3qsI3Y0zOZFKfZEHcpWiHU/Jxzk629Brsab/mMiHQti9wMP+845RPe3Vg==
 
 json-schema-traverse@^1.0.0:
-  version "1.0.0"
-  resolved "https://registry.yarnpkg.com/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz#ae7bcb3656ab77a73ba5c49bf654f38e6b6860e2"
-  integrity sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==
+  version "1.1.0"
+  resolved "https://registry.yarnpkg.com/json-schema-traverse/-/json-schema-traverse-1.1.0.tgz#4d3bc117e252219f077621ac5964f496ccc3ab3e"
+  integrity sha512-//F+WGC8uFp9ueYWUKQhHohF6O7Gud7No1BI/o8OsZ/i/m3AshiQbfgyz3tsTrdpATdM9o8/ngzoK2OmGRGeWw==
 
 json-schema@^0.4.0:
   version "0.4.0"
@@ -3956,9 +3956,9 @@ mimic-fn@^2.1.0:
   integrity sha512-OqbOk5oEQeAZ8WXWydlu9HJjz9WVdEIvamMCcXmuqUYjTknH/sqsWvhQ3vgwKFRR1HpjvNBKQ37nbJgYzGqGcg==
 
 minimatch@^11.0.1:
-  version "11.0.30"
-  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.30.tgz#fc3c690b9071ef321f575a4abf7f2b5e0b3e27e6"
-  integrity sha512-7jF/p7FDA/FuNluiP75H1ZBHTpJLQNAVOv4GLorK2Dua+jONERuMawbEJ3Za5UHmK4RxIe4Nth/44zpMQDD+uw==
+  version "11.0.31"
+  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.31.tgz#0ed6471cfdd89d4ea5cf999582a5f8fc65d6ca76"
+  integrity sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==
   dependencies:
     "@isaacs/nonrecursive-glob-match" "^1.1.14"
     brace-expansion "^5.1.6"
