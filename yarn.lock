@@ -1843,7 +1843,7 @@ date-format@^4.0.14:
   resolved "https://registry.yarnpkg.com/date-format/-/date-format-4.0.14.tgz#7a8e584434fb169a521c8b7aa481f355810d9400"
   integrity sha512-39BOQLs9ZjKh0/patS9nrT8wc3ioX3/eA/zgbKNopnF2wCqJEoxywwwElATYvRsXdnOxA/OQeQoFZ3rFjVajhg==
 
-dax@^0.50.2:
+dax@^0.50.3:
   version "0.50.3"
   resolved "https://registry.yarnpkg.com/dax/-/dax-0.50.3.tgz#1ab3bb48c6f884288a4caaccae3fde4a9ab623d6"
   integrity sha512-jn9J5CMkzT8CemBAzK/q+fkWYeKFbrlu/duvQqXYaPbHniQtsUfRN2HJRtWUHc2wEC8i+A8bltkS0cuq3Cbayg==
@@ -4310,10 +4310,10 @@ pretty-format@^27.0.0, pretty-format@^27.5.1:
     ansi-styles "^5.0.0"
     react-is "^17.0.1"
 
-projen@^0.105.50:
-  version "0.105.50"
-  resolved "https://registry.yarnpkg.com/projen/-/projen-0.105.50.tgz#775d52762f2bab953bfa6b8d3c210c3196594512"
-  integrity sha512-stgclZBtBCEP/HMYQDecyvkyZGUBiM/MKXJmTTktT7tidjn0d/Tk+oktGg4Fmk7BWqIjIKIdk5Lz7Bam3Q/vmQ==
+projen@^0.105.51:
+  version "0.105.51"
+  resolved "https://registry.yarnpkg.com/projen/-/projen-0.105.51.tgz#f4d3d9f2e7b68bf8abc10ad70e1a057bee44fd33"
+  integrity sha512-g3CQWBqwGP4AF2R1BTEnI/8ThNs/FUd1rXkj9sAmyi6AscCSiBRpSbcljkEjiiA+MaA+owmmyI9//Eko0RpQEQ==
   dependencies:
     "@iarna/toml" "^2.2.5"
     case "^1.6.3"
@@ -4321,7 +4321,7 @@ projen@^0.105.50:
     comment-json "4.2.2"
     constructs "^10.5.0"
     conventional-changelog-config-spec "^2.1.0"
-    dax "^0.50.2"
+    dax "^0.50.3"
     fast-glob "^3.3.3"
     fast-json-patch "^3.2.1"
     ini "^2.0.0"
