@@ -110,7 +110,7 @@ container.mount('/path/to/mount', volume);
 A [Probe] is a diagnostic performed periodically by the kubelet on a Container. To
 perform a diagnostic, the kubelet calls a Handler implemented by the container.
 
-[Probe]: https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.19/#probe-v1-core
+[Probe]: https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.23/#probe-v1-core
 
 A `Probe` instance can be created through one of the `fromXxx` static methods:
 
